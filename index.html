@@ -11989,7 +11989,7 @@ def('egg', { zN: 1.3, len: 2.9, vert: 2, cut: 0, f: 1, amp: 0, skin: [1, 1, 0, 0
       link.ondata = m => {
         if (closed || refused) return;
         if (m.k === 'h' && !client) {
-          if (m.v !== version()) { refuse('Oyun sürümleri farklı. Herkes aynı oyun dosyasını açmalı.'); return; }
+          if (m.v !== version()) { refuse('Oyun sürümleri farklı. Linkten oynayan sayfayı yenilesin, dosyadan oynayan yeni dosyayı açsın.'); return; }
           if (clients.size >= G.MAX_PLAYERS - 1) { refuse('Oda dolu (en fazla ' + G.MAX_PLAYERS + ' oyuncu).'); return; }
           client = { pid: 'p' + nextPid++, link, welcomed: false, queue: [] };
           clients.set(client.pid, client);
@@ -13217,7 +13217,7 @@ async function startHost() {
     screen = 'lobby';
     show('menu', false); show('lobby', true); show('btnStart', true);
     setText('lobbyTitle', 'Odan hazır'); setText('roomCode', roomCode);
-    setText('lobbyHow', 'Oyun dosyasını arkadaşlarına gönder; açıp bu kodu yazsınlar. Oyun başladıktan sonra da katılabilirler.');
+    setText('lobbyHow', (location.protocol === 'https:' ? 'Bu sayfanın linkini arkadaşlarına gönder;' : 'Oyun dosyasını arkadaşlarına gönder;') + ' açıp bu kodu yazsınlar. Oyun başladıktan sonra da katılabilirler.');
     showMode(gameMode, true);
     renderLobby();
     startHostLoop();
