@@ -4923,12 +4923,17 @@ normal=normalize(normal+vec3(gBump,0.));`;
 const FEMI = `
 { vec3 vd=normalize(vViewPosition); float fr=pow(1.-abs(dot(normal,vd)),2.6); vec3 wn=normalize((vec4(normal,0.)*viewMatrix).xyz);
   float up=wn.y*.5+.5; gEm+=uRim*.5*fr*(floor(vM.x+.5)==2.?.15:floor(vM.x+.5)==3.?.5:1.)*(.08+.2*up)*(1.-.5*step(.5,vF.y));
+#ifndef GLOWM
+  { float mk=floor(vM.x+.5); vec3 rw=reflect(normalize(-(vec4(vd,0.)*viewMatrix).xyz),wn); float g=smoothstep(.15,.95,rw.y+.12*sin(rw.x*9.+vW.x*.7+uTime*1.3)*sin(rw.z*8.-uTime)); // the bright surface mirrored in wet skin
+    if(mk<2.||mk>2.5&&mk<4.5) gEm+=(uRim*.55+vec3(.18,.28,.3))*g*g*(.05+.42*fr)*(1.-gRo*.75)*smoothstep(8.,70.,vW.y);
+    if(mk==1.) gEm+=diffuseColor.rgb*(.10+.34*(1.-abs(wn.y)))*smoothstep(8.,90.,vW.y)*(.4+.6*vUv2.y); } // fins let the light through
+#endif
   // moving caustic light on backs in shallow water
   float dp=smoothstep(25.,120.,vW.y); if(dp>0.){ vec2 c=vW.xz*.55+vW.y*.1; float t=uTime*.9; float a=sin(c.x*1.7+t+sin(c.y*1.3-t*.7)*1.4),b=sin(c.y*1.9-t*.8+sin(c.x*1.5+t*.6)*1.4); float k=pow(max(0.,1.-abs(a+b)*.5),5.); gEm+=diffuseColor.rgb*k*dp*max(wn.y,0.)*.9; }
   if(floor(vM.x+.5)==5.){ float e=pow(1.-abs(dot(normal,vd)),1.6); gA=clamp(.12+.72*e+.25*smoothstep(.86,1.,vUv2.y)*step(vM.w,1.1),0.,1.); gEm+=vE.rgb*vE.a*(e*.55+.06+.35*smoothstep(.9,1.,vUv2.y)*step(vM.w,1.1)); }
   gEm+=vec3(1.,.1,.06)*vF.x*(.22+.8*fr); gEm+=vec3(1.,.05,.015)*vF.y*(fr*.85+.035+.035*sin(uTime*14.+vW.z*2.));
   float tp=.5+.5*sin(uTime*16.); gEm+=vec3(1.,.3,.04)*max(vF.z,0.)*(fr*1.25+.05)*(.55+.6*tp);
-  float sh=vF.w>1.4?0.:clamp(vF.w,0.,1.); gEm+=vec3(.55,.9,1.)*sh*(fr*1.3+.25*pow(.5+.5*sin(vW.y*4.+vW.x*2.-uTime*9.),8.));
+  float sh=vF.w>1.4?0.:clamp(vF.w,0.,1.); gEm+=vec3(.3,.75,1.)*sh*(fr*.7+.12*pow(.5+.5*sin(vW.y*4.+vW.x*2.-uTime*9.),8.));
   if(vX.x>.01){ float pu=.5+.5*sin(uTime*5.); gEm+=vec3(.28,1.,.06)*vX.x*(.03+.08*pu+fr*(.45+.75*pu)); }
   if(vS.z>.01) gEm+=vec3(.3,.5,.16)*vS.z*(.04+fr*.35);
   if(vS.y>.01){ float ly=mix(-1.15,1.5,vS.y)+.08*sin(vOP.z*6.+uTime*3.)-vOP.y,on=smoothstep(-.05,.3,ly),ed=exp(-ly*ly*45.); gEm+=vE.rgb*(on*(.05+.32*vS.y*vS.y)*(.35+1.6*dot(diffuseColor.rgb,vec3(.4)))+on*fr*.95)+(vE.rgb*.6+.5)*ed*.8*smoothstep(0.,.15,vS.y)*(1.-smoothstep(.9,1.,vS.y)); }
@@ -5172,7 +5177,7 @@ class Anim {
   step(e, k, key, base, dt, t) {
     const d = this.d, r0 = e.r || 0.5, fl = e.fl || 0, yaw = e.yaw || 0, pit = e.pitch || 0, vx = e.vx || 0, vy = e.vy || 0, vz = e.vz || 0, sd = this.seed;
     let sp = Math.hypot(vx, vy, vz) / base;
-    if (!this.init) { this.init = true; this.y1 = this.y2 = this.ly = yaw; this.p1 = this.p2 = this.lp = pit; this.yr = this.pr = 0; this.sp = sp; this.r = r0; this.amp = 0.4; this.roll = 0; this.fz = this.tg = this.ch = this.iv = this.inf = this.stun = this.inv = this.hide = 0; this.swp = 0.2; this.fL = this.fR = 0; this.key = key; this.evo = 0; this.acc = 0; this.hurt = 0; this.po = this.gh = this.ds = this.la = this.lz = this.yank = this.lp2 = this.ri = this.rt = this.dz = this.bl = this.lroll = this.ro = 0; this.ba = this.babe ? 1 : 0; this.df = new Float32Array(16); this.dm = fl & 1024 ? 1 : 0; if (fl & 64) this.hide = 1; if (fl & 4) this.inf = 1; }
+    if (!this.init) { this.init = true; this.y1 = this.y2 = this.ly = yaw; this.p1 = this.p2 = this.lp = pit; this.yr = this.pr = 0; this.sp = sp; this.r = r0; this.amp = 0.4; this.roll = 0; this.fz = this.tg = this.ch = this.iv = this.inf = this.stun = this.inv = this.hide = 0; this.swp = 0.2; this.fL = this.fR = 0; this.key = key; this.evo = 0; this.acc = 0; this.hurt = 0; this.po = this.gh = this.ds = this.la = this.lz = this.yank = this.lp2 = this.ri = this.rt = this.dz = this.bl = this.lroll = this.ro = 0; this.cs = this.hs = this.hv = this.gl = this.v2 = this.vp = this.lhu = 0; this.csw = 0; this.gu = -1; this.bo = fl & 1; this.ba = this.babe ? 1 : 0; this.df = new Float32Array(16); this.dm = fl & 1024 ? 1 : 0; if (fl & 64) this.hide = 1; if (fl & 4) this.inf = 1; }
     if (this.key !== key) { this.key = key; this.evo = 1; }
     dt = Math.min(dt, 0.1);
     if (dt > 0) {
@@ -5198,13 +5203,23 @@ class Anim {
     // ---- swim
     const size = Math.pow(Math.max(r, 0.12), -0.32), idle = Math.max(0, 1 - S * 2.2), turn = Math.min(1, abs(this.yr) / 2.4);
     let w = (0.75 + 1.35 * Math.min(S, 1.5) + 0.8 * boost * Math.min(1, S * 1.5) + 0.7 * turn + Math.max(0, this.acc) * 0.35) * k.f * size, am = 0.3 + 0.62 * Math.min(S, 1.2) + 0.3 * boost + 0.28 * turn + clamp(this.acc, 0, 2) * 0.16;
+    // burst and glide: wild fish at an easy pace beat a few times, then coast with a still, straight body; whoever lets go of the throttle coasts too
+    const fishy = !k.crab && !k.jelly && !k.tent && !k.wing && !k.upright && !k.paddle && !(k.vert > 1.5), calm = !(fl & -65) && ea < 0 && turn < 0.5;
+    if (dt > 0) { const n = 0.5 + 0.32 * sin(t * (0.55 + sd * 0.5) + sd * 40) + 0.24 * sin(t * (1.27 + sd * 0.4) + sd * 17), g = !fishy || !calm ? 0 : key[1] === ':' ? sm(0.12, 0.6, -this.acc) : sm(0.56, 0.8, n) * sm(0.12, 0.3, S) * (1 - sm(1.15, 1.6, S)); this.gl = ease(this.gl, g, dt, g > this.gl ? 4 : 7); }
+    if (this.gl > 0.01) { am *= 1 - (k.long ? 0.35 : 0.72) * this.gl; w *= 1 - 0.55 * this.gl; }
+    // a start from rest or a sudden sprint: the body snaps into a C and whips straight
+    if (dt > 0) { this.csw -= dt; const go = fishy && !on && !(fl & 0x2810) && (this.acc > 1.05 && S < 1 || boost && !this.bo || e.dash > 0 && this.ds < 0.2 && S < 2); if (go && this.csw <= 0) { this.cs = 1; this.csw = 1.1; this.cd = this.yr > 0.3 ? 1 : this.yr < -0.3 ? -1 : -(this.cd || 1); } this.bo = boost; this.cs = Math.max(0, this.cs - dt / 0.46); }
+    // somebody bit us: a hard flinch that rings out
+    if (dt > 0) { const h = e.hurt || 0; if (h > this.lhu + 0.06) this.hv += 11 * (this.side || 1); this.lhu = h; const n = dt > 0.03 ? 4 : 2, q = dt / n; for (let i = 0; i < n; i++) { this.hv += (-420 * this.hs - 8.5 * this.hv) * q; this.hs += this.hv * q; } }
     if (this.stun > 0.01) { w *= 1 - 0.7 * this.stun; am *= 1 - 0.6 * this.stun; } if (this.dz > 0.01) { w *= 1 - 0.68 * this.dz; am *= 1 - 0.15 * this.dz; } if (this.fz > 0.01) { w *= 1 + 0.35 * this.fz; am *= 1 + 0.15 * this.fz; }
     if (k.crab) { w = 0.25 + 2.1 * Math.min(1.5, S); am = Math.min(1, S * 2.2 + turn); }
     this.ph += TAU * dt * (w + kick * (k.boss ? 2.2 : 6.5)); if (this.ph > 1e4) this.ph -= TAU * 1500; this.amp = ease(this.amp, am, dt, 5);
     let A = this.amp * k.amp * (1 + kick * 1.25) * (1 - wind * 0.55); if (k.long) A = this.amp * k.amp * (1 + kick * 0.35) * (1 - wind * 0.4);
     // ---- the body trails along the path it swam: lagged headings at mid-body and tail
     const Lr = (k.len - k.zN + k.zA) * r, v = Math.max(S, 0.35) * base, tau = clamp(Lr / v * (k.long ? 0.85 : 1.15), 0.1, 3.6) * k.bend, lim = k.long ? 2.3 : 1.15;
-    if (dt > 0) { const c = (o, x, ta) => o + G.angDiff(o, x) * (1 - Math.exp(-dt / ta)); this.y1 = c(this.y1, yaw, tau * 0.5); this.y2 = c(this.y2, this.y1, tau * 0.5); this.p1 = c(this.p1, pit, tau * 0.5); this.p2 = c(this.p2, this.p1, tau * 0.5); }
+    if (dt > 0) { const c = (o, x, ta) => o + G.angDiff(o, x) * (1 - Math.exp(-dt / ta)); this.y1 = c(this.y1, yaw, tau * 0.5); this.p1 = c(this.p1, pit, tau * 0.5);
+      if (!fishy || k.long) { this.y2 = c(this.y2, this.y1, tau * 0.5); this.p2 = c(this.p2, this.p1, tau * 0.5); }
+      else { const W = clamp(1.9 / tau, 1.4, 12), n = dt > 0.03 ? 4 : 1, q = dt / n; for (let i = 0; i < n; i++) { this.v2 += (W * W * G.angDiff(this.y2, this.y1) - 1.15 * W * this.v2) * q; this.y2 += this.v2 * q; this.vp += (W * W * (this.p1 - this.p2) - 1.3 * W * this.vp) * q; this.p2 += this.vp * q; } } }      // the tail has weight: it swings past the new direction and settles
     let bm = clamp(G.angDiff(yaw, this.y1), -lim * 0.6, lim * 0.6), bt = clamp(G.angDiff(yaw, this.y2), -lim, lim), pm = clamp(G.angDiff(pit, this.p1), -0.5, 0.5), pt = clamp(G.angDiff(pit, this.p2), -0.9, 0.9);
     let lead = clamp(this.yr * 0.13, -0.42, 0.42) + idle * 0.05 * sin(t * 0.9 + sd * 9), leadP = clamp(this.pr * 0.13, -0.35, 0.35);
     if (k.long) { lead *= 1.25; pt += 0.1 * sin(this.ph * 0.37); pm += 0.07 * sin(this.ph * 0.37 + 1); }
@@ -5240,6 +5255,15 @@ class Anim {
     if (this.stun > 0.01) { roll += this.stun * 0.5 * sin(t * 3.1); lead += this.stun * 0.25 * sin(t * 4.3); jaw = Math.max(jaw, this.stun * 0.25); }
     let mode5 = Math.max(this.inv, this.evo);
     if (key === 'moray') { const h = this.hide; if (h > 0.02) { off -= h * 0.35; A = lerp(A, 0.25, h); lead += h * 0.3 * sin(t * 0.8 + sd * 9); leadP += h * 0.12 * sin(t * 1.1); jaw = Math.max(jaw, h * (0.16 + 0.12 * sin(t * 2.2))); mode5 = 1.5 + h; bm *= 1 - h; bt *= 1 - h; } }
+    if (fishy) {
+      const cr = Math.min(1, S), sw = sin(this.ph);
+      if (!on) { off += 0.035 * sin(this.ph * 2 + 0.6) * cr * (1 - this.gl); roll += 0.055 * sin(this.ph + 0.9) * cr * this.amp; fy += 0.02 * sin(this.ph * 0.5 + sd * 9) * cr; lead -= 0.05 * sw * cr * this.amp; }     // every beat pushes: the body surges, rolls and nods a little
+      sweep -= 0.2 * this.gl; fL += 0.1 * this.gl; fR += 0.1 * this.gl; leadP -= 0.04 * this.gl;
+      if (idle > 0.05 && !on) { const a = sin(t * 0.43 + sd * 31) * sin(t * 0.97 + sd * 13), g = a * a * a * 2.2; lead += idle * g * 0.34; leadP += idle * 0.1 * sin(t * 0.61 + sd * 23); bt -= idle * g * 0.18; }                 // looks around while it hovers
+      if (this.cs > 0) { const x = 1 - this.cs, b = bump(0, 0.24, 0.5, x), u = bump(0.22, 0.46, 1, x), q = this.cd * (k.long ? 0.8 : 1); coil += q * 0.4 * b - q * 0.14 * u; lead += q * 0.24 * b; bt -= q * 0.42 * b - q * 0.5 * u; stretch *= 1 - 0.07 * b + 0.07 * u; A *= 1 + 0.75 * u; sweep = lerp(sweep, 1.05, Math.max(b, u) * 0.8); off += 0.12 * u; }
+    }
+    if (abs(this.hs) > 0.002) { const q = clamp(this.hs, -0.6, 0.6); roll += q * 0.95; lead += q * 0.55; bm -= q * 0.5; bt -= q * 0.9; stretch *= 1 - 0.22 * abs(q); fL += abs(q) * 0.7; fR += abs(q) * 0.7; }
+    if (this.gu >= 0) { this.gu += dt; const x = this.gu; if (x > 0.62) this.gu = -1; else { jaw = Math.max(jaw, 0.42 * bump(0.05, 0.12, 0.2, x) + 0.3 * bump(0.26, 0.33, 0.42, x)); leadP += 0.24 * bump(0.08, 0.24, 0.5, x); stretch *= 1 - 0.06 * bump(0.1, 0.25, 0.4, x) + 0.05 * bump(0.35, 0.45, 0.6, x); } }
     if (idle < 0.6 && dt > 0 && !on) jaw = Math.max(jaw, 0); else if (!on && !k.crab) jaw = Math.max(jaw, 0.06 + 0.05 * sin(t * 2.4 + sd * 30));
     // ---- banking
     if (!k.crab && !k.jelly && k.tent !== 3) { this.roll = ease(this.roll, clamp(-this.yr * 0.3 * Math.min(1, 0.3 + S), -0.85, 0.85) * (k.long ? 0.7 : 1), dt || 0.001, 5); roll += this.roll; }
@@ -5273,7 +5297,7 @@ class Anim {
     if (pl0) { const L = this.ld || (this.ld = new Float32Array(16)); for (let i = 2; i < 15; i++) L[i] = d[i]; this.lroll = roll; }
     const hu = clamp((e.hurt || 0) * 4, 0, 1); this.hurt = hu; d[20] = hu; d[21] = this.fz; d[22] = Math.max(this.tg, this.ch * 0.45); d[23] = clamp(mode5, 0, 2.5); if (key !== 'moray') d[23] = Math.min(1, d[23]); d[20] = Math.min(1, d[20]) + 2 * Math.round(this.po * 63) + 128 * Math.round(this.dm * 15); d[21] = clamp(this.fz, 0, 1) + 2 * Math.round(this.gh * 63) + 128 * Math.round(31 * this.ri * sm(0.15, 2.1, this.rt)) + 4096 * Math.round(this.dz * 15);
     // ---- transform; fun.js adds rolls, dancing, swelling
-    let gx = 1, gz = 1; const fu = G.Fun && G.Fun.pose(e, sd); if (fu) { roll += fu.roll; ry += fu.yaw; rp += fu.pitch; fy += fu.y; gx = fu.sx; gz = fu.sz; }
+    let gx = 1, gz = 1; if (this.gu >= 0) gx = 1 + 0.13 * bump(0.08, 0.2, 0.55, this.gu); const fu = G.Fun && G.Fun.pose(e, sd); if (fu) { roll += fu.roll; ry += fu.yaw; rp += fu.pitch; fy += fu.y; gx *= fu.sx; gz = fu.sz; }
     const up = k.upright, bob = idle * (1 - sway) * (k.crab ? 0 : 0.05 * sin(t * 1.5 + sd * 12)); _e.set(up ? 0.12 * live * sin(t * 0.6 + sd * 7) : -(pit + fp + rp), up ? sd * TAU + t * 0.1 * live : yaw + ry, roll); _q.setFromEuler(_e); const sc = r * (1 + 0.12 * sin(this.evo * PI)); _m.compose(_p.set(e.x + mvx, e.y + (fy + bob * live) * r + mvy, e.z + mvz), _q, _s.set(sc * gx, sc * (fu && fu.sy || gx), sc * gz)); _m.toArray(this.m); this.m[15] = 1 + this.ba;
   }
   // which strains show on the body and how far they have grown. Returns the overlay to draw or null. now = build immediately (menu, icons)
@@ -5367,7 +5391,7 @@ function frameOf(k, d, sc, out) {
   const cx = cos(hx), sx = sin(hx), c = cos(hy), s = sin(hy), Yx = -s * sx, Yy = c, Yz = -s * cx, Zx = c * sx, Zy = s, Zz = c * cx; ox += Yx * py; oy += Yy * py; oz += Yz * py + d[10];
   if (ax) out.set(cx, -Zx, Yx, ox, 0, -Zy, Yy, oy, -sx, -Zz, Yz, oz, 0, 0, 0, 1); else out.set(cx, Yx, Zx, ox, 0, Yy, Zy, oy, -sx, Yz, Zz, oz, 0, 0, 0, 1); return is;
 }
-const GL3 = [[0.2254033, 0.5555556], [1, 0.8888889], [1.7745967, 0.5555556]], _A = new THREE.Matrix4(), _B = new THREE.Matrix4(), _C = new THREE.Matrix4();
+const AXH = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1), GL3 = [[0.2254033, 0.5555556], [1, 0.8888889], [1.7745967, 0.5555556]], _A = new THREE.Matrix4(), _B = new THREE.Matrix4(), _C = new THREE.Matrix4();
 // poses the back half b behind the front half s; fills b.m, b.d and the seam instance s.sw
 function join(s, p, e, base, dt, t) {
   let b = s.b; if (!b || s.bp !== p) { b = s.b = new Anim(1); b.seed = s.seed; b.ph = s.ph; s.bp = p; if (!s.sw) s.sw = { m: new Float32Array(16), d: new Float32Array(24) }; } b.asPl = s.d && e.pid !== undefined; if (p.wave) b.ph = s.ph + p.off;
@@ -5450,14 +5474,17 @@ G.Fish = {
     for (const c of comps.values()) if (c.bs) for (const b of c.bs) { if (b.n) { stats.draws++; stats.tris += b.n * b.g.index.count / 3; } b.flush(true); }
     for (let i = 0; i < pools.length; i++) pools[i].upload();
   },
+  gulp(p) { const s = states.get(p.pid !== undefined ? 'p' + p.pid : p.id); if (s && s.init && !(s.gu >= 0 && s.gu < 0.2)) s.gu = 0; },      // swallows: two chews, the throat swells
   clear() { states.clear(); stats.draws = stats.tris = stats.shown = stats.states = 0; for (const b of batches.values()) { b.n = 0; b.flush(); } for (const c of comps.values()) if (c.bs) for (const b of c.bs) { b.n = 0; b.flush(); } },
   // where a hat sits: matrix of the player's body and the top of its head in model space
   anchor(p) {
     const s = states.get(p.pid !== undefined ? 'p' + p.pid : p.id); if (!s || !s.init) return null; const k = K[keyOf(p)]; if (!k || !k.geoLo) return null;
     if (!k.hat) { const P = k.geoHi.attributes.position.array, A = k.geoHi.attributes.aPart.array, z1 = k.zN * 0.72, z0 = k.zN * 0.22, ys = []; let w = 0; for (let i = 0; i < P.length / 3; i++) { const x = abs(P[i * 3]), y = P[i * 3 + 1], z = P[i * 3 + 2]; if (z < z0 || z > z1 || (A[i * 4] | 0) % 32 === T.FIN) continue; if (x < 0.3) ys.push(y); if (y > -0.3) w = Math.max(w, x); } ys.sort((a, b) => a - b); k.hat = { y: ys.length ? ys[Math.floor((ys.length - 1) * 0.97)] : 0.7, z: (z0 + z1) / 2, s: clamp(w * 1.15, 0.55, 1.15) }; }
-    return { m: s.m, y: k.hat.y - 0.06, z: k.hat.z, s: k.hat.s };
+    // the spot on the bent body, so the hat follows the head. s.m carries the numbers of the halves in its last row: they must not reach a normal mesh (it would be torn to the horizon)
+    const M = s.at || (s.at = new THREE.Matrix4()), E = M.fromArray(s.m).elements; E[3] = E[7] = E[11] = 0; E[15] = 1; const y = k.hat.y - 0.06, z = k.hat.z; if (!k.hs) return { m: E, y, z, s: k.hat.s };
+    const ax = k.hs.ax; frameOf(k, s.d, ax ? { c: y, cy: -z, w: 0.3, h: 0.3 } : { c: z, cy: y, w: 0.3, h: 0.3 }, _B); M.multiply(_B); if (ax) M.multiply(AXH); return { m: E, y: 0, z: 0, s: k.hat.s };
   },
-  stats: () => stats,
+  stats: () => stats, poses: () => states,
   // which model stands for a half, and the numbers of a combination (dev pages)
   backKey: (mix, form) => backKey(mix, 'p:' + form), pair: (a, b) => { const p = pairOf(a, b); return { s: p.s, wx: p.wx, wy: p.wy, cutF: p.a.cu[1], cutB: p.b.cu[2], ax: [p.a.cu[0], p.b.cu[0]], F: p.a.hs.f, eF: [p.a.hs.low, p.a.hs.hi], eB: [p.b.hs.low, p.b.hs.hi, p.b.hs.big], B: p.b.hs.b, sx: p.sx, sy: p.sy }; },
   kinds: () => Object.keys(K), tris: key => assets(key).tri,
@@ -9888,6 +9915,127 @@ G.Fun = { pose, event, fx, sync, hud, clear };
 
 </script>
 <script>
+// BATIK ŞEHİR 3D — post.js : what happens to the picture between the scene and the screen. G.Post = { init(renderer), render(scene, camera, info), off, stats() }.
+// The scene goes into a multisampled half-float target with exactly the colours the canvas would get, then: contact shading and real sun shadows
+// of everything solid (half size), glow, light streaks from the sun, murk that softens far things, speed blur, grading. Quality 0 draws straight to the canvas.
+'use strict';
+(() => {
+  let R = null, main = null, half = null, half2 = null, dn = [], up = [], rays = null, rays2 = null, W = 0, H = 0, ok = false, tier = -1, sc = null, cam = null, tri = null, sun = null, lit = null, sunN = 0;
+  const T = v => ({ value: v }), V2 = () => new THREE.Vector2(), V3 = () => new THREE.Vector3();
+  const U = { tC: T(null), tD: T(null), tA: T(null), tB: T(null), tS: T(null), tR: T(null), uPx: T(V2()), uTan: T(V2()), uNF: T(V2()), uSun: T(V3()), uSunUv: T(new THREE.Vector4()), tL: T(null), uL: T(new THREE.Matrix4()), uLs: T(new THREE.Vector4()), uShade: T(new THREE.Vector4()), uFog: T(0.01), uTime: T(0), uFx: T(new THREE.Vector4()), uDir: T(V2()), uTint: T(V3()) };
+  const VS = `varying vec2 vUv; void main(){ vUv=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
+  const COM = `precision highp float; precision highp sampler2D; varying vec2 vUv; uniform sampler2D tC,tD,tA,tB,tS,tR; uniform vec2 uPx,uTan,uNF,uDir; uniform vec3 uSun,uTint; uniform vec4 uSunUv,uShade,uFx; uniform float uFog,uTime;
+  float lin(float d){ return uNF.x*uNF.y/(uNF.y-d*(uNF.y-uNF.x)); }
+  float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+  vec3 T(vec2 u){ vec3 c=texture2D(tC,u).rgb; return c.r+c.g+c.b<90.&&c.r+c.g+c.b>-9.?clamp(c,0.,1.35):vec3(0.); } // a broken pixel must not spread
+  float lum(vec3 c){ return dot(c,vec3(.3,.59,.11)); }`;
+  const FS = {
+    // r: open sky above this spot (contact shading), g: sunlight that gets here, b: distance for the blur
+    shade: `uniform sampler2D tL; uniform mat4 uL; uniform vec4 uLs;
+    vec3 at(ivec2 q){ float z=lin(texelFetch(tD,q,0).x); vec2 u=(vec2(q)+.5)*uPx; return vec3((u*2.-1.)*uTan*z,-z); }
+    void main(){
+      ivec2 q=ivec2(gl_FragCoord.xy)*2, m=ivec2(1./uPx)-1; q=min(q,m); vec3 P=at(q); float z=-P.z; if(z>uFx.w){ gl_FragColor=vec4(1.,1.,z,1.); return; }
+      vec3 l=P-at(max(q-ivec2(1,0),ivec2(0))),r=at(min(q+ivec2(1,0),m))-P,d=P-at(max(q-ivec2(0,1),ivec2(0))),u=at(min(q+ivec2(0,1),m))-P;
+      vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(d.z)<abs(u.z)?d:u)+vec3(0.,0.,1e-9)); if(dot(n,P)>0.)n=-n;
+      float rad=uShade.z,px=rad/(z*uTan.y*2.)/uPx.y; px=clamp(px,6.,uShade.w/uPx.y); float rw=px*uPx.y*z*uTan.y*2.,a0=ign(gl_FragCoord.xy)*6.2832,s=0.,k0=ign(gl_FragCoord.yx+7.3);
+      for(int i=0;i<AON;i++){ float f=(float(i)+k0)/float(AON),a=a0+float(i)*2.39996; ivec2 o=q+ivec2(vec2(cos(a),sin(a))*f*px); if(o.x<0||o.y<0||o.x>m.x||o.y>m.y)continue; vec3 v=at(o)-P; float D=length(v)+1e-4; s+=max(dot(v,n)/D-.12-.0015*z/D,0.)*max(0.,1.-D/(rw*1.15)); }
+      float ao=max(0.,1.-s*uShade.x/float(AON)),sh=1.;
+      float nl=dot(n,uSun); if(uShade.y>.01&&nl>-.05){ vec4 c=uL*vec4(P+n*(.05+uLs.y*1.6*(1.-nl)+z*.002),1.); vec3 g=c.xyz*.5+.5; vec2 b2=abs(c.xy); float fade=1.-smoothstep(.8,.97,max(b2.x,b2.y));
+        if(fade>0.&&g.z<1.){ g.z-=uLs.z; float w=0.,bz=0.; for(int i=0;i<6;i++){ float a=a0+float(i)*2.39996,rr=sqrt((float(i)+.5)/6.); float t=texture2D(tL,g.xy+vec2(cos(a),sin(a))*rr*uLs.x*9.).x; if(t<g.z){ bz+=g.z-t; w++; } }
+          if(w>0.){ float R=clamp(bz/w*uLs.w,1.2,9.),k=0.; for(int i=0;i<12;i++){ float a=a0+float(i)*2.39996,rr=sqrt((float(i)+.5)/12.); k+=step(texture2D(tL,g.xy+vec2(cos(a),sin(a))*rr*uLs.x*R).x,g.z); } sh=1.-k/12.*fade; } } sh=mix(1.,sh,smoothstep(-.05,.2,nl)); }
+      gl_FragColor=vec4(ao,sh,z,1.); }`,
+    blurA: `void main(){ ivec2 q=ivec2(gl_FragCoord.xy),m=textureSize(tA,0)-1,o=ivec2(uDir); vec4 c=texelFetch(tA,q,0); vec2 s=c.rg; float w=1.; for(int i=-3;i<=3;i++){ if(i==0)continue; vec4 t=texelFetch(tA,clamp(q+o*i,ivec2(0),m),0); float k=exp(-float(i*i)*.12)*max(0.,1.-abs(t.b-c.b)/(.03*c.b+.06)); s+=t.rg*k; w+=k; } gl_FragColor=vec4(s/w,c.b,1.); }`,
+    down: `void main(){ gl_FragColor=vec4((T(vUv+uDir*vec2(-1.,-1.))+T(vUv+uDir*vec2(1.,-1.))+T(vUv+uDir*vec2(-1.,1.))+T(vUv+uDir)+T(vUv))*.2,1.); }`,
+    // glow: only what is brighter or much more colourful than its surroundings can be
+    bright: `void main(){ vec3 c=texture2D(tC,vUv).rgb; float M=max(c.r,max(c.g,c.b)),m=min(c.r,min(c.g,c.b)),k=smoothstep(.6,1.02,M*.8+(M-m)*.32); vec3 a=texture2D(tC,vUv+uDir*3.).rgb+texture2D(tC,vUv-uDir*3.).rgb; k*=.35+.65*smoothstep(-.02,.22,M-max(a.r,max(a.g,a.b))*.5); gl_FragColor=vec4(c*c*k,1.); }`,
+    upb: `void main(){ vec3 s=texture2D(tC,vUv).rgb*4.; vec2 o=uDir; s+=(texture2D(tC,vUv+vec2(o.x,0.)).rgb+texture2D(tC,vUv-vec2(o.x,0.)).rgb+texture2D(tC,vUv+vec2(0.,o.y)).rgb+texture2D(tC,vUv-vec2(0.,o.y)).rgb)*2.+texture2D(tC,vUv+o).rgb+texture2D(tC,vUv-o).rgb+texture2D(tC,vUv+vec2(o.x,-o.y)).rgb+texture2D(tC,vUv+vec2(-o.x,o.y)).rgb; gl_FragColor=vec4(s/16.*uFx.x+texture2D(tB,vUv).rgb,1.); }`,
+    // streaks: bright open water, smeared away from the sun, cut by whatever swims or stands in front
+    rays: `void main(){ vec2 d=(uSunUv.xy-vUv)/uSunUv.w; float n=ign(gl_FragCoord.xy),s=0.; for(int i=0;i<18;i++){ vec2 u=vUv+d*(float(i)+n)/18.; if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)break; float z=texture2D(tD,u).x; s+=step(.99995,z)*smoothstep(uFx.y,uFx.y+.3,lum(texture2D(tC,u).rgb))*(1.-float(i)/22.); } gl_FragColor=vec4(vec3(s/11.),1.); }`,
+    rays2: `void main(){ vec2 d=(uSunUv.xy-vUv)*.035; float s=0.; for(int i=0;i<8;i++)s+=texture2D(tC,vUv+d*(float(i)-2.)*.5).r; gl_FragColor=vec4(vec3(s/8.),1.); }`,
+    final: `void main(){
+      vec2 e=vUv-.5; float r2=dot(e,e),edge=smoothstep(.06,.5,r2); vec2 wob=vec2(sin(vUv.y*17.+uTime*1.1)+sin(vUv.y*31.-uTime*1.7)*.5,cos(vUv.x*15.+uTime*.9))*.0011*edge; vec2 uv=vUv+wob;
+      vec3 c; float sp=uFx.y*smoothstep(.03,.42,r2);
+      if(sp>.004){ float j=ign(gl_FragCoord.xy)-.5; c=vec3(0.); for(int i=0;i<7;i++){ float k=1.-(float(i)+j)/7.*sp*.085; vec2 q=.5+(uv-.5)*k; c+=T(q); } c/=7.; }
+      else { c=T(uv); vec3 n=T(uv+vec2(uPx.x,0.))+T(uv-vec2(uPx.x,0.))+T(uv+vec2(0.,uPx.y))+T(uv-vec2(0.,uPx.y)); vec3 h=c-n*.25; c+=clamp(h*.32,-.05,.05); }
+      float ca=.0016*edge*(1.+uFx.y*2.5); c.r=mix(c.r,T(uv+e*ca*2.).r,.7*edge); c.b=mix(c.b,T(uv-e*ca*2.).b,.7*edge);
+      float dz=texture2D(tD,uv).x,z=lin(dz),D=z*length(vec3((uv*2.-1.)*uTan,1.)),sky=step(.99995,dz),f=exp(-uFog*uFog*D*D);
+      vec4 a=texture2D(tA,uv); float vis=f*(1.-sky); c*=mix(1.,a.r,vis); c=mix(c,c*uTint,(1.-a.g)*uShade.y*vis);
+      // murk: far things lose their edges, not only their colour
+      float mk=(1.-f)*.75*(1.-sky*.6); if(mk>.02)c=mix(c,texture2D(tS,uv).rgb,mk*.8);
+      c+=uSunUv.z*texture2D(tR,uv).r*vec3(.75,.95,1.)*.5*(1.-c*.6);
+      vec3 b=texture2D(tB,uv).rgb*uFx.x; c=c+b*(1.-clamp(c,0.,1.)*.55);
+      float L=lum(c); c=mix(vec3(L),c,1.14); c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.42); c+=(1.-L)*(1.-L)*vec3(-.012,.0,.014)+L*L*vec3(.016,.006,-.012);
+      c*=1.-.3*smoothstep(.16,.62,r2); gl_FragColor=vec4(c+(ign(gl_FragCoord.xy+fract(uTime)*61.)-.5)/255.,1.); }`,
+  };
+  const M = {}, mat = (k, def) => M[k + (def || '')] || (M[k + (def || '')] = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS, fragmentShader: (def ? '#define AON ' + def + '\n' : '') + COM + FS[k], depthTest: false, depthWrite: false, toneMapped: false, fog: false, blending: THREE.NoBlending }));
+  const rt = (w, h, type, nearest) => new THREE.WebGLRenderTarget(Math.max(1, w | 0), Math.max(1, h | 0), { type, depthBuffer: false, minFilter: nearest ? THREE.NearestFilter : THREE.LinearFilter, magFilter: nearest ? THREE.NearestFilter : THREE.LinearFilter });
+  const drop = () => { for (const t of [main, half, half2, rays, rays2, ...dn, ...up]) if (t) { if (t.depthTexture) t.depthTexture.dispose(); t.dispose(); } main = half = half2 = rays = rays2 = null; dn = []; up = []; };
+  function size(w, h, q) {
+    drop(); W = w; H = h; tier = q; const HF = THREE.HalfFloatType;
+    main = new THREE.WebGLRenderTarget(w, h, { type: HF, samples: 4, colorSpace: THREE.SRGBColorSpace, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    main.isXRRenderTarget = true; main.texture.internalFormat = 'RGBA16F';                                 // = shade and encode exactly as for the canvas, so no material looks different
+    main.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); main.depthTexture.minFilter = main.depthTexture.magFilter = THREE.NearestFilter;
+    half = rt(w / 2, h / 2, HF, false); half2 = rt(w / 2, h / 2, HF, false); for (let i = 0; i < 6; i++) { dn.push(rt(w >> i + 1, h >> i + 1, HF)); up.push(rt(w >> i + 1, h >> i + 1, HF)); } rays = rt(w / 4, h / 4, HF); rays2 = rt(w / 4, h / 4, HF);
+  }
+  const pass = (m, to) => { tri.material = m; R.setRenderTarget(to); R.render(sc, cam); };
+  const v = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), fw = new THREE.Vector3(), M4 = new THREE.Matrix4(), eye = new THREE.Vector4(), lw = new THREE.Matrix4();
+  let glow = 0.55, speed = 0, sunK = 0;
+  // the scene once more, seen from the sun; only its depth is used. The light camera sits where the real one is (a parallel view may look backwards), so everything
+  // that fades or shrinks with the distance to the player looks the same in both pictures, and the materials keep their programs.
+  function sunMap(scene, camera, q, fog) {
+    const n = q > 1 ? 2048 : 1280, A = q > 1 ? 72 : 52; sunN++;
+    if (!sun || sun.width !== n) { if (sun) { sun.depthTexture.dispose(); sun.dispose(); } sun = new THREE.WebGLRenderTarget(n, n, { colorSpace: THREE.SRGBColorSpace, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); sun.isXRRenderTarget = true; sun.texture.internalFormat = 'RGBA8'; sun.depthTexture = new THREE.DepthTexture(n, n, THREE.UnsignedIntType); sun.depthTexture.minFilter = sun.depthTexture.magFilter = THREE.NearestFilter; sunN = 0; }
+    if (!lit) { lit = new THREE.OrthographicCamera(-1, 1, 1, -1, -230, 230); lit.layers.set(1); }
+    if (sunN % (q > 1 ? 1 : 2) === 0) {
+      const u8 = G.Ocean.uniform.value, cp = camera.position; Z.set(u8[12] * 0.8, u8[13], u8[14] * 0.8).normalize(); X.set(0, 0, 1).cross(Z).normalize(); Y.crossVectors(Z, X);
+      fw.set(0, 0, -1).transformDirection(camera.matrixWorld); v.copy(cp).addScaledVector(fw, A * 0.55); const tx = 2 * A / n, ax = Math.round(v.dot(X) / tx) * tx - cp.dot(X), ay = Math.round(v.dot(Y) / tx) * tx - cp.dot(Y);
+      lit.left = ax - A; lit.right = ax + A; lit.top = ay + A; lit.bottom = ay - A; lit.updateProjectionMatrix(); lit.position.copy(cp); M4.makeBasis(X, Y, Z); lit.quaternion.setFromRotationMatrix(M4); lit.updateMatrixWorld();
+      // solid things throw shadows; the lamps are on that layer too, so no material is rebuilt
+      if (sunN % 30 === 0) scene.traverse(o => { if (o.isLight) o.layers.enable(1); else if (o.isMesh && o.material && o.material.depthWrite && !o.material.transparent) o.layers.enable(1); });
+      const ey = G.CAM_EYE && G.CAM_EYE.value; if (ey) { eye.copy(ey); ey.set(0, 0, -0.01, 0); } const bg = scene.background; scene.background = null; R.setRenderTarget(sun); R.clear(); R.render(scene, lit); scene.background = bg; if (ey) ey.copy(eye);
+      M4.multiplyMatrices(lit.projectionMatrix, lit.matrixWorldInverse); lw.copy(M4);
+    }
+    U.tL.value = sun.depthTexture; U.uL.value.multiplyMatrices(lw, camera.matrixWorld); U.uLs.value.set(1 / n, 2 * A / n, 0.05 / 460, 460 * 0.035 / (2 * A / n));
+  }
+  G.Post = {
+    off: false, lite: 0,                                               // lite: 1 no shadows and contact shading, 2 straight to the canvas (main.js raises it on slow machines)
+    init(r) {
+      R = r; sc = new THREE.Scene(); sc.matrixWorldAutoUpdate = false; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); tri = new THREE.Mesh(g); tri.frustumCulled = false; sc.add(tri);
+      // at the rim of a triangle smoothing carries interpolated values a hair below zero, and pow() of a negative number is "not a number": thin black lines along light shafts, windows, glows. Every shader gets a pow() that cannot do that.
+      const gl = r.getContext(), src = gl.shaderSource; gl.shaderSource = function (s, t) { return src.call(gl, s, t.replace('#define varying in\n', '#define varying in\n#define pow(a,b) pow(max(a,0.),b)\n')); };
+      ok = r.capabilities.isWebGL2 && !!gl.getExtension('EXT_color_buffer_float') && !!gl.getExtension('OES_texture_float_linear') !== null;
+    },
+    // info: { all: creatures, speed 0..1, dt, t, sunny }
+    render(scene, camera, info) {
+      const q = G.QUALITY === undefined ? 1 : G.QUALITY, I = info || {};
+      if (!ok || q === 0 || G.Post.off || G.Post.lite > 1) { if (main) drop(); W = 0; R.setRenderTarget(null); R.render(scene, camera); return; }
+      const s = R.getDrawingBufferSize(v2); if (s.x !== W || s.y !== H || tier !== q) size(s.x, s.y, q);
+      R.setRenderTarget(main); R.clear(); R.render(scene, camera);
+      const O = G.Ocean, u8 = O && O.uniform ? O.uniform.value : null, L = O && O.lights, tn = Math.tan(camera.fov * Math.PI / 360), dt = I.dt || 0.016;
+      U.uPx.value.set(1 / W, 1 / H); U.uTan.value.set(tn * camera.aspect, tn); U.uNF.value.set(camera.near, camera.far); U.uFog.value = u8 ? u8[7] : 0.01; U.uTime.value = (I.t || 0) % 600; U.tD.value = main.depthTexture;
+      if (u8) U.uSun.value.set(u8[12], u8[13], u8[14]).transformDirection(camera.matrixWorldInverse); else U.uSun.value.set(0, 1, 0);
+      const sn = L ? L.sun.intensity / (L.sun.intensity + L.hemi.intensity * 0.9 + 0.01) : 0.5; sunK += (sn - sunK) * Math.min(1, dt * 3);
+      const rich = !G.Post.lite; if (rich && sunK > 0.12) sunMap(scene, camera, q, U.uFog.value); else if (sun) U.tL.value = sun.depthTexture;
+      U.uShade.value.set(2.6, sun && sunK > 0.12 ? Math.min(1, (sunK - 0.12) * 2.1) : 0, 1.9, 0.12); U.uTint.value.set(0.40, 0.50, 0.60); U.uFx.value.w = Math.min(160, 1.6 / Math.max(U.uFog.value, 1e-3));
+      if (rich) pass(mat('shade', q > 1 ? 14 : 9), half); else { const cc = R.getClearColor(v3), ca = R.getClearAlpha(); R.setRenderTarget(half); R.setClearColor(0xffffff, 1); R.clear(); R.setClearColor(cc, ca); } U.tA.value = half.texture; U.uDir.value.set(1, 0); pass(mat('blurA'), half2); U.tA.value = half2.texture; U.uDir.value.set(0, 1); pass(mat('blurA'), half); U.tA.value = half.texture;
+      // the picture gets smaller and smaller: [1] is the murk, the rest carries the glow
+      U.tC.value = main.texture; U.uDir.value.set(1 / W, 1 / H); pass(mat('down'), dn[0]); U.tC.value = dn[0].texture; U.uDir.value.set(2 / W, 2 / H); pass(mat('down'), dn[1]);
+      U.tC.value = dn[1].texture; U.uDir.value.set(4 / W, 4 / H); pass(mat('bright'), up[1]); for (let i = 2; i < 6; i++) { U.tC.value = i === 2 ? up[1].texture : dn[i - 1].texture; U.uDir.value.set((1 << i) / W, (1 << i) / H); pass(mat('down'), dn[i]); }
+      U.uFx.value.x = 0.9; let last = dn[5]; for (let i = 4; i >= 2; i--) { U.tC.value = last.texture; U.tB.value = dn[i].texture; U.uDir.value.set((2 << i + 1) / W, (2 << i + 1) / H); pass(mat('upb'), up[i]); last = up[i]; }
+      U.tC.value = last.texture; U.tB.value = up[1].texture; U.uDir.value.set(8 / W, 8 / H); pass(mat('upb'), up[0]);
+      // light streaks
+      v.copy(U.uSun.value); const front = -v.z, rk = u8 ? Math.min(1, u8[25]) * G.smooth(-0.15, 0.45, front) : 0; U.uSunUv.value.z = rk;
+      if (rk > 0.01) { const z = Math.max(0.12, front); U.uSunUv.value.set(0.5 + v.x / z / U.uTan.value.x / 2, 0.5 + v.y / z / tn / 2, rk, Math.max(1.4, Math.hypot(v.x / z / U.uTan.value.x / 2, v.y / z / tn / 2) * 1.6)); U.tC.value = dn[1].texture; U.uFx.value.y = (u8[0] * 0.3 + u8[1] * 0.59 + u8[2] * 0.11) * 1.04; pass(mat('rays'), rays); U.tC.value = rays.texture; pass(mat('rays2'), rays2); U.tR.value = rays2.texture; }
+      speed += ((I.speed || 0) - speed) * Math.min(1, dt * (I.speed > speed ? 7 : 3.5));
+      U.tC.value = main.texture; U.tS.value = dn[1].texture; U.tB.value = up[0].texture; U.uFx.value.x = glow; U.uFx.value.y = speed; pass(mat('final'), null);
+    },
+    uniforms: U, stats: () => ({ ok, W, H, tier, sunK, targets: main ? 16 : 0 }),
+  };
+  const v2 = new THREE.Vector2(), v3 = new THREE.Color();
+})();
+
+</script>
+<script>
 // BATIK ŞEHİR 3D — sim.js : authoritative simulation (host only) + shared player movement. No DOM, no THREE.
 'use strict';
 (function () {
@@ -10005,7 +10153,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     if (p.roll > 0) { const v = (base * 1.25 + 5) * p.rs, k = ease(16, dt); lx += (-cos(p.yaw) * v - lx) * k; ly -= ly * k; lz += (sin(p.yaw) * v - lz) * k; }
     else if (thrust > 0 && vf > 0) vf = Math.max(vf, Math.min(sp, Math.sqrt(vf * vf + lat0 * lat0 * (1 - keep * keep) * 0.8)));   // carving keeps momentum but never adds speed
     p.hs += (thrust - p.hs) * ease(dashing || jet || p.rush > 0 ? 30 : 12, dt);
-    if (thrust > 0) { const t = sp * thrust, k0 = Math.max(0.25, Math.min(1, p.hs / thrust)); vf += (t - vf) * ease(dashing ? 16 : jet ? 9 : p.rush > 0 ? 6 : vf > t ? (vf > t * 1.8 ? 4 : 1.1) : (2.9 + 1.5 * p.bs) * k0, dt); }
+    if (thrust > 0) { const t = sp * thrust, k0 = Math.max(0.25, Math.min(1, p.hs / thrust)); vf += (t - vf) * ease(dashing ? 16 : jet ? 9 : p.rush > 0 ? 6 : vf > t ? (vf > t * 1.8 ? 4 : 1.1) : (2.9 + 1.5 * p.bs + 1.9 * (1 - G.smooth(0.15, 0.7, vf / Math.max(t, 0.1)))) * k0, dt); }      // the first beats from a standstill push hardest
     else if (thrust < 0) { vf += (sp * 0.36 * thrust - vf) * ease((vf > 0.5 ? 2.8 : 1.8) * Math.max(0.2, Math.min(1, -p.hs)), dt); }
     else vf *= exp(-0.75 * dt);                                // long gentle glide
     if (lunging && !p.la) vf += (base * 5.5 + p.r * 12) * dt;
@@ -12089,7 +12237,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   const version = () => {
     let h = 7;
     for (const ch of kinds().join() + '|' + Object.keys(G.FORMS).join()) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
-    return '4.' + (h >>> 0).toString(36);
+    return '5.' + (h >>> 0).toString(36);
   };
 
   let buf = new ArrayBuffer(32768), dv = new DataView(buf), pos = 0;
@@ -13583,7 +13731,7 @@ function applyQuality() {
   camera.far = QUAL[quality].far; camera.updateProjectionMatrix();
 }
 function setQuality(q) {
-  quality = G.clamp(q | 0, 0, 2); G.QUALITY = quality; resScale = 1; autoRes.t = autoRes.n = 0; autoRes.good = 0; autoRes.downs = 0;
+  quality = G.clamp(q | 0, 0, 2); G.QUALITY = quality; resScale = 1; autoRes.t = autoRes.n = 0; autoRes.good = 0; autoRes.downs = 0; if (G.Post) G.Post.lite = 0;
   store.set('batik3d_q', quality);
   document.querySelectorAll('.seg button').forEach(b => { const on = +b.dataset.q === quality; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   applyQuality();
@@ -13601,7 +13749,8 @@ function autoResolution(rawDt) {
   autoRes.t += rawDt; autoRes.n++;
   if (autoRes.t < 1.6) return;
   const f = autoRes.n / autoRes.t; autoRes.t = autoRes.n = 0;
-  if (f < 45 && resScale > 0.5) { resScale = Math.max(0.5, resScale * (f < 30 ? 0.75 : 0.87)); autoRes.good = 0; autoRes.downs++; applyQuality(); }
+  if (f < 45 && G.Post && G.Post.lite < (f < 25 ? 2 : 1) && quality > 0) { G.Post.lite++; autoRes.good = 0; }        // first the shadows go, then the resolution
+  else if (f < 45 && resScale > 0.5) { resScale = Math.max(0.5, resScale * (f < 30 ? 0.75 : 0.87)); autoRes.good = 0; autoRes.downs++; applyQuality(); }
   else if (f > 57 && resScale < 1) { if (++autoRes.good >= 4 + autoRes.downs * 3) { autoRes.good = 0; resScale = Math.min(1, resScale * 1.08); applyQuality(); } }
   else autoRes.good = 0;
 }
@@ -13673,12 +13822,13 @@ let missingModules = [];
 async function boot() {
   if (!window.THREE) { fatal('Oyunun 3D motoru internetten yükleniyor ama şu an ulaşılamadı. İnternet bağlantını kontrol edip sayfayı yenile.'); return; }
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: quality > 0 && !G.Post, powerPreference: 'high-performance' });
   } catch (e) { logErr('webgl', e); fatal('Tarayıcında 3D grafik (WebGL) açılamadı. Tarayıcını güncelle ya da donanım hızlandırmayı aç.'); return; }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
   renderer.info.autoReset = false;
+  if (G.Post) try { G.Post.init(renderer); } catch (e) { logErr('post', e); G.Post = null; }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); toast('Grafik bağlantısı koptu, toparlanıyor'); });
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(62, 1, 0.12, 900);
@@ -14357,6 +14507,7 @@ function onEvent(ev) {
     case 'moss': if (mine && MOSS_TXT[ev.amount]) toast(MOSS_TXT[ev.amount], ev.amount > 5); break;
     case 'wiggle': if (mine) chase.kick = Math.max(chase.kick, 0.2); break;
     case 'eat':
+      if (ev.pid != null && G.Fish.gulp) G.Fish.gulp(ev);
       if (ev.kind === 'player' && ev.pid != null && ev.tpid === myPid) toast(nameOf(ev.pid) + ' seni bütün yuttu');
       if (mine && ev.kind && ev.kind !== 'player') { book.ate(ev.kind); if (strainKey(ev.dna)) dietPop(ev.dna); } break;
     case 'mutate': {
@@ -14906,7 +15057,7 @@ const menuScene = (() => {
   function call2(p, dt) { if (typeof p.update === 'function') p.update(dt, time); }
   function go(n) { i = (n + SHOTS.length) % SHOTS.length; t0 = time; const s = SHOTS[i]; call('Fish', 'clear'); makeEnts(s.cast); setHero(s.form.find(f => has('p:' + f)) || 'fry'); }
   return {
-    get shot() { return i; }, SHOTS, LEN,
+    get shot() { return i; }, SHOTS, LEN, ents,
     start() { on = true; go(0); },
     go,
     stop() { on = false; dropHero(); $('fade').classList.remove('on'); fading = false; call('Fish', 'clear'); },
@@ -15889,8 +16040,17 @@ function tick(dt) {
   if (G.Rings) call('Rings', 'update', dt, time, camera);
   book.tick();
   call('FX', 'update', dt, time);
-  renderer.info.reset();
-  try { renderer.render(scene, camera); } catch (e) { logErr('render', e); }
+  renderer.info.reset(); drawAll(dt);
+}
+// speed blur: only what the player does on purpose (boost, dash, gate, jet), never the normal cruise
+const postInfo = { all: null, speed: 0, dt: 0, t: 0 };
+function drawAll(dt) {
+  try {
+    if (!G.Post) { renderer.render(scene, camera); return; }
+    const m = screen === 'game' ? V.me : null, i = postInfo; i.dt = dt || 0; i.t = time; i.all = m ? V.all : menuScene.ents;
+    i.speed = m && !m.dead ? Math.min(1, (m.fl & 1 ? 0.35 : 0) + (m.rush > 0 ? 0.55 : 0) + (m.dash > 0 ? 0.8 : 0) + (m.jet > 0 ? 0.7 : 0)) : 0;
+    G.Post.render(scene, camera, i);
+  } catch (e) { logErr('render', e); try { renderer.setRenderTarget(null); renderer.render(scene, camera); } catch (e2) { /* ignore */ } if (G.Post) G.Post.off = true; }
 }
 function frame(ts) {
   requestAnimationFrame(frame);
@@ -15925,6 +16085,7 @@ window.__game = {
     for (let i = 0; i < (n || 1); i++) { vt += dt; stepAcc += dt; while (stepAcc >= TICK) { stepAcc -= TICK; hostTick(true); } tick(dt); if (each) each(i, dt); }
     manual = false; tOff = vt - performance.now() / 1000; vt = null; lastFrame = lastTick = performance.now();
   },
+  draw: drawAll,
   tick,                         // one frame without touching the clock
   bite: doBite, skill: doSkill, latch: doLatch, ritual: doRitual, choose, restart, toMenu, setQuality, setMode, book, onEvent,
 };
