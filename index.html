@@ -269,6 +269,9 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border-radius:5px;border
 #mapKey{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:calc((100vw - min(84vh,92vw))/2 - 28px);max-width:210px;font-size:13px;color:#dff1f6;display:grid;gap:7px}#mapKey span{display:flex;align-items:center;gap:9px;line-height:1.25}#mapKey canvas{width:20px;height:20px;flex:none}#mapKey hr{width:100%;border:0;border-top:1px solid rgba(255,255,255,.14);margin:3px 0}
 #deathWhy{font-size:17px;color:#ffd9a8;margin:-4px 0 6px}
 #says{position:absolute;inset:0;overflow:hidden}.say{position:absolute;left:0;top:0;will-change:transform}.say>div{transform:translate(-50%,-100%);width:max-content;max-width:210px;padding:6px 11px;border-radius:14px;background:#fdfbf2;color:#1b2a33;font-size:13.5px;font-weight:600;line-height:1.3;text-align:center;text-shadow:none;box-shadow:0 2px 0 rgba(0,20,30,.35)}
+.say.rude>div{background:#ffe3dc;color:#5a0e0a;font-weight:800;animation:rude .11s linear 6 alternate}.say.rude>div::after{border-top-color:#ffe3dc}@keyframes rude{from{margin-left:-2px}to{margin-left:2px}}
+#mog{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(0,0,0,.6) 100%)}#mog.on{opacity:1}#mog::before,#mog::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000;transition:transform .3s}#mog::before{top:0;transform:translateY(-100%)}#mog::after{bottom:0;transform:translateY(100%)}#mog.on::before,#mog.on::after{transform:none}#mog p{position:absolute;left:0;right:0;top:12vh;margin:0;text-align:center;font:800 20px/1.3 system-ui,sans-serif;color:#fff;text-shadow:0 2px 8px #000}#mog p b{color:#ffd23c}#mog i{position:absolute;left:50%;top:calc(12vh + 34px);width:240px;height:7px;margin-left:-120px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}#mog i::after{content:"";display:block;height:100%;background:#ff4a3a;transform-origin:0 0;transform:scaleX(1)}#mog.on i::after{animation:mogbar 3s linear forwards}@keyframes mogbar{to{transform:scaleX(0)}}
+body.mogging #game{filter:grayscale(.8) contrast(1.15)}
 .say>div::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top:8px solid #fdfbf2;border-bottom:0}
 .pow>div{transform:translate(-50%,-50%) rotate(var(--a));font:900 var(--s)/1 Impact,"Arial Black",sans-serif;letter-spacing:.02em;color:var(--c);-webkit-text-stroke:6px #14202a;paint-order:stroke fill;padding:0;background:none;box-shadow:none;max-width:none}.pow>div::after{display:none}
 @media (max-aspect-ratio:14/10){#mapSide,#mapKey{display:none}}
@@ -438,6 +441,7 @@ body.touch #evolve{right:196px}
   </div>
   <div id="combo" class="hidden"><b id="comboN"></b><span>seri</span><div class="bar"><i id="comboFill"></i></div></div>
   <div id="fxChip" class="hidden"><b id="fxName"></b><div class="bar"><i id="fxFill"></i></div></div>
+  <div id="mog" aria-hidden="true"><p>Moglanıyorsun! <b>Isır</b> ya da <b>X</b> ile dans et</p><i></i></div>
   <div id="says" aria-hidden="true"></div>
   <div id="big"><b id="bigT"></b><span id="bigS"></span></div>
   <div id="gold" class="hidden"><svg viewBox="0 0 24 24"><path d="M12 2 20 20 12 15.500 4 20z"/></svg><span>Altın Hamsi</span></div>
@@ -1106,8 +1110,12 @@ G.mouthOf = (e, out) => {
   add('kofte',   'Köfte',             [0.14, 0.25], 4, 0,   'wander', 'sink',   0, ['any'],            [4, 22],  { fang: 0.3 }, 7);
   add('goldie',  'Altın Hamsi',       [0.24, 0.27], 10, 15, 'flee',   'goldie', 0, ['any'],            [6, 24],  { odd: 0.5 }, 60);
   add('terlik',  'Anne Terliği',      [1.0, 1.3], 60, 17,  'hunt',   'slap',   0, ['any'],            [6, 24],  { odd: 1 }, 30);
-  G.GIFTS = { big: 'DEV OLDUN', tiny: 'MİNİK OLDUN', magnet: 'MIKNATIS', gold: 'ALTIN GÖVDE', nitro: 'NİTRO', hic: 'HIÇKIRIK', drunk: 'BAŞIN DÖNÜYOR', rain: 'KÖFTE YAĞMURU', xp: 'BÜYÜK LOKMA', swap: 'YER DEĞİŞTİRDİNİZ', bomb: 'ŞAKA KUTUSU', hat: 'YENİ ŞAPKA' };
-  G.GIFT_SECS = { big: 13, tiny: 11, magnet: 10, gold: 8, nitro: 9, hic: 9, drunk: 9 };
+  // the rude ones: slippers, moustaches, no manners. They line up in front of a player and stare them down (updateMog in sim.js)
+  add('dayi',    'Atletli Dayı',      [1.0, 1.35], 240, 9,  'hunt',   'mog',    4, ['city', 'plaza'],  [4, 18],  { odd: 0.7, shell: 0.3 }, 110, { dmg: 6, mog: 1 });
+  add('husnu',   'Çene Hüsnü',        [1.2, 1.6], 320, 11,  'hunt',   'mog',    3, ['plaza', 'coral'], [4, 24],  { odd: 0.6, fang: 0.4 }, 150, { dmg: 6, mog: 1 });
+  add('hala',    'Bigudili Hala',     [0.9, 1.2], 200, 10,  'hunt',   'mog',    4, ['coral', 'city', 'kelp'], [3, 16], { odd: 0.7, venom: 0.3 }, 105, { dmg: 6, mog: 1 });
+  G.GIFTS = { big: 'DEV OLDUN', tiny: 'MİNİK OLDUN', magnet: 'MIKNATIS', gold: 'ALTIN GÖVDE', nitro: 'NİTRO', hic: 'HIÇKIRIK', drunk: 'BAŞIN DÖNÜYOR', rain: 'KÖFTE YAĞMURU', xp: 'BÜYÜK LOKMA', swap: 'YER DEĞİŞTİRDİNİZ', bomb: 'ŞAKA KUTUSU', hat: 'YENİ ŞAPKA', mog: 'MOGLANDIN', aura: 'AURA' };
+  G.GIFT_SECS = { big: 13, tiny: 11, magnet: 10, gold: 8, nitro: 9, hic: 9, drunk: 9, mog: 6, aura: 8 };
   G.HATS = ['', 'Fes', 'Silindir', 'Parti külahı', 'Trafik hunisi', 'Aşçı şapkası', 'Pervaneli şapka', 'Güneş gözlüğü', 'Kova', 'Altın hale'];
   G.JUNK = Object.keys(S).filter(k => S[k].junk);              // p.odd = one digit per entry, in this order
   G.ODD_NEED = 2;
@@ -8739,6 +8747,141 @@ def('egg', { zN: 1.3, len: 2.9, vert: 2, cut: 0, f: 1, amp: 0, skin: [1, 1, 0, 0
 
 </script>
 <script>
+// BATIK ŞEHİR 3D — mog.js : the rude ones. Three fish with slippers and moustaches (dayi, husnu, hala) that swear, line up in front of a player and out-stare them.
+// Models only; the rules are in sim.js (updateMog), the words in fun.js. Uses G.FishKit from fish.js.
+'use strict';
+(() => {
+const { T, M, C, H, mixc, norm, cross, add, noise, fbm, cell, mono, PT, Z4, WHITE, N_, Body, cone, fin, rock, glowQ, set, mul, line, shade, lips, def, sm, clamp, lerp, PI, TAU } = G.FishKit;
+const { sin, cos, abs, max, min, pow, sqrt } = Math, both = f => { f(1); f(-1); };
+const bd = m => [PT(0, m), 0, 0, 0], PL = bd(M.PLAIN), LEG = (s, m) => [PT(T.FIN, m === undefined ? M.PLAIN : m), 1, s, 0], hip = p => [p[0], p[1], p[2], 0];
+const sp = (x, e) => Math.sign(x) * pow(abs(x), e), path = pts => { const m = pts.length - 1, f = mono(pts.map((p, i) => [i / m, ...p])), o = [0, 0, 0]; return t => { f(t, o); return [o[0], o[1], o[2]]; }; };
+// ellipsoid with half axes r, optionally boxy (e < 1)
+const ball = (g, c, r, col, part, piv, n, m, e) => g.grid(N_(g.q, n || 6, 3), N_(g.q, m || 10, 5), (u, v) => { const f = u * PI, a = v * TAU, k = e || 1, d = [sp(sin(f), k) * sp(cos(a), k), sp(cos(f), k), sp(sin(f), k) * sp(sin(a), k)]; return { p: [c[0] + d[0] * r[0], c[1] + d[1] * r[1], c[2] + d[2] * r[2]], uv: [0, u], c: typeof col === 'function' ? col(u, v) : col, a: part, b: piv || Z4 }; }, true, false);
+// tube whose rings never twist (the frame is carried along the path), with round ends
+function limb(g, P, rad, seg, sides, col, part, piv) {
+  const n = N_(g.q, seg, 3), at = [], dt = 1e-3; let U = null;
+  for (let i = 0; i <= n; i++) { const u = i / n, a = P(max(0, u - dt)), b = P(min(1, u + dt)), t = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]); if (!U) U = abs(t[1]) > 0.8 ? [0, 0, 1] : [0, 1, 0]; const k = U[0] * t[0] + U[1] * t[1] + U[2] * t[2]; U = norm([U[0] - t[0] * k, U[1] - t[1] * k, U[2] - t[2] * k]); at.push([P(u), U, cross(t, U)]); }
+  g.grid(n, N_(g.q, sides, 4), (u, v) => { const [c, X, Y] = at[Math.round(u * n)], a = v * TAU, r = rad(u, a); return { p: [0, 1, 2].map(i => c[i] + (X[i] * cos(a) + Y[i] * sin(a)) * r), uv: [0, u], c: typeof col === 'function' ? col(u, a) : col, a: part, b: piv || Z4 }; }, true, true);
+}
+
+// a slipper: sole, footbed and the strap. c = middle of the sole, k = size, dir = forward, up
+function slipper(g, c, k, F, U, sole, strap, part, piv, fluffy) {
+  F = norm(F); U = norm(U); const S = cross(U, F), at = (x, y, z) => [0, 1, 2].map(i => c[i] + (S[i] * x + U[i] * y + F[i] * z) * k);
+  const wd = z => 0.36 + 0.08 * z - 0.07 * cos(z * 5);
+  for (const [y, h, col, w] of [[-0.07, 0.075, sole, 1], [0.02, 0.03, C('#ecdcb8'), 0.9]]) g.grid(N_(g.q, 7, 4), N_(g.q, 18, 9), (u, v) => { const f = u * PI, a = v * TAU, s = sp(sin(f), 0.35), z = cos(a); return { p: at(s * sin(a) * wd(z) * w, y + sp(cos(f), 0.6) * h, s * z * 0.98 * w), uv: [0, 0], c: col, a: part, b: piv }; }, true, false);
+  for (const q of [0, 1]) g.grid(N_(g.q, 10, 6), N_(g.q, 5, 3), (u, v) => { const a = (q ? 1 - u : u) * PI, z = 0.1 + v * 0.5, r = (fluffy ? 0.42 + 0.05 * sin(a * 9) : 0.4) - q * 0.05, y = 0.34 - q * 0.05 - 0.1 * v; return { p: at(cos(a) * r, sin(a) * y, z), uv: [0, 0], c: abs(v - 0.5) < 0.12 ? mixc(strap, WHITE, 0.55) : strap, a: part, b: piv }; }, false, false);
+  if (fluffy) for (let i = 0; i < 7; i++) { const a = (i + 0.5) / 7 * PI; ball(g, at(cos(a) * 0.36, sin(a) * 0.32, 0.42), [0.13 * k, 0.13 * k, 0.13 * k], mixc(strap, WHITE, 0.5), part, piv, 4, 6); }
+}
+// a hairy leg with a foot in a slipper. h = hip
+function leg(g, s, h, len, thick, skin, sole, strap, o) {
+  const P = [h[0] * s, h[1], h[2]], b = hip(P), a = LEG(s), L = path([P, [P[0] + s * 0.05, P[1] - len * 0.5, P[2] + 0.07], [P[0] + s * 0.03, P[1] - len, P[2] - 0.02]]); o = o || {};
+  limb(g, L, u => thick * (1 - 0.42 * u + 0.12 * sin(u * PI * 2)), 6, 8, skin, a, b);
+  if (g.q > 0.6 && !o.smooth) for (let i = 0; i < 16; i++) { const u = 0.2 + 0.72 * i / 16, q = i * 2.4, p = L(u), n = [cos(q), -0.35, sin(q)]; cone(g, add(p, n, thick * 0.6), norm(n), 0.075, 0.009, 3, C('#17100c'), M.PLAIN, a, b); }
+  const f = [P[0] + s * 0.05, P[1] - len - 0.03, P[2] + 0.13]; ball(g, f, [0.095, 0.075, 0.23], skin, a, b, 5, 9); if (g.q > 0.6) for (let i = 0; i < 4; i++) ball(g, [f[0] + (i - 1.5) * 0.045, f[1] - 0.015, f[2] + 0.22 - 0.02 * abs(i - 1)], [0.028, 0.03, 0.035], skin, a, b, 3, 5);
+  slipper(g, [f[0], f[1] - 0.075, f[2] + 0.02], 0.34, [s * 0.18, 0, 1], [0, 1, 0], sole, strap, a, b, o.fluffy);
+}
+// a moustache: two fat horns of hair from under the nose. pts of the right half
+function tash(g, pts, r, col, part, piv, hair) {
+  both(s => { const P = path(pts.map(p => [p[0] * s, p[1], p[2]])); limb(g, P, (u, a) => r * pow(sin(min(1, 0.16 + u * 0.84) * PI), 0.75) * (1 - 0.35 * u) * (1 + 0.1 * sin((a || 0) * 5)) + 0.004, 14, 10, (u, a) => mixc(col, hair, 0.5 + 0.5 * sin((a || 0) * 5 + u * 3)), part, piv); });
+}
+// cartoon eye with a heavy lid; look at you from above
+function eye(g, B, s, o) {
+  const a = o.a * PI * s, p = B.P(o.t, a), n = norm(add(B.N(o.t, a), [0, 0.05, 0.55], 1)), U = norm(cross([0, 1, 0], n)), V = cross(n, U), r = o.r, c = add(p, n, -r * 0.25), pv = B.piv(), pt = m => B.part(o.t, m), S = (f, q) => { const k = sin(f); return [0, 1, 2].map(i => n[i] * cos(f) + (U[i] * cos(q) + V[i] * sin(q)) * k); };
+  g.grid(N_(g.q, 6, 4), N_(g.q, 14, 7), (u, v) => { const d = S(u * 1.9, v * TAU); return { p: add(c, d, r), n: d, uv: [0, 0], c: C('#fbf6e8'), a: pt(M.PLAIN), b: pv }; }, true, false);
+  const q = norm(add(n, [-s * 0.1, -0.02, 0.35], 1)), e = add(c, q, r * 0.42), U2 = norm(cross([0, 1, 0], q)), V2 = cross(q, U2);
+  g.grid(N_(g.q, 5, 3), N_(g.q, 14, 7), (u, v) => { const f = u * 1.5, w = v * TAU, k = sin(f), d = [0, 1, 2].map(i => q[i] * cos(f) + (U2[i] * cos(w) + V2[i] * sin(w)) * k); return { p: add(e, d, r * 0.66), n: d, uv: [cos(w) * f / 1.5, sin(w) * f / 1.5], c: C(o.iris), a: pt(M.EYE), b: pv }; }, true, false);
+  // lids: m = tilt (inner corner down), up/low = how far they close
+  for (const [y, k] of [[1, o.up], [-1, o.low]]) if (k) g.grid(5, N_(g.q, 12, 7), (u, v) => { const w = PI * v * y, z = lerp(1.9, lerp(1.45, 0.2, k) + 0.5 * (1 - sin(PI * v)), u), d = S(z, w + (y > 0 ? s * (o.mad || 0) : 0)); return { p: add(c, d, r * 1.17), n: d, uv: [0, 0], c: mixc(C(o.lid), [0.01, 0.01, 0.01], sm(0.92, 1, u) * 0.8), a: pt(M.PLAIN), b: pv }; }, false, y > 0);
+  // brow
+  if (o.brow) limb(g, u => { const x = lerp(-1.25, 1.15, u) * s; return add(add(add(c, U, -x * r), V, r * (1.12 + 0.16 * sin(u * PI) + (o.browTilt || 0) * (u - 0.5))), n, r * 0.62); }, u => r * o.brow * pow(sin(min(1, 0.08 + u * 0.9) * PI), 0.5), 8, 7, C(o.browCol || '#120c08'), pt(M.PLAIN), pv);
+}
+// arm with a fist: pts from the shoulder to the hand
+const arm = (g, pts, r, skin, hand) => { const P = path(pts), e = pts[pts.length - 1]; limb(g, P, u => r * (1 - 0.3 * u + 0.14 * sin(u * PI)), 9, 8, skin, PL, Z4); if (hand) ball(g, e, [r * 1.05, r * 0.95, r * 1.1], skin, PL, Z4, 5, 8); };
+const tail = (g, z, a, b, k, y) => both(s => fin(g, { root: [0, (y || 0) + 0.02 * s, z], V: [0, s, 0], lead: [[-0.12, 0], [0.12, 0.34 * k], [0.42, 0.7 * k], [0.66, 0.86 * k]], trail: [[0.26, 0], [0.36, 0.28 * k], [0.6, 0.6 * k], [0.72, 0.84 * k]], c0: a, c1: b, n: [6, 8], lag: 0.75, th: 0.04, rays: 4 }));
+const dorsal = (g, y, z, a, b, k) => fin(g, { root: [0, y, z], lead: [[0, -0.1], [0.12, 0.22 * k], [0.34, 0.42 * k], [0.6, 0.46 * k]], trail: [[0.86, -0.12], [0.84, 0.1 * k], [0.82, 0.28 * k], [0.8, 0.4 * k]], c0: a, c1: b, n: [8, 7], lag: 0.2, th: 0.04, rays: 6, scal: 5 });
+
+// fl 2048 = the stare: chin up, slow turn from the best side to the other, one slipper taps the beat
+const pose = (chin, mouth) => (d, e, s, t, dt) => {
+  const on = e.fl & 2048 ? 1 : 0, p = d[0]; s.mg = s.mg === undefined ? on : s.mg + (on - s.mg) * (1 - Math.exp(-dt * 6)); const k = s.mg, walk = 0.75 * min(1.2, d[1]) * sin(p) * (1 - k), tap = k * 0.22 * max(0, sin(t * 7));
+  d[12] = 0.1 * (1 - k) + tap; d[13] = d[12] - (walk + tap) / 0.35; d[14] *= 1 - k;
+  d[1] *= 1 - 0.8 * k; d[2] *= 1 - k; d[11] = lerp(d[11], chin + 0.05 * sin(t * 1.5), k); d[3] = lerp(d[3], 0.55 * sin(t * 1.25), k); d[4] *= 1 - 0.5 * k; d[5] *= 1 - 0.5 * k; d[9] *= 1 + 0.05 * k * sin(t * 3.5);
+  // cursing: the mouth never quite rests
+  const y = max(0, sin(t * 0.9 + s.seed * 20)) > 0.55 ? 1 : 0; if (!(s.clock >= 0 && s.clock < 0.6)) d[8] = max(d[8] * (1 - k), mouth * y * (1 - k) * (0.5 + 0.5 * sin(t * 13 + 2 * sin(t * 5))));
+};
+const base = { det: [11, 0.1], amp: 0.75, f: 0.9, env: [0.0, -0.02, 0.15], waves: 0.7, skin: [40, 18, 0.28, 0.36], fin: [0.95, 0.15, 5, 0.3], lodK: 1.5, cap: 10, reach: 1.1, rim: '#bfe4ff', acc: '#ffc24a', accK: 0.4, ts: [384, 192] };
+
+// ================================================================ ATLETLİ DAYI: belly, vest, flat cap, prayer beads and a moustache like a broom
+const dB = new Body({ zN: 1.32, zE: -1.35, cap: 0.07, eb: 0.9, prof: [[0.07, 0.33, 0.2, 0.2, 0.05], [0.18, 0.47, 0.4, 0.4, 0.05], [0.32, 0.56, 0.52, 0.6, 0.02], [0.5, 0.66, 0.54, 0.78, -0.02], [0.66, 0.54, 0.44, 0.62, 0], [0.84, 0.2, 0.2, 0.22, 0.05], [1, 0.09, 0.12, 0.11, 0.08]], h: 0.24, tj: 0.05, aH: 0.64, aF: 0.66, mouth: '#7a1a24', lift: 0.25 });
+const vest = (o, u, v) => {                                    // white ribbed vest, straps over the shoulders, a tea stain
+  const nk = 0.36 + 0.16 * sm(0.3, 0.75, v), low = 0.78, strap = v < 0.34 ? (v > 0.15 && v < 0.29 ? 0.335 : 0.45) : 0.335 + 0.09 * sm(0.72, 1, v), on = sm(strap, strap + 0.006, u) * sm(low, low - 0.008, u); void nk; if (on <= 0) return;
+  set(o, H('#f4f1e6'), on); mul(o, 1 - on * 0.16 * (0.5 + 0.5 * sin(v * 210))); mul(o, 1 - on * 0.22 * noise(u * 14, v * 9)); set(o, H('#b98a4a'), on * 0.6 * sm(0.055, 0.03, Math.hypot(u - 0.52, (v - 0.86) * 0.7))); mul(o, 1 - 0.55 * line(u - strap, 0.006)); mul(o, 1 - 0.5 * line(u - low, 0.006));
+};
+def('dayi', { ...base, body: dB, zN: 1.5, len: 3.5, f: 0.8, lid: '#6f8f97', pose: pose(0.3, 0.55),
+  tex: (u, v, o) => { shade(o, u, v, H('#4b7c8c'), H('#86b3b4'), H('#f0c9a8'), 0.28, 0.5); const h = sm(0.27, 0.31, u) * sm(0.4, 0.36, u) * sm(0.62, 0.8, v); set(o, H('#2a1a12'), 0.75 * h * sm(0.55, 0.7, noise(u * 160, v * 60))); lips(o, dB, u, v, 0.6); vest(o, u, v); },
+  build(g) {
+    const sk = C('#dcae8c'), skd = C('#8fb4b2'), blk = C('#0e0a08'), hr = C('#3a2a1e'), hd = B => B.part(0.12, M.PLAIN), pv = dB.piv(), pt = hd(dB); dB.build(g, 30, 22);
+    both(s => eye(g, dB, s, { t: 0.13, a: 0.31, r: 0.17, iris: '#6a3a16', lid: '#7fa6a8', up: 0.72, low: 0.3, mad: 0.2, brow: 0.36, browTilt: -0.25 }));
+    ball(g, [0, 0.06, 1.33], [0.16, 0.13, 0.15], C('#d98f78'), pt, pv, 6, 10);          // nose
+    tash(g, [[0.0, -0.06, 1.36], [0.2, -0.09, 1.38], [0.42, -0.2, 1.24], [0.6, -0.3, 1.02], [0.72, -0.22, 0.88]], 0.17, blk, pt, pv, hr);
+    // flat cap
+    const cp = C('#6b5a44'), cd = C('#3c3226'); g.grid(N_(g.q, 7, 4), N_(g.q, 18, 9), (u, v) => { const f = u * PI * 0.55, a = v * TAU, r = pow(sin(f), 0.8) * 0.52, z = cos(a) * r * 1.08; return { p: [sin(a) * r, 0.42 + 0.19 * cos(f) + 0.05 * z * (1 - u), 0.72 + z], uv: [0, 0], c: mixc(cp, cd, 0.5 * (abs(((v * 12) % 1) - 0.5) < 0.08 ? 1 : 0) + 0.3 * (u > 0.95 ? 1 : 0)), a: pt, b: pv }; }, true, false);
+    g.grid(3, N_(g.q, 12, 6), (u, v) => { const a = (v - 0.5) * 2.1, r = 0.5 + 0.24 * u; return { p: [sin(a) * r * 0.96, 0.44 - 0.09 * u - 0.05 * a * a, 0.76 + cos(a) * r * 1.02], uv: [0, 0], c: cd, a: pt, b: pv }; }, false, false); g.grid(3, N_(g.q, 12, 6), (u, v) => { const a = (v - 0.5) * 2.1, r = 0.5 + 0.24 * u; return { p: [sin(a) * r * 0.96, 0.425 - 0.09 * u - 0.05 * a * a, 0.76 + cos(a) * r * 1.02], uv: [0, 0], c: cd, a: pt, b: pv }; }, false, true);
+    // gold chain
+    for (let i = 0; i < (g.q > 0.6 ? 22 : 10); i++) { const a = PI * (0.62 + 0.76 * i / (g.q > 0.6 ? 21 : 9)), p = dB.P(0.33, a > PI ? a - TAU : a), n = dB.N(0.33, a > PI ? a - TAU : a); ball(g, add(p, n, 0.03), [0.038, 0.038, 0.038], C('#ffc22e'), PL, Z4, 3, 6); }
+    // one fist on the hip, the other one with the beads
+    arm(g, [[-0.52, -0.06, 0.4], [-0.98, -0.2, 0.2], [-0.92, -0.46, -0.02], [-0.6, -0.42, 0.0]], 0.12, sk, true); arm(g, [[0.52, -0.06, 0.4], [0.92, -0.22, 0.42], [0.98, -0.1, 0.82], [0.88, 0.06, 1.0]], 0.12, sk, true);
+    for (let i = 0; i < 13; i++) { const a = i / 13 * TAU; ball(g, [0.9 + 0.02 * sin(a), -0.17 - 0.19 * cos(a), 1.03 + 0.13 * sin(a)], [0.042, 0.042, 0.042], C(i ? '#c8281e' : '#ffd24a'), PL, Z4, 3, 6); }
+    both(s => leg(g, s, [0.27, -0.6, -0.12], 0.62, 0.13, sk, C('#2a56c8'), C('#3f7bff')));
+    tail(g, -1.28, skd, C('#e08a4a'), 0.85, 0.08); dorsal(g, 0.52, 0.05, skd, C('#e08a4a'), 0.8);
+  } });
+
+// ================================================================ ÇENE HÜSNÜ: more jaw than fish
+const hB = new Body({ zN: 1.35, zE: -1.6, cap: 0.05, ex: 0.8, eb: 0.62, prof: [[0.05, 0.3, 0.2, 0.36, 0.06], [0.14, 0.36, 0.36, 0.56, 0.05], [0.28, 0.42, 0.42, 0.46, 0.03], [0.4, 0.6, 0.5, 0.5, 0.02], [0.52, 0.56, 0.48, 0.44, 0.02], [0.72, 0.3, 0.32, 0.27, 0.03], [0.88, 0.13, 0.16, 0.14, 0.05], [1, 0.08, 0.11, 0.1, 0.06]], h: 0.21, tj: 0.03, aH: 0.6, aF: 0.6, ub: 0.14, mouth: '#6a1420', lift: 0.16 });
+def('husnu', { ...base, body: hB, zN: 1.65, len: 3.8, f: 0.95, lid: '#c98a5e', rim: '#ffe0b0', acc: '#58c8ff', pose: pose(0.42, 0.3),
+  tex: (u, v, o) => { shade(o, u, v, H('#a8602f'), H('#d8935a'), H('#f2c795'), 0.3, 0.62); const m = (x, y, w, h) => line(Math.hypot((u - x) / w, (v - y) / h) - 1, 0.1) * 0.38;     // muscles
+    mul(o, 1 - m(0.42, 0.84, 0.055, 0.12)); for (let i = 0; i < 3; i++) mul(o, 1 - m(0.52 + i * 0.05, 0.92, 0.024, 0.07)); mul(o, 1 - 0.5 * line(v - 1, 0.012) * sm(0.36, 0.4, u) * sm(0.68, 0.64, u));
+    if (u < 0.24) mul(o, 1 - 0.28 * sm(0.62, 0.78, v) * (0.7 + 0.3 * noise(u * 260, v * 160)));               // five o'clock shadow
+    set(o, H('#3a2010'), 0.7 * sm(0.33, 0.36, u) * sm(0.46, 0.42, u) * sm(0.86, 0.95, v) * sm(0.5, 0.65, noise(u * 170, v * 60)));
+    const sh = sm(0.37, 0.378, u) * sm(0.8, 0.79, u) * sm(0.76, 0.74, v - 0.1 * sm(0.6, 0.8, u)); set(o, mixc(H('#12121a'), H('#c8a030'), sm(0.24, 0.19, cell(u * 24, v * 9)) * 0.9), sh); lips(o, hB, u, v, 0.55); },
+  build(g, gg) {
+    const sk = C('#d8935a'), blk = C('#0a0706'), pv = hB.piv(), pt = hB.part(0.1, M.PLAIN); hB.build(g, 30, 24);
+    // the chin, in two halves, hangs on the lower jaw
+    const J = hB.jawPart(M.PLAIN); both(s => ball(g, [s * 0.13, -0.46, 1.34], [0.19, 0.19, 0.21], (u, v) => mixc(sk, C('#8a5430'), 0.35 * sm(0.5, 1, u)), J, pv, 8, 12, 0.72)); both(s => ball(g, [s * 0.36, -0.36, 1.0], [0.11, 0.17, 0.26], sk, J, pv, 6, 9, 0.7));
+    both(s => eye(g, hB, s, { t: 0.12, a: 0.33, r: 0.15, iris: '#2aa8ff', lid: '#b87a4c', up: 0.78, low: 0.55, mad: 0.34, brow: 0.26, browTilt: -0.5 }));
+    ball(g, [0, 0.07, 1.4], [0.09, 0.12, 0.15], sk, pt, pv, 6, 9);
+    tash(g, [[0.0, -0.05, 1.42], [0.18, -0.08, 1.42], [0.38, -0.12, 1.3], [0.56, 0.0, 1.18], [0.56, 0.17, 1.14], [0.45, 0.19, 1.18]], 0.085, blk, pt, pv, C('#3a2416'));
+    // gelled hair, combed back in waves
+    for (let i = 0; i < 9; i++) { const x = (i - 4) / 4; limb(g, u => [x * (0.3 + 0.12 * u), 0.36 + 0.2 * sin(u * 2.5) * (1 - 0.35 * x * x) - 0.12 * x * x, 1.06 - 0.92 * u], u => 0.09 * pow(sin((0.12 + 0.86 * u) * PI), 0.5), 9, 7, (u, a) => mixc(blk, C('#5a4a8a'), 0.35 * max(0, sin(u * 9 + i))), pt, pv); }
+    // chain with a pendant, arms crossed
+    const nk = g.q > 0.6 ? 20 : 9; for (let i = 0; i < nk; i++) { const a = PI * (0.6 + 0.8 * i / (nk - 1)), q = a > PI ? a - TAU : a; ball(g, add(hB.P(0.34, q), hB.N(0.34, q), 0.03), [0.034, 0.034, 0.034], C('#ffc22e'), PL, Z4, 3, 6); } rock(g, [0, -0.56, 0.28], [0, -1, 0.3], 0.09, 0.06, 0.09, 4, C('#ffd24a'), PL, Z4, C('#a86a08'), 0.2);
+    arm(g, [[0.55, 0.0, 0.2], [0.82, -0.32, 0.34], [0.42, -0.56, 0.66], [-0.3, -0.5, 0.62]], 0.15, sk, true); arm(g, [[-0.55, 0.0, 0.2], [-0.82, -0.36, 0.34], [-0.42, -0.68, 0.62], [0.3, -0.68, 0.56]], 0.15, sk, true);
+    both(s => leg(g, s, [0.24, -0.38, -0.42], 0.66, 0.13, sk, C('#101018'), C('#ff3f8e')));
+    tail(g, -1.52, C('#a8602f'), C('#1c1410'), 0.95, 0.06); dorsal(g, 0.44, 0.0, C('#a8602f'), C('#1c1410'), 0.95); glowQ(gg, [0.0, 0.32, 1.42], 0.16, '#ffffff', pt, pv);
+  } });
+
+// ================================================================ BİGUDİLİ HALA: curlers, bath robe, moustache, and the second slipper is in her hand
+const aB = new Body({ zN: 1.2, zE: -1.25, cap: 0.07, eb: 0.95, prof: [[0.07, 0.36, 0.26, 0.24, 0.03], [0.18, 0.5, 0.44, 0.42, 0.02], [0.32, 0.54, 0.5, 0.5, 0], [0.5, 0.68, 0.56, 0.64, -0.02], [0.68, 0.6, 0.46, 0.58, -0.02], [0.84, 0.24, 0.2, 0.24, 0.03], [1, 0.09, 0.12, 0.11, 0.06]], h: 0.23, tj: 0.05, aH: 0.63, aF: 0.64, mouth: '#a01838', lift: 0.3 });
+def('hala', { ...base, body: aB, zN: 1.4, len: 3.2, f: 1.1, lid: '#58b8e8', rim: '#ffd0ea', acc: '#ff6fae', pose: pose(0.26, 0.75),
+  tex: (u, v, o) => { shade(o, u, v, H('#7a5a9a'), H('#c08ab8'), H('#f6d0c0'), 0.3, 0.52); set(o, H('#ff7a96'), 0.55 * sm(0.07, 0.03, Math.hypot(u - 0.2, (v - 0.55) * 0.5))); if (u < 0.23 && u > 0.04) set(o, H('#d8102e'), 0.95 * sm(0.03, 0.02, abs(v - aB.aM(u) / PI)));
+    const c = 0.31 + 0.1 * sm(0.55, 1, v), on = sm(c, c + 0.006, u) * sm(0.86, 0.852, u); if (on > 0) { set(o, mixc(H('#ff8fc0'), H('#ffb4d6'), fbm(u * 12, v * 7)), on); const d = cell(u * 15, v * 6.5); set(o, H('#ffffff'), on * sm(0.3, 0.26, d)); set(o, H('#ffd23c'), on * sm(0.13, 0.1, d)); set(o, H('#fff4fa'), on * sm(0.035, 0.028, u - c)); set(o, H('#c83a80'), on * sm(0.022, 0.016, abs(u - 0.56))); mul(o, 1 - 0.5 * line(v - 0.99, 0.01) * on); } },
+  build(g) {
+    const sk = C('#f0a48c'), pk = C('#ff5fa4'), blk = C('#1a1010'), pv = aB.piv(), pt = aB.part(0.12, M.PLAIN), hq = g.q > 0.6; aB.build(g, 28, 22);
+    both(s => { eye(g, aB, s, { t: 0.13, a: 0.32, r: 0.18, iris: '#3a7a2a', lid: '#58b8e8', up: 0.5, low: 0.1, mad: 0.4, brow: 0.12, browTilt: -0.9 }); if (hq) for (let i = 0; i < 4; i++) { const p = aB.P(0.12, 0.3 * PI * s); cone(g, [p[0] + s * (0.05 + 0.04 * i), p[1] + 0.13 - 0.03 * i, p[2] + 0.13], norm([s * (0.5 + 0.2 * i), 0.8 - 0.15 * i, 0.5]), 0.15, 0.014, 3, blk, M.PLAIN, pt, pv, 0.2); } });
+    ball(g, [0, 0.05, 1.22], [0.11, 0.1, 0.12], C('#d88a98'), pt, pv, 6, 9); ball(g, [0.2, -0.02, 1.18], [0.03, 0.03, 0.03], C('#5a2a1a'), pt, pv, 3, 5);
+    tash(g, [[0.0, -0.05, 1.26], [0.16, -0.05, 1.28], [0.34, -0.13, 1.16], [0.48, -0.12, 1.0], [0.56, -0.02, 0.92]], 0.095, blk, pt, pv, C('#5a3a2a'));
+    // hair and the curlers in it
+    const hair = C('#8a2f1a'); g.grid(N_(g.q, 8, 4), N_(g.q, 18, 9), (u, v) => { const f = u * PI * 0.56, a = v * TAU, r = pow(sin(f), 0.75) * (0.55 + 0.03 * sin(a * 9)); return { p: [sin(a) * r, 0.24 + 0.4 * cos(f), 0.52 + cos(a) * r * 1.0], uv: [0, 0], c: mixc(hair, C('#c8582a'), 0.4 * abs(sin(a * 9))), a: pt, b: pv }; }, true, false);
+    const cur = ['#ff6fae', '#6fd8ff', '#ffe04a', '#8cf08a']; [[0, 0.58, 0.86], [0, 0.68, 0.54], [0, 0.6, 0.2], [0.34, 0.5, 0.78], [-0.34, 0.5, 0.78], [0.38, 0.52, 0.42], [-0.38, 0.52, 0.42]].forEach(([x, y, z], i) => { const c = C(cur[i % 4]), tilt = -x * 1.6; g.grid(hq ? 9 : 4, N_(g.q, 10, 6), (u, v) => { const l = (u - 0.5) * 0.44, a = v * TAU, r = (0.12 + (hq && Math.round(u * 9) % 2 ? 0.018 : 0)) * (u === 0 || u === 1 ? 0.62 : 1), X = l, Y = sin(a) * r; return { p: [x + X * cos(tilt) - Y * sin(tilt), y + X * sin(tilt) + Y * cos(tilt) + 0.03, z + cos(a) * r], uv: [0, 0], c: mixc(c, WHITE, 0.25 * max(0, sin(a * 5))), a: pt, b: pv }; }, true, true); });
+    both(s => { ball(g, [s * 0.52, -0.1, 0.72], [0.05, 0.05, 0.05], C('#ffd23c'), pt, pv, 4, 6); ball(g, [s * 0.54, -0.2, 0.72], [0.04, 0.07, 0.04], C('#38e0b0'), pt, pv, 4, 6); });
+    arm(g, [[-0.55, -0.08, 0.25], [-0.96, -0.24, 0.12], [-0.9, -0.44, -0.06], [-0.62, -0.42, -0.04]], 0.11, sk, true);
+    arm(g, [[0.55, -0.06, 0.25], [0.92, 0.1, 0.3], [0.98, 0.5, 0.42], [0.94, 0.74, 0.54]], 0.11, sk, true); slipper(g, [0.94, 1.12, 0.66], 0.46, [0.05, 1, 0.22], [0.1, -0.25, 1], C('#d83a86'), pk, PL, Z4, true);
+    both(s => leg(g, s, [0.25, -0.5, -0.1], 0.55, 0.12, sk, C('#d83a86'), pk, { fluffy: s < 0 }));
+    tail(g, -1.18, C('#7a5a9a'), C('#ff8fc0'), 0.85, 0.05); dorsal(g, 0.54, -0.1, C('#7a5a9a'), C('#ff8fc0'), 0.6);
+  } });
+})();
+
+</script>
+<script>
 // BATIK ŞEHİR 3D — fun.js : the silly side. Models of the box, the meatball and the golden anchovy; hats, crown, disco balls, confetti, body tricks
 // (barrel roll, dancing, swelling), and their HUD. G.Fun = { pose, event, fx, sync, hud, clear }. The rules live in sim.js ("fun" block).
 'use strict';
@@ -8783,7 +8926,7 @@ const discos = [], rolls = new Map(), hics = new Map(), out = { roll: 0, yaw: 0,
 let now = 0;
 const BEAT = TAU * 1.1;                                        // half of 132 beats a minute: one sway each way
 function pose(e, seed) {
-  const pl = e.pid !== undefined, any = discos.length || now < mood.until || e === star.e || e.kind === 'terlik' || pl || e.fl & 8 && e.kind === 'gift'; if (!any) return null;
+  const pl = e.pid !== undefined, any = discos.length || now < mood.until || e === star.e || e.kind === 'terlik' || pl || e.fl & 2048 || e.fl & 8 && e.kind === 'gift'; if (!any) return null;
   const o = out; o.roll = o.yaw = o.pitch = o.y = 0; o.sx = o.sz = 1; o.sy = 0; let hit = false;
   if (pl) {
     if (e.roll > 0) { const q = rolls.get(e.pid); if (!q || now - q.t > 0.6) rolls.set(e.pid, { t: now - Math.max(0, 0.42 - e.roll), s: e.rs || 1 }); }
@@ -8795,6 +8938,7 @@ function pose(e, seed) {
     if (e.fx === 'drunk') { o.roll += 0.5 * sin(now * 2.3); o.yaw += 0.25 * sin(now * 1.7); hit = true; }
   } else if (e.kind === 'gift') { const b = 1 + 0.12 * abs(sin(now * 14)); o.sx = b; o.sz = b; hit = !!(e.fl & 8); }
   else if (e.kind === 'terlik') { o.pitch += now * 11; hit = true; }
+  else if (RUDE[e.kind]) { const b = 0.13 + 0.03 * sin(now * 7); o.sx = 1 + b; o.sz = 1 + b * 0.5; hit = true; }
   if (now < mood.until && !(e.fl & 1024) && (pl || e.r < 5)) {
     const a = Math.min(1, (now - mood.t0) * 2.5, (mood.until - now) * 2.5);
     if (mood.k === 'flat') { o.sy = 1 - 0.88 * a; o.sx *= 1 + 0.3 * a; o.sz *= 1 + 0.12 * a; o.roll += 0.5 * sin(now * 2.1 + seed * 9) * a; o.pitch += 0.12 * sin(now * 7 + seed * 5) * a; hit = true; }
@@ -8895,8 +9039,20 @@ const LINES = {
   last: ['Beş yıldız ver bari', 'Tarayıcı geçmişimi silin', 'Burası sıcakmış', 'İçerisi dolu, sırada bekle', 'Tadım nasıldı?', 'Hakkını helal et', 'Limon sıkmayı unuttun', 'Demek sonum buymuş, neyse', 'Bitkilerimi sulayın', 'Karanlıkta telefonum çekmiyor'],
   toilet: ['Dolu!', 'Sifonu çek de git', 'Kapağı kapatın, üşüyorum'], cow: ['Mö', 'Mö dedim', 'Otlak ne tarafta?', 'Yoğurt ister misin?'], chicken: ['Gıdak, ama derin', 'Uçamıyorum, bari yüzeyim', 'Yumurtamı kim attı?'], cart: ['Bir alana bir bedava', 'Tekerim hep sola çekiyor'], doner: ['Acı olsun mu?', 'Yarım ekmek mi, dürüm mü?', 'Başım dönüyor'], teapot: ['Demlendim, kızgınım', 'İki şeker mi?'], tv: ['Bu kanal çekmiyor', 'Reklamlardan sonra devam'], boot: ['Tekim nerede?'], duck: ['Vak. Ciddiyim', 'Küvete dönmek istiyorum'], bust: ['Vücudumu gören oldu mu?', 'İki bin yıldır boynum tutuk'],
   mafia: ['Reddedemeyeceğin bir balık', 'Aile meselesi', 'Takım elbisem ıslandı'], yakuza: ['Onurum ıslandı', 'Dövmem yeni, dokunma'], stoner: ['Abi deniz çok derin ya', 'Ben mi yavaşım, su mu hızlı?', 'Acıktım'], wheelwhale: ['Rampa yok mu bu şehirde?', 'Şarj aleti olan?', 'Yol ver, korna çalarım'], nemo: ['Beni arayan babam mı?', 'Mangal yakan?'], missile: ['Biiip'], gift: ['Açma beni. Şaka, aç'], goldie: ['Kredi kartı geçmiyor', 'Yakalayamazsııın'],
+  dayi: ['Ne bakıyon lan dingil?', 'Siktir git, güneşimi kesme', 'Bu atlet senden pahalı amk', 'Göbek değil lan o, hava yastığı', 'Terliği çıkarttırma bana', 'Gençken köpek balığı dövdüm amk', 'Çay yok mu lan bu denizde?', 'Kalk lan ordan, orası benim yerim', 'Bıyığım senden önce doğdu', 'Bu ne biçim yüzmek, bok gibi', 'Hesabı öde de öyle git, dallama'],
+  husnu: ['Çeneme bak çeneme, bok suratlı', 'Sende çene yok, boyun direkt göt', 'Ayna bana bakınca utanıyor', 'Auran kaç? Sıfır. Siktir git', 'Bıyığım senden uzun amk', 'Mewing yapıyorum, konuşturma lan', 'Yan profilime bak da ağla, dallama', 'Çenem kendi vergisini ödüyor', 'Sen balık değilsin, yemsin amk', 'Çenemde park yeri var, sende tip yok'],
+  hala: ['Gel lan buraya, eşek sıpası!', 'Sıçarım ağzına, ayağını sil!', 'Bıyığıma laf edenin götüne terlik', 'Boyun devrilsin, şerefsiz', 'Kapının önünü yeni sildim amk!', 'Ne biçim yüzüyon lan, kazma', 'Annen seni görse geri yumurtlar', 'Saç yaptırdım, bok gibi bakma', 'Altı kuzenin mühendis oldu, sen hamsisin', 'Ye lan yemeğini, bir deri bir kılçık'],
   octopus: ['Sekiz kolum var, hangisiyle vurayım?', 'Tacıma dokunma'], crab: ['Yan yan gel, dövüşelim', 'Makas ister misin?'], leviathan: ['Uykumu böldün', 'Ayağına basayım mı?'], mecha: ['Garantim bitti', 'Güncelleme yüzde 99'],
 };
+// the stare: 0 begins, 1 the player lost, 2 the player won, 3 the player ran
+const MOGL = [['Moglandın mı? Moglandın.', 'Gözünü kaçır lan, kaçır!', 'Şşş. Bıyığa bak, öğren.', 'Kıpırdama amk, mogluyorum', 'Ne oldu lan, dilini mi yuttun?', 'Bak bak, bedava lan'], ['Hadi siktir git şimdi', 'Geçmiş olsun, bok surat', 'Auran bitti, kontör yükle amk', 'Al terliği, otur aşağı', 'Eve git, annene ağla lan'], ['Hassiktir, bu daha yakışıklı!', 'Bıyığım takma lan, vurma!', 'Abi özür amk, tanıyamadım', 'Ağlamıyorum lan, su kaçtı', 'Terliğimin teki düştü amk!'], ['Kaç lan kaç, korkak göt!', 'Tabii kaç, ben de olsam kaçardım', 'Dön lan, daha bitmedi!']];
+const RUDE = { dayi: 1, husnu: 1, hala: 1 }; let rudeT = 0, stare = { until: 0, on: false };
+function mogged(ev, mine) {
+  const k = clamp(ev.amount | 0, 0, 3), L = MOGL[k]; for (let i = says.length - 1; i >= 0; i--) if (says[i].id === ev.id) { says[i].el.remove(); says.splice(i, 1); }
+  const s = speak({ id: ev.id, x: ev.x, y: ev.y, z: ev.z, r: ev.r || 1 }, L[Math.random() * L.length | 0], k ? 3.4 : 2.9); if (s) s.el.classList.add('rude'); rudeT = 3;
+  if (k === 2) confetti.burst(ev.x, ev.y, ev.z, 70, 8, GOLD, 2);
+  if (mine) stare.until = k ? 0 : now + 3.2;
+}
 const says = []; let box = null, talkT = 3, powT = 0, lastLine = '';
 const lineOf = (e, k) => { const own = LINES[e.kind]; let s = ''; for (let i = 0; i < 6; i++) { const L = own && k !== 'last' && Math.random() < 0.7 ? own : LINES[k]; s = L[Math.random() * L.length | 0]; if (s !== lastLine) break; } return lastLine = s; };
 function speak(o, text, secs, pow) {
@@ -8913,9 +9069,15 @@ function locals(V, me, dt, camera, play) {
   const talk = now < mood.until && mood.k === 'talk';
   if (!me.dead && (talkT -= dt) <= 0) {
     talkT = talk ? 0.45 : 4 + Math.random() * 5; let best = null, bs = 0;
-    for (const e of V.ents) { if (e.fl & 1024 || e.kind === 'algae' || e.kind === 'kofte' || e.kind === 'weed' || e.kind === 'egg' || e.kind === 'terlik') continue; const d = Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z); if (d > 30 + e.r * 6) continue; V1.set(e.x, e.y, e.z).project(camera); if (V1.z > 1 || abs(V1.x) > 0.8 || abs(V1.y) > 0.7 || says.some(q => q.sx !== undefined && !q.pow && abs(q.sx - V1.x) < 0.42 && abs(q.sy - V1.y) < 0.2)) continue; const s = Math.random() * (LINES[e.kind] ? 2.2 : 1) * (0.4 + Math.min(e.r, 2)); if (s > bs) { bs = s; best = e; } }
+    for (const e of V.ents) { if (e.fl & 1024 || e.kind === 'algae' || e.kind === 'kofte' || e.kind === 'weed' || e.kind === 'egg' || e.kind === 'terlik') continue; const d = Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z); if (d > 30 + e.r * 6) continue; V1.set(e.x, e.y, e.z).project(camera); if (V1.z > 1 || abs(V1.x) > 0.8 || abs(V1.y) > 0.7 || says.some(q => q.sx !== undefined && !q.pow && abs(q.sx - V1.x) < 0.42 && abs(q.sy - V1.y) < 0.2)) continue; const s = Math.random() * (RUDE[e.kind] ? 0 : LINES[e.kind] ? 2.2 : 1) * (0.4 + Math.min(e.r, 2)); if (s > bs) { bs = s; best = e; } }
     if (best && speak(best, lineOf(best, best.hurt > 0 ? 'hurt' : best.fl & 1 && best.r < me.r ? 'scared' : 'idle'), talk ? 2.6 : 3.4)) play && play({ t: 'mumble', x: best.x, y: best.y, z: best.z, r: best.r });
   }
+  // the rude ones never shut up while somebody is near
+  if (!me.dead && (rudeT -= dt) <= 0) {
+    rudeT = 0.4; const L = V.ents.filter(e => RUDE[e.kind] && !(e.fl & 1024) && Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z) < 32 && V1.set(e.x, e.y, e.z).project(camera).z < 1 && abs(V1.x) < 0.85 && abs(V1.y) < 0.8);
+    if (L.length) { const e = L[Math.random() * L.length | 0], s = speak(e, LINES[e.kind][Math.random() * LINES[e.kind].length | 0], 2.8); if (s) { s.el.classList.add('rude'); rudeT = 2.4 + Math.random() * 2.2; play && play({ t: 'swear', x: e.x, y: e.y, z: e.z, r: e.r, kind: e.kind }); } }
+  }
+  { const on = now < stare.until && !me.dead; if (on !== stare.on) { stare.on = on; $('mog').classList.toggle('on', on); document.body.classList.toggle('mogging', on); } }
   // now and then somebody hears music nobody else hears
   if (star.e && now > star.until) { star.e = null; star.next = now + 25 + Math.random() * 30; } if (star.id) star.e = V.ents.find(e => e.id === star.id) || null; if (now > star.until) star.id = 0;
   if (!star.id && now > star.next) { star.next = now + 5; const c = V.ents.filter(e => e.r > 0.4 && e.r < 3 && !(e.fl & 9) && Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z) < 24 && (V1.set(e.x, e.y, e.z).project(camera).z < 1) && abs(V1.x) < 0.7 && abs(V1.y) < 0.6 && G.SPECIES[e.kind].ai !== 'gift' && G.SPECIES[e.kind].ai !== 'plant'); if (c.length) { const e = c[Math.random() * c.length | 0]; star.id = e.id; star.e = e; star.until = now + 5; speak(e, ['Bu benim şarkım!', 'Kimse bakmıyor, değil mi?', 'Düğüne geldim', 'Halay başı benim'][Math.random() * 4 | 0], 3); confetti.burst(e.x, e.y + e.r, e.z, 24, 4, PAPER, 1.4); } }
@@ -8962,7 +9124,7 @@ function fx(ev) {
   }
 }
 const GIFT = { big: 'Şimdi kim kimi yiyor görelim', tiny: 'Cebe sığarsın', magnet: 'Küçükler kendi ayağıyla geliyor', gold: 'Kimse sana dokunamaz', nitro: 'Nefesin bitmez, bas', hic: 'Biri seni anıyor', drunk: 'Deniz mi dönüyor, sen mi?', rain: 'Şemsiye yok, ağzını aç', swap: 'Nerede kalmıştık?', bomb: 'Kaç!' };
-const PARTY = { rain: ['KÖFTE YAĞMURU', 'Gökten köfte yağıyor, ağzını aç'], gold: ['ALTIN HAMSİ', 'İlk yakalayan yarım seviye kazanır'], giant: ['DEV SAATİ', 'Herkes bir süreliğine kocaman'], gifts: ['KUTU YAĞMURU', 'İçlerinden bazıları bomba'], disco: ['DENİZ DİSKOSU', 'Kimse yerinde duramıyor'], wc: ['KLOZET GÖÇÜ', 'Sorma, geçiyorlar'], cow: ['İNEK GÖÇÜ', 'Yolda durma, ezerler'], chicken: ['TAVUK FIRTINASI', 'Hava tahmini bunu söylememişti'], cart: ['EFSANE İNDİRİM', 'Arabalar kasaya koşuyor'], doner: ['DÖNER GEÇİDİ', 'Yarım ekmeği olan yetişsin'], terlik: ['ANNE TERLİĞİ', 'Odanı toplamamışsın'], flat: ['PRES SAATİ', 'Herkes gözleme oldu'], spin: ['TOPAÇ SAATİ', 'Denizin dengesi bozuldu'], talk: ['BALIKLAR DİLE GELDİ', 'Susturabilene aşk olsun'] };
+const PARTY = { rain: ['KÖFTE YAĞMURU', 'Gökten köfte yağıyor, ağzını aç'], gold: ['ALTIN HAMSİ', 'İlk yakalayan yarım seviye kazanır'], giant: ['DEV SAATİ', 'Herkes bir süreliğine kocaman'], gifts: ['KUTU YAĞMURU', 'İçlerinden bazıları bomba'], disco: ['DENİZ DİSKOSU', 'Kimse yerinde duramıyor'], wc: ['KLOZET GÖÇÜ', 'Sorma, geçiyorlar'], cow: ['İNEK GÖÇÜ', 'Yolda durma, ezerler'], chicken: ['TAVUK FIRTINASI', 'Hava tahmini bunu söylememişti'], cart: ['EFSANE İNDİRİM', 'Arabalar kasaya koşuyor'], doner: ['DÖNER GEÇİDİ', 'Yarım ekmeği olan yetişsin'], dayi: ['MAHALLE BASKISI', 'Dayılar geçiyor, göz teması kurma'], terlik: ['ANNE TERLİĞİ', 'Odanı toplamamışsın'], flat: ['PRES SAATİ', 'Herkes gözleme oldu'], spin: ['TOPAÇ SAATİ', 'Denizin dengesi bozuldu'], talk: ['BALIKLAR DİLE GELDİ', 'Susturabilene aşk olsun'] };
 function big(a, b, c) { const e = $('big'); $('title').classList.remove('go'); $('bigT').textContent = a; $('bigS').textContent = b || ''; e.style.setProperty('--c', c || '#ffe08a'); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); }
 function event(ev, mine, u) {
   const near = mine || ev.tpid !== undefined && ev.tpid === u.mePid;
@@ -8979,6 +9141,12 @@ function event(ev, mine, u) {
     case 'jackpot': if (mine) big('ALTIN HAMSİ SENİN', 'Yarım seviye ve bir hale', '#ffd23c'); else u.toast('Altın Hamsi’yi ' + u.nameOf(ev.pid) + ' kaptı', true); break;
     case 'combo': if (mine) { u.toast(ev.amount >= 40 ? ev.amount + ' lokma, hâlâ aç' : ev.amount >= 20 ? 'Yirmi lokma: midesiz misin?' : ev.amount >= 10 ? 'On lokma üst üste: çılgına döndün' : 'Beş lokma üst üste', ev.amount >= 10); u.chase.kick = Math.min(1, u.chase.kick + 0.4); } break;
     case 'dodge': if (mine) { u.toast('Sıyrıldın', true); u.chase.kick = 0.5; } break;
+    case 'mog': if (init()) mogged(ev, near); if (!near) break;
+      if (ev.amount === 0) u.chase.kick = Math.min(1, u.chase.kick + 0.25);
+      else if (ev.amount === 1) { big('MOGLANDIN', '-1000 aura. ' + (G.SPECIES[ev.kind] ? G.SPECIES[ev.kind].name : 'O') + ' seni ezdi', '#b9c4cc'); u.chase.kick = 0.6; }
+      else if (ev.amount === 2) { big('SEN MOGLADIN', '+1000 aura. Ağlayarak kaçıyor', '#ffd23c'); u.chase.kick = 0.8; }
+      else u.toast('Bakışlara dayanamadın');
+      break;
     case 'duet': if (mine) u.toast(u.nameOf(ev.tpid) + ' ile düet: can ve XP', true); break;
     case 'disco': if (!mine && !u.dm) u.toast(u.nameOf(ev.pid) + ' dans ediyor, katıl'); break;
   }
@@ -8992,7 +9160,7 @@ function hud(me, V, u) {
   const g = on && V.ents.find(e => e.kind === 'goldie'); vis('gold', g); if (g) { const d = Math.hypot(g.x - me.x, g.y - me.y, g.z - me.z), a = -G.angDiff(u.yaw, Math.atan2(g.x - me.x, g.z - me.z)); $('gold').firstElementChild.style.transform = 'rotate(' + a.toFixed(2) + 'rad)'; set('gd', Math.round(d) + (g.y > me.y + 8 ? ' m, yukarıda' : g.y < me.y - 8 ? ' m, aşağıda' : ' m'), v => { $('gold').lastElementChild.textContent = 'Altın Hamsi ' + v; }); }
   vis('lock', on && !u.locked && !$('hints').classList.contains('on'));
 }
-function clear() { for (const s of says) s.el.remove(); says.length = 0; squash.clear(); mood.until = 0; star.e = null; star.id = 0; discos.length = 0; rolls.clear(); hics.clear(); if (!scene) return; confetti.clear(); foam.clear(); for (const h of hats.values()) scene.remove(h.m); hats.clear(); for (const s of sprites) s.visible = false; for (const b of balls) b.g.visible = false; $('big').classList.remove('go'); }
+function clear() { for (const s of says) s.el.remove(); says.length = 0; squash.clear(); mood.until = 0; stare.until = 0; stare.on = false; $('mog').classList.remove('on'); document.body.classList.remove('mogging'); star.e = null; star.id = 0; discos.length = 0; rolls.clear(); hics.clear(); if (!scene) return; confetti.clear(); foam.clear(); for (const h of hats.values()) scene.remove(h.m); hats.clear(); for (const s of sprites) s.visible = false; for (const b of balls) b.g.visible = false; $('big').classList.remove('go'); }
 G.Fun = { pose, event, fx, sync, hud, clear };
 })();
 
@@ -10060,7 +10228,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   const DANGER = {}, AMBIENT = {}, CALM = { flee: 1, wander: 1, drift: 1, sting: 1, crawl: 1, plant: 1 }, FLOOR = { crawl: 1, mimic: 1, thrower: 1, plant: 1 };
   for (const k in S) { const s = S[k]; BAL.xp[k] = s.xp; if (s.dmg >= 8 && !/boss|giant/.test(s.behavior)) DANGER[k] = 1; if (CALM[s.ai] && !/boss|giant/.test(s.behavior)) AMBIENT[k] = 1; }
   const trait = G.dnaTrait, HIDDEN = 64 | 32 | 512;            // flags of creatures nobody can touch
-  const HALF = { crab: 0.2, octopus: 0.4, jelly: 0, turtle: 0.7, manta: 0.6, whale: 1.6, leviathan: 2.2, comb: 0, boxfish: 0.7, seahorse: 0.5, eagleray: 0.6, nautilus: 0.5, mola: 0.7, oarfish: 2.4, eyeball: 0.3, horseshoe: 0.5, trilobite: 0.8, isopod: 0.8, hermit: 0.4, nudi: 0.8, torpedo: 0.5, bluering: 0.3, stonefish: 0.8, seasnake: 2, gulper: 1.9, mimic: 0.4, blob: 0.8, missile: 0.8, mecha: 1.1, wheelwhale: 0.8, swordshot: 1.2, stoner: 2, mafia: 1.3, yakuza: 0.5, nemo: 0.5, toilet: 0.5, boot: 0.5, duck: 0.5, bust: 0.2, tv: 0.3, cart: 0.6, chicken: 0.4, cow: 1, doner: 0.2, teapot: 0.4, algae: 0.2, gift: 0.2, kofte: 0.2, terlik: 1.3, egg: 0.2, weed: 0.2 };   // body half length / r (default 1.3)
+  const HALF = { crab: 0.2, octopus: 0.4, jelly: 0, turtle: 0.7, manta: 0.6, whale: 1.6, leviathan: 2.2, comb: 0, boxfish: 0.7, seahorse: 0.5, eagleray: 0.6, nautilus: 0.5, mola: 0.7, oarfish: 2.4, eyeball: 0.3, horseshoe: 0.5, trilobite: 0.8, isopod: 0.8, hermit: 0.4, nudi: 0.8, torpedo: 0.5, bluering: 0.3, stonefish: 0.8, seasnake: 2, gulper: 1.9, mimic: 0.4, blob: 0.8, missile: 0.8, mecha: 1.1, wheelwhale: 0.8, swordshot: 1.2, stoner: 2, mafia: 1.3, yakuza: 0.5, nemo: 0.5, toilet: 0.5, boot: 0.5, duck: 0.5, bust: 0.2, tv: 0.3, cart: 0.6, chicken: 0.4, cow: 1, doner: 0.2, teapot: 0.4, algae: 0.2, gift: 0.2, kofte: 0.2, terlik: 1.3, dayi: 0.6, husnu: 0.8, hala: 0.5, egg: 0.2, weed: 0.2 };   // body half length / r (default 1.3)
   const RELIC_BUFFS = ['+%12 can', 'Nefes %40 hızlı dolar', '+%12 ısırık gücü', 'Yetenek %20 hızlı dolar', '-%12 alınan hasar'];
 
   // ---------------------------------------------------------------- shared movement (host + client prediction)
@@ -10680,6 +10848,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
         const dx = by ? e.x - by.x : rand() - 0.5, dy = by ? e.y - by.y : 0.3, dz = by ? e.z - by.z : rand() - 0.5, d = hyp(dx, dy, dz) || 1;
         e.vx = dx / d * 24; e.vy = dy / d * 16 + 3; e.vz = dz / d * 24;
       }
+      if (e._sp.ai === 'mog' && by && e._state === 2 && e._foe === by && e.hp > 0) { outmogged(e, by); return; }
       if (e.hp <= 0) killNpc(e, by); else if (by) provoke(e, by, 12);
     }
     // whoever is not clearly smaller than the biter turns round and fights
@@ -10757,7 +10926,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     function endFx(p) { if (!p.fx) return; const big = p._size !== 1; p.fx = ''; p.fxT = 0; p._size = 1; if (big) { const b = p.maxHp; setStats(p); p.hp = Math.min(p.hp / b * p.maxHp, p.maxHp); } }
     function setFx(p, k, secs) {
       endFx(p); p.fx = k; p.fxT = secs || G.GIFT_SECS[k] || 8; p._hicT = 0.8;
-      if (k === 'big' || k === 'tiny') { p._size = k === 'big' ? 1.65 : 0.6; setStats(p); G.collide(p, Math.min(p.r, 5)); if (k === 'big') p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.3); }
+      if (k === 'big' || k === 'tiny' || k === 'mog' || k === 'aura') { p._size = k === 'big' ? 1.65 : k === 'aura' ? 1.3 : k === 'mog' ? 0.72 : 0.6; setStats(p); G.collide(p, Math.min(p.r, 5)); if (k === 'big') p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.3); }
     }
     // the cloud stays where the fish was; whoever follows swims into it
     function fart(p) {
@@ -10775,7 +10944,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (p.dance > 0) {                                       // nobody can resist the music
         if (p.atk >= 0) p.dance = 0; p.dance = Math.max(0, p.dance - dt); p._dt -= dt;
         if (p._dt <= 0) {
-          p._dt = 0.25; around(p, 13 + p.r * 3, (e, pl) => { if (e === p) return; if (pl) e._slow = Math.max(e._slow, 0.5); else if (!e._big) { if (e.r < p.r * 2) { e._stun = Math.max(e._stun, 0.6); forget(e); } else e._slow = Math.max(e._slow, 0.6); } });
+          p._dt = 0.25; around(p, 13 + p.r * 3, (e, pl) => { if (e === p) return; if (pl) e._slow = Math.max(e._slow, 0.5); else if (e._sp.ai === 'mog' && e._state === 2 && e._foe === p) outmogged(e, p); else if (!e._big) { if (e.r < p.r * 2) { e._stun = Math.max(e._stun, 0.6); forget(e); } else e._slow = Math.max(e._slow, 0.6); } });
           for (const q of plist) if (q !== p && q.dance > 0 && !q.dead && dist3(p, q) < 16 + p.r * 3) { p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.02); if (!p._duet) { p._duet = true; gainXp(p, 15 + p.level * 8); ev('duet', p, p.r, { pid: p.pid, tpid: q.pid }); } }
         }
       }
@@ -10818,7 +10987,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       return null;
     }
     const slap = (e, p, k) => { if (p._inv > 0 || p._dodge > 0) return; away(e, p, k); ev('slap', p, p.r, { tpid: p.pid, kind: e.kind }); };
-    const PARTIES = ['rain', 'cow', 'flat', 'terlik', 'gold', 'talk', 'giant', 'chicken', 'gifts', 'spin', 'disco', 'cart', 'wc', 'doner'], HERD = { wc: 'toilet', cow: 'cow', chicken: 'chicken', cart: 'cart', doner: 'doner' };      // flat, talk and spin are only seen: every screen does them itself
+    const PARTIES = ['rain', 'cow', 'flat', 'terlik', 'gold', 'talk', 'giant', 'chicken', 'gifts', 'spin', 'disco', 'cart', 'wc', 'dayi', 'doner'], HERD = { dayi: 'dayi', wc: 'toilet', cow: 'cow', chicken: 'chicken', cart: 'cart', doner: 'doner' };      // flat, talk and spin are only seen: every screen does them itself
     function partyNow(k) {
       const live = plist.filter(p => !p.dead); if (!live.length) return false;
       if (k === 'rain') for (const p of live) rains.push({ p, t: 13, n: 0 });
@@ -11394,6 +11563,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
           const p = e._mum; if (p && !p.dead && players.has(p.pid) && !e._done) { drive(e, p.x - e.x, p.y - e.y, p.z - e.z, sp.speed, 2.3, dt, 5); if (dist3(p, e) < p.r + e.r * 1.1) { e._done = true; e._summon = 0.9; slap(e, p, 24); if (p._dodge <= 0) hurtPlayer(p, p.maxHp * 0.07, null, 'terlik'); e.vx *= -0.4; e.vy = 9; e.vz *= -0.4; } } else e.vy += (-4 - e.vy) * ease(2, dt);
           integrate(e, dt); break;
         }
+        case 'mog': updateMog(e, dt); break;
         case 'sink': { const k = ease(1.4, dt); e.vx += (sin(time * 0.9 + e.id) * 1.2 - e.vx) * k; e.vz += (cos(time * 0.8 + e.id * 2) * 1.2 - e.vz) * k; e.vy += (-3.4 - e.vy) * k; e.yaw += dt; if (integrate(e, dt) || e.y < G.terrainY(e.x, e.z) + e.r * 1.3) e.vx = e.vz = 0; break; }
         case 'goldie': {
           if (fleeFrom(e, 26, 0)) { const b = clamp(1.25 - e._n * 0.02, 0.8, 1.25); e._n += dt; drive(e, FL.x + sin(time * 2.6 + e.id) * 0.9, FL.y * 0.5 + sin(time * 1.7) * 0.4, FL.z + cos(time * 2.2 + e.id) * 0.9, sp.speed * b, 5.5, dt, 6); e.fl = 1; } else wander(e, sp.speed * 0.4, 2.5, dt, 30);
@@ -11841,6 +12011,43 @@ G.Fun = { pose, event, fx, sync, hud, clear };
         for (const p of plist) if (!p.dead && dist3(p, e) < rad + p.r) { p._slow = Math.max(p._slow, 2.5); p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.08); }
         query(e.x, e.z, rad + 4, o => { if (o !== e && !o._big && dist3(o, e) < rad + o.r) { o._slow = Math.max(o._slow, 4); if (o._sp.dmg && !(o.fl & 1024)) forget(o); } });
       }
+    }
+
+    // the rude ones. 0 strolls and swears, 1 comes over, 2 stares from right in front, 3 runs home crying, 4 struts away, 5 is angry and rams
+    // whoever just looks loses size and gets the slipper; a bite, a dance or a much bigger body turns it round
+    const MOG = { stare: 3, far: 15 };
+    function outmogged(e, p) {
+      e._state = 3; e._st = 6; e._mcd = range(26, 40); e._grudge = null; e._stun = Math.max(e._stun, 0.9); away(p, e, 14); if (p.fx !== 'gold' && p.fx !== 'big' && !p._was) setFx(p, 'aura');
+      p._mogT = time + 24; gainXp(p, 20 + p.level * 9); ev('mog', e, e.r, { pid: p.pid, tpid: p.pid, kind: e.kind, id: e.id, amount: 2 });
+    }
+    function updateMog(e, dt) {
+      const s = e._sp.speed; let p = e._foe; e._mcd = (e._mcd === undefined ? range(2, 9) : e._mcd) - dt;
+      if (e._grudge && (e._state === 0 || e._state === 4)) { updateFury(e, dt); return; }
+      if (e._state === 1 || e._state === 2) if (lost(e, p, 70) || p._latch || p.fl & 2048) { e._state = 0; e._foe = p = null; e._mcd = 4; }
+      if (e._state === 0) {
+        e._sq -= dt; if (e._sq <= 0 && e._mcd <= 0) { e._sq = 0.6; const t = findPrey(e, 34, 6); if (t && !(t._mogT > time) && !t._latch && time > 20 && sees(e, t)) { e._foe = t; t._mogT = time + 16; e._state = 1; e._st = 7; ev('roar', e, 1.5, { kind: e.kind }); } }
+        wander(e, s * 0.4, 1.2, dt, 26); if (e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * 0.01 * dt); integrate(e, dt); return;
+      }
+      if (e._state === 3) { const q = p && !p.dead ? p : null, a = q ? Math.atan2(e.x - q.x, e.z - q.z) : e.yaw; drive(e, sin(a) + sin(time * 6 + e.id) * 0.5, 0.15, cos(a) + cos(time * 5) * 0.5, s * 1.7, 5, dt, 5); e.fl = 1; integrate(e, dt); if (e._st <= 0) { e._state = 0; e._foe = null; } return; }
+      if (e._state === 4) { G.fwd(e.yaw, 0, D); drive(e, D.x, 0.1, D.z, s * 0.45, 1, dt, 2); integrate(e, dt); if (e._st <= 0) { e._state = 0; e._foe = null; } return; }
+      // the spot right in front of the nose
+      G.fwd(p.yaw, p.pitch * 0.5, F); const gap = 1.8 + p.r * 2.3 + e.r * 1.9, tx = p.x + F.x * gap, ty = Math.max(p.y + F.y * gap + p.r * 1.1 + e.r * 1.0, G.terrainY(p.x, p.z) + e.r + 0.6), tz = p.z + F.z * gap, dx = tx - e.x, dy = ty - e.y, dz = tz - e.z, d = hyp(dx, dy, dz);
+      if (e._state === 1) {
+        drive(e, dx, dy, dz, Math.max(s * 1.5, hyp(p.vx, p.vy, p.vz) * 1.2 + 5), 4, dt, 4); integrate(e, dt);
+        if (d < 3 + e.r) { e._state = 2; e._st = MOG.stare; e._mw = 0; ev('mog', e, e.r, { tpid: p.pid, kind: e.kind, id: e.id, amount: 0 }); } else if (e._st <= 0) { e._state = 4; e._st = 1; e._mcd = 8; }
+        return;
+      }
+      // the stare: floats along backwards and never looks away
+      e.fl = 2048; const k = ease(7, dt), top = G.speedOf(p) * 0.86; let wx = p.vx + dx * 4, wy = p.vy + dy * 4, wz = p.vz + dz * 4; const w = Math.min(1, top / (hyp(wx, wy, wz) || 1));    // keeps up with a stroll, not with a sprint
+      e.vx += (wx * w - e.vx) * k; e.vy += (wy * w - e.vy) * k; e.vz += (wz * w - e.vz) * k;
+      e.yaw += G.angDiff(e.yaw, Math.atan2(p.x - e.x, p.z - e.z)) * ease(10, dt); e.pitch += (clamp(Math.atan2(p.y - e.y, hyp(p.x - e.x, p.z - e.z)), -0.6, 0.6) - e.pitch) * ease(6, dt); integrate(e, dt);
+      if (p.dance > 0 || p.fx === 'gold') { outmogged(e, p); return; }
+      if (dist3(e, p) > MOG.far + p.r * 2) { e._state = 4; e._st = 2; e._mcd = range(12, 20); ev('mog', e, e.r, { tpid: p.pid, kind: e.kind, id: e.id, amount: 3 }); return; }
+      if (e._st > 0) return;
+      if (p.r > e.r * 2.2) { outmogged(e, p); return; }
+      e._state = 4; e._st = 3.5; e._mcd = range(22, 36); p._mogT = time + 30; ev('mog', e, e.r, { tpid: p.pid, kind: e.kind, id: e.id, amount: 1 });
+      if (!p._was) setFx(p, 'mog'); p._slow = Math.max(p._slow, 1.2);
+      const t = makeNpc('terlik', e.x, e.y + e.r * 1.3, e.z); t._summon = 4; t._mum = p; t.r = clamp(p.r * 0.7, 0.6, 1.6); t.yaw = Math.atan2(p.x - e.x, p.z - e.z);
     }
 
     // mafia (guns) against yakuza (blades), nobody else has a feud; the flame thrower only minds players. 0 prowl, 1 telegraph, 2 dash slash, 3 tired, 4 shooting
@@ -13336,6 +13543,15 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   S.mumble = { dur: 1.6, gap: 0.7, pri: 2, vol: 0.5, wet: 0.2, f(o, t, s, ev) {
     const r = clamp(ev.r || 1, 0.25, 5), p = 210 * Math.pow(r, -0.45) * rand(0.9, 1.15), k = clamp(1.45 - r * 0.16, 0.8, 1.5), n = 4 + (Math.random() * 5 | 0), V = ['a', 'e', 'i', 'o', 'u', 'a', 'o'], q = []; let f = p;
     for (let i = 0; i < n; i++) { const g = p * rand(0.8, 1.35); q.push([pick(['m', 'u', 'r']), 0.03, f, f, 0.35], [pick(V), rand(0.06, 0.15), f, g]); f = g; } q.push(['a', 0.16, f, p * (Math.random() < 0.5 ? 1.7 : 0.6), 0.7]); say(o, t, q, 0.9, k); } };
+  // cursing: loud, fast, falling at the end, and now and then the censor wakes up
+  S.swear = { dur: 1.7, gap: 0.5, pri: 4, vol: 0.62, wet: 0.2, f(o, t, s, ev) {
+    const hala = ev.kind === 'hala', p = (hala ? 330 : ev.kind === 'husnu' ? 98 : 128) * rand(0.92, 1.1), k = hala ? 1.22 : 0.9, n = 4 + (Math.random() * 4 | 0), beep = Math.random() < 0.45 ? 2 + (Math.random() * (n - 2) | 0) : -1, q = []; let f = p, at = t, bt = 0;
+    for (let i = 0; i < n; i++) { const g = p * rand(0.85, 1.6), d = rand(0.05, 0.11); if (i === beep) { bt = at; q.push(['m', 0.2, f, f, 0]); at += 0.2; } q.push([pick(['r', 'm', 'r']), 0.025, f, f, 0.45], [pick(['a', 'a', 'i', 'u', 'o', 'e']), d, f, g, 1]); at += 0.025 + d; f = g; } q.push(['a', 0.22, p * 1.7, p * 0.75, 1]); say(o, t, q, 1.15, k); if (bt) tone(o, bt, 'sine', 1000, 1000, 0.19, 0.4, 0.004); } };
+  // the stare: a cowbell riff over a bass that has seen things
+  const bell = (o, t, f, v) => { tone(o, t, 'square', f, f * 0.995, 0.2, 0.3 * v, 0.001); tone(o, t, 'square', f * 1.483, f * 1.475, 0.13, 0.2 * v, 0.001); noise(o, t, 'bandpass', 5200, 4200, 2, 0.03, 0.25 * v, 0.001); };
+  S.mog = { dur: 3.3, gap: 0.4, pri: 9, vol: 0.62, wet: 0.25, f(o, t, s, ev) {
+    const k = ev.amount | 0; if (k === 1) { tone(o, t, 'sine', 120, 32, 1.1, 1.2, 0.003); GOOF.laugh(o, t + 0.35); return; } if (k === 2) { GOOF.airhorn(o, t); GOOF.yelp(o, t + 0.75); return; } if (k === 3) { GOOF.laugh(o, t); return; }
+    const b = 0.19; [[0, 587], [1, 587], [2, 698], [3, 587], [5, 523], [6, 587], [7, 440], [8, 587], [9, 587], [10, 784], [11, 698], [13, 587], [14, 523]].forEach(([i, f]) => bell(o, t + i * b, f, 0.9)); for (const [i, f] of [[0, 73], [3, 73], [6, 65], [8, 73], [11, 87], [14, 55]]) { tone(o, t + i * b, 'sine', f * 2.2, f, 0.42, 0.95, 0.003); tone(o, t + i * b, 'triangle', f, f * 0.98, 0.36, 0.45, 0.004); } } };
   S.bump = { dur: 0.4, gap: 0.5, pri: 4, vol: 0.6, wet: 0.15, f(o, t, s, ev) { const k = clamp((ev.amount || 10) / 25, 0.3, 1); tone(o, t, 'sine', 120, 45, 0.2, 1.1 * k, 0.002); noise(o, t, 'lowpass', 900, 160, 0.8, 0.16, 1.2 * k, 0.002); for (let i = 0; i < 4; i++) noise(o, t + rand(0.03, 0.22), 'bandpass', rand(500, 1500), 300, 4, 0.04, 0.3 * k, 0.002); bubbles(o, t + 0.04, 5, 0.25, 420, 0.13); } };
   S.strike = { dur: 0.7, gap: 0.08, pri: 3, vol: 0.6, f(o, t, s, ev) { (BLOW[ev.kind] || BLOW.ram)(o, t); } };
 
@@ -15799,6 +16015,7 @@ const NOTES = {
   comb: 'Gökkuşağı gibi akar, elektrik gibi yakar.', torpedo: 'Üstüne basma. Yanına da.', bluering: 'Avuç içi kadar, dozu devasa.', stonefish: 'O bir taş değil.',
   seasnake: 'Süzülür, dolanır, ısırır.', viperfish: 'Ağzını kapatamıyor, dişten.', sailfish: 'Seni geçti bile.', clock: 'Yayı kopuk, saldırısı dakik.', sawfish: 'Marangoz değil, uyaralım.', anomalo: 'Kambriyen devrinin patronu.', goblin: 'Çenesi kendinden önce gelir.', twohead: 'İki kafa, tek mide. Kavga hep var.',
   gulper: 'Önce ağız, sonra balık.', vampsquid: 'Pelerinini açarsa kaç.', ghost: 'Bir görünür, bir yok.', mimic: 'Hazine buldum sandın.', statue: 'Heykeller göz kırpmaz. Bu kırptı.', wheelwhale: 'Aküsü dolu, keyfi yerinde, elinde kılıç balığı.', stoner: 'Çok derin bir şey söyleyecekti, unuttu.', mafia: 'Takım elbiseli, makineli, işini bilen bir çekiç.', yakuza: 'Dövmesi sırtında, onuru katanasında.', nemo: 'Kayıp değil. Yakıyor.',
+  dayi: 'Atleti beyazdı bir zamanlar. Bakarsa sen de bak, ısır, ya da dans et.', husnu: 'Çenesi kendisinden önce gelir. Bakışına dayanamayan küçülür.', hala: 'Bir terliği ayağında, öbürü birazdan suratında.',
   terlik: 'Hedefi şaşmaz. Kaçmak suçu kabul etmektir.', toilet: 'Nereden geldiğini sorma. Sifonu çalışıyor.', boot: 'Balıkçının en eski dostu. Teki aranıyor.', duck: 'Küvetten kaçtı, geri dönmeyecek.', bust: 'Gövdesi meydanda, aklı burada.', tv: 'Tek kanal çekiyor, o da karlı.', cart: 'Kasaya hiç uğramadı.',
   chicken: 'Dalış kursunu birincilikle bitirdi.', cow: 'Otlak ıslakmış, aldırmadı.', doner: 'Ateşi söndü, dönmeye devam ediyor.', teapot: 'Kaynamaya devam. Suyun altında. Evet.', algae: 'Lezzetli. Ama sekizincisini yeme.', mecha: 'Pasın altında hâlâ çalışan bir kral.',
 };
@@ -15859,7 +16076,7 @@ const book = (() => {
     for (const t in cells) for (const [k, b] of cells[t]) queue.push([PRE[t] + k, b]);
   }
   const PRE = { S: '', F: 'f:', H: 'h:' };
-  const WHO = sp => sp.junk ? ['Burada ne işi var', '#ffb3d1'] : sp.ai === 'plant' ? ['Yosun', '#a5e87c'] : isBoss(sp) ? [sp.behavior === 'boss' ? 'Baş düşman' : 'Muhafız', '#ff5f52'] : sp.behavior === 'giant' ? ['Zararsız dev', '#a9dcff'] : sp.ai === 'mimic' || sp.behavior === 'ambush' ? ['Pusuya yatar', '#ff8a6a'] : stings(sp) ? ['Dokunma', '#ffc04d'] : hunts(sp) ? ['Tehlikeli', '#ff6f61'] : ['Yem', '#8fe6b0'];
+  const WHO = sp => sp.mog ? ['Ağzı bozuk', '#ffb070'] : sp.junk ? ['Burada ne işi var', '#ffb3d1'] : sp.ai === 'plant' ? ['Yosun', '#a5e87c'] : isBoss(sp) ? [sp.behavior === 'boss' ? 'Baş düşman' : 'Muhafız', '#ff5f52'] : sp.behavior === 'giant' ? ['Zararsız dev', '#a9dcff'] : sp.ai === 'mimic' || sp.behavior === 'ambush' ? ['Pusuya yatar', '#ff8a6a'] : stings(sp) ? ['Dokunma', '#ffc04d'] : hunts(sp) ? ['Tehlikeli', '#ff6f61'] : ['Yem', '#8fe6b0'];
   const num = v => v.toFixed(1).replace('.', ',');
   function detail() {
     const id = sel[tab], D = $('bookD'), chip = (t, c, k) => '<span class="chip" style="--c:' + (c || '#d5edf3') + '">' + (k ? strainSvg(k) : '') + esc(t) + '</span>';
