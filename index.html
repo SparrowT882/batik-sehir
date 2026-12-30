@@ -157,7 +157,7 @@ th{color:var(--dim);font-size:12px;font-weight:500}
 #dietHint{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:12px;color:#d5edf3}
 #bars{flex:1;min-width:0;padding:9px 13px 11px;border-radius:13px;background:rgba(3,20,32,.46)}
 #lvline{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:5px}
-#lvline{gap:10px;white-space:nowrap}#lvline b{font:400 20px/1.15 var(--serif);overflow:hidden;text-overflow:ellipsis;min-width:0}
+#lvline{gap:0 10px;white-space:nowrap;flex-wrap:wrap}#lvline b{flex:1 0 100%;font:400 20px/1.15 var(--serif);overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bar{position:relative;background:rgba(0,10,18,.55);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transition:transform .12s linear}
 .bar span{position:absolute;inset:0;font-size:11.5px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
@@ -166,7 +166,7 @@ th{color:var(--dim);font-size:12px;font-weight:500}
 #stBar{height:5px;margin-top:4px}#stFill{background:#f4d778}
 #xpBar{height:5px;margin-top:4px}#xpFill{background:#6fe3d3}
 #xpTxt{font-size:12px;color:#bfe1e9;font-variant-numeric:tabular-nums}
-.ab{width:68px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto}
+.ab{position:relative;width:68px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto}
 .ab>span{height:26px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:600;line-height:12.5px;color:#e6f4f8}
 #hit,#skill,#latch,#gas,#dance{width:50px;height:50px;border-radius:50%;position:relative;border:1.5px solid rgba(170,232,245,.4);background:rgba(3,20,32,.62);cursor:pointer}
 #hit svg,#skill svg,#latch svg,#gas svg,#dance svg{position:absolute;left:11px;top:7px;width:25px;height:25px}
@@ -174,7 +174,7 @@ th{color:var(--dim);font-size:12px;font-weight:500}
 .ab .n{position:absolute;inset:0 0 4px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .ab .n:not(:empty)~svg,.ab>div.cd svg{opacity:.22}
 #skillShade,#latchShade,#gasShade,#danceShade{position:absolute;inset:0;border-radius:50%}
-#hit{color:#ffd9cc}#skill{color:#bff5ff}#latch{color:#ffc4b2}
+#hit{color:#ffd9cc}#chainDots{position:absolute;top:-10px;left:0;right:0;display:flex;justify-content:center;gap:3px}#chainDots i{width:12px;height:5px;border-radius:3px;background:rgba(0,16,26,.75);box-shadow:0 0 0 1px rgba(170,232,245,.35)}#chainDots i.on{background:#ffb39a}#chainDots i.now{background:#fff}#skill{color:#bff5ff}#latch{color:#ffc4b2}
 #skill.ready{border-color:#bff5ff;box-shadow:0 0 18px rgba(110,232,255,.55)}
 
 #latch.ready{border-color:rgba(255,190,170,.6)}#latch.near{border-color:#ff8a70;box-shadow:0 0 20px rgba(255,110,80,.75);animation:pulse 1s infinite}#latch.held{background:rgba(130,24,20,.8);border-color:#ffb3a0}
@@ -435,7 +435,7 @@ body.touch #evolve{right:196px}
     </div>
     <div class="ab" title="Boşluk: basılı tut, bırak"><div id="gas"><div id="gasShade"></div><i id="gasFill"></i><svg viewBox="0 0 24 24"><path d="M15 6a5 5 0 1 0 0 10c3 0 4-2 6-2M4 8.500h3M2.500 12h4M4 15.500h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16.500" cy="9.800" r="1.200" fill="currentColor"/></svg><kbd>Boşluk</kbd></div><span>Gaz</span></div>
     <div class="ab" title="X"><div id="dance"><div id="danceShade"></div><b class="n" id="danceCd"></b><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.500V6M5.500 11h13M5.500 15.500h13M12 6c-3 3-3 11 0 14M12 6c3 3 3 11 0 14" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/></svg><kbd>X</kbd></div><span>Dans</span></div>
-    <div class="ab" title="Sol tık"><div id="hit"><svg viewBox="0 0 24 24" id="hitIc"></svg><kbd id="hitKey" data-mb="0"></kbd></div><span id="hitName"></span></div>
+    <div class="ab" title="Sol tık"><div id="hit"><svg viewBox="0 0 24 24" id="hitIc"></svg><kbd id="hitKey" data-mb="0"></kbd></div><span id="hitName"></span><div id="chainDots"></div></div>
     <div class="ab" title="Sağ tık ya da F"><div id="skill"><div id="skillShade"></div><b class="n" id="skillCd"></b><svg viewBox="0 0 24 24" id="skillIc"></svg><kbd id="skillKey" data-mb="2"></kbd></div><span id="skillName"></span></div>
     <div class="ab" title="Mouse 4, orta tık ya da Q"><div id="latch"><div id="latchShade"></div><b class="n" id="latchCd"></b><svg viewBox="0 0 24 24"><path d="M4 4.500c3 4 6 6 9 6.500M20 4.500c-2 3-4 5.500-7 6.500M13 11c-3 1.500-6 3-8 7M13 11c1 3 2 5.500 6 8" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M9 8.500l1.500 3.500 3-.500M12.500 13.500l2 2.500 2.500-1.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><kbd id="latchKey" data-mb="3">4</kbd></div><span id="latchName">Yapış</span></div>
   </div>
@@ -550,11 +550,10 @@ G.rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^
 
 // ---- progression. r = collision radius; visual body length is about 4*r.
 G.LEVELS = [null,
-  { xp: 0, r: 0.45, hp: 60 },   { xp: 60, r: 0.55, hp: 75 },   { xp: 160, r: 0.68, hp: 95 },  { xp: 330, r: 0.82, hp: 120 },
-  { xp: 600, r: 1.0, hp: 150 }, { xp: 1000, r: 1.2, hp: 190 }, { xp: 1600, r: 1.45, hp: 240 },{ xp: 2500, r: 1.75, hp: 300 },
-  { xp: 3800, r: 2.1, hp: 370 },{ xp: 5600, r: 2.5, hp: 460 }, { xp: 8000, r: 3.0, hp: 560 }, { xp: 11500, r: 3.6, hp: 700 }];
+  { xp: 0, r: 0.45, hp: 60 },   { xp: 80, r: 0.55, hp: 75 },   { xp: 320, r: 0.68, hp: 95 },  { xp: 900, r: 0.82, hp: 120 },
+  { xp: 2000, r: 1.0, hp: 150 }, { xp: 3600, r: 1.2, hp: 190 }, { xp: 5900, r: 1.45, hp: 240 },{ xp: 9000, r: 1.75, hp: 300 },
+  { xp: 13000, r: 2.1, hp: 370 },{ xp: 18500, r: 2.5, hp: 460 }, { xp: 25500, r: 3.0, hp: 560 }, { xp: 34000, r: 3.6, hp: 700 }];
 G.MAX_LEVEL = 12;
-G.EVOLVE_AT = { 1: 3, 2: 6, 3: 10 };        // tier -> required level
 G.SKILL_CD = { frenzy: 9, spikes: 8, zap: 7 };
 // speed m/s, turn rad/s, bite = damage mult, armor = damage-taken mult
 G.FORMS = {
@@ -857,10 +856,15 @@ G.RELICS_NEEDED = 3;
   Object.assign(G.SKILL_CD, { cloud: 9, dash: 5, toxin: 9, vortex: 9, phase: 10 });
 
   const diverse = d => d.filter(v => v >= 0.09).length >= 5 && Math.max(...d) < 0.36;
+  G.evolveDue = p => (p.ev | 0) < Math.min(G.EVOLUTIONS, Math.floor(p.level / G.EVOLVE_EVERY));
   // Shared by host and clients. p needs form, level, dna (string), mlock (1 = changed shape a moment ago). -> [{id, match 0..1, morph}] best first, at most 3
   G.evolveOptions = p => {
-    const f = F[p.form] || F.fry, d = G.dnaOf(p.dna), share = k => d[KEYS.indexOf(k)] || 0, need = G.EVOLVE_AT[f.tier + 1];
-    if (need && p.level >= need) {
+    const f = F[p.form] || F.fry, d = G.dnaOf(p.dna), share = k => d[KEYS.indexOf(k)] || 0, due = G.evolveDue(p), goal = G.STAGE_TIER[Math.min(G.EVOLUTIONS, (p.ev | 0) + 1)];
+    if (due && f.tier >= goal) {                               // the body you have, grown huge; or another one of the same size
+      const all = Object.keys(F).filter(k => F[k].tier === f.tier && F[k].dna && k !== p.form), out = all.map(id => ({ id, match: share(F[id].dna), morph: false })).filter(o => o.match >= 0.1).sort((a, b) => b.match - a.match || (a.id < b.id ? -1 : 1)).slice(0, 2);
+      return [{ id: p.form, match: 1, morph: false, grow: true }].concat(out);
+    }
+    if (due && f.tier < 3) {
       const all = Object.keys(F).filter(k => F[k].tier === f.tier + 1 && F[k].dna);
       const list = all.map(id => ({ id, match: share(F[id].dna), morph: false })); let out = list.filter(o => o.match >= 0.1); if (!out.length) out = list.filter(o => o.match > 0.01);   // however little was eaten, it decides
       if (f.tier === 2 && diverse(d)) out.push({ id: 'chimera', match: 0.99, morph: false });
@@ -1048,7 +1052,7 @@ G.mouthOf = (e, out) => {
   // legends come first; the ritual one never shows up as a card (its own key only)
   G.evolveOptions = p => {
     const l = G.legendReady(p).filter(q => !q.ritual).map(q => ({ id: q.form, match: 1, morph: false, legend: q.key }));
-    return l.concat(F[p.form] && F[p.form].tier === 4 ? [] : basic(p)).slice(0, 3);
+    return l.concat(F[p.form] && F[p.form].tier === 4 ? G.evolveDue(p) ? [{ id: p.form, match: 1, morph: false, grow: true }] : [] : basic(p)).slice(0, 3);
   };
 
   // little gardens on the sea floor: smoke for the eels
@@ -1153,8 +1157,8 @@ G.mouthOf = (e, out) => {
   G.skillId = p => G.halfForm(p.mix, G.tierOf(p)) || p.form;
   const memo = new Map(), one = (id, t) => { const f = F[id] || F.fry, k = f.odd ? t - 1 : 0; if (!t) return { speed: id === 'fry' ? f.speed : 11 + (f.speed - 14) * 0.22, turn: id === 'fry' ? f.turn : 2.6 + (f.turn - 2.4) * 0.15, bite: 1, armor: 1, grow: 0.1 }; return { speed: f.speed + 1.3 * k, turn: f.turn - 0.08 * k, bite: f.bite * (1 + 0.24 * k), armor: f.armor * (1 - 0.08 * k), grow: f.grow || 0.1 }; };
   G.statOf = p => {
-    const t = G.tierOf(p), key = p.form + '|' + (p.mix || '') + '|' + t; let v = memo.get(key);
-    if (!v) { v = one(p.form, t); const h = G.halfForm(p.mix, t); if (h) { const b = one(h, t); for (const k in v) v[k] = v[k] * 0.65 + b[k] * 0.35; } if (memo.size > 600) memo.clear(); memo.set(key, v); }
+    const t = G.tierOf(p), rk = p.rk | 0, key = p.form + '|' + (p.mix || '') + '|' + t + rk; let v = memo.get(key);
+    if (!v) { v = one(p.form, t); const h = G.halfForm(p.mix, t); if (h) { const b = one(h, t); for (const k in v) v[k] = v[k] * 0.65 + b[k] * 0.35; } if (rk) { v.speed += 0.4 * rk; v.bite *= 1 + 0.08 * rk; v.armor *= 1 - 0.05 * rk; } if (memo.size > 600) memo.clear(); memo.set(key, v); }
     return v;
   };
   G.speedOf = p => { const v = G.statOf(p); return v.speed * (1 + v.grow * G.clamp((p.r - 0.45) / 3.15, 0, 1)); };
@@ -1162,7 +1166,7 @@ G.mouthOf = (e, out) => {
   // names: first word of the front, last word of the back
   const nameHalf = m => F[m] ? F[m].name : S[String(m).slice(2)] ? S[String(m).slice(2)].name : '';
   G.mixName = (a, b) => { const x = String(a).split(' '), y = String(b).split(' '); if (!b) return a; const n = x[0] + ' ' + y[y.length - 1]; return x[0] === y[y.length - 1] || a === b ? 'Çifte ' + a : n; };
-  G.formName = p => { const f = F[p.form] || F.fry, m = p.mix && nameHalf(p.mix); const n = m ? G.mixName(f.name, m) : f.name; return G.tierOf(p) === 0 && p.form !== 'fry' ? 'Yavru ' + n : n; };
+  G.formName = p => { const f = F[p.form] || F.fry, m = p.mix && nameHalf(p.mix); const n = m ? G.mixName(f.name, m) : f.name; return G.tierOf(p) === 0 && p.form !== 'fry' ? 'Yavru ' + n : p.rk ? G.RANKS[p.rk] + ' ' + n : n; };
 
   // some wild creatures are halves too. Host and clients get the same answer from the id alone.
   const WILD = Object.keys(S).filter(k => !/boss|giant/.test(S[k].behavior) && S[k].count > 0 && !/minnow|algae|mecha|missile/.test(k)), PLAIN = { minnow: 1, algae: 1, missile: 1, swordshot: 1, egg: 1, wheelwhale: 1 };
@@ -1179,21 +1183,22 @@ G.mouthOf = (e, out) => {
     volt: ['Tüylerin diken diken. Tüyün yok halbuki.', 'Cızırdayan bir his.', 'Fişe takma.'], venom: ['Tadın bozuldu.', 'Dokunan pişman olacak.', 'Yeşil bir şeyler dönüyor.'],
     ink: ['Kollarını sayma, bitmez.', 'Kemiklerin izne çıktı.', 'Kaygan bir gelecek.'], wing: ['Hafifliyorsun.', 'Rüzgâr yok ama esiyor.', 'Biri kanat mı dedi?'],
     abyss: ['Işığı kapat, öyle bak.', 'Ağzın sana büyük geliyor.', 'Karanlık sana göz kırptı.'], odd: ['Buna ne denir, bilmiyoruz.', 'Bilim insanları istifa etti.', 'Olmaz öyle şey. Oluyor.'],
-    mix: ['Hepsinden biraz. Pişman olabilirsin.'], junk: ['Bunu yemeyecektin.', 'Midende yabancı bir cisim var.', 'Annen görmesin.'], legend: ['Yediklerinin hatırası çağırıyor.'],
+    grow: ['Aynı sen, ama çok daha fazla.', 'Bedenin sana dar geliyor.', 'Kemiklerin çatırdıyor. İyi anlamda.'], mix: ['Hepsinden biraz. Pişman olabilirsin.'], junk: ['Bunu yemeyecektin.', 'Midende yabancı bir cisim var.', 'Annen görmesin.'], legend: ['Yediklerinin hatırası çağırıyor.'],
   };
   const basic = G.evolveOptions, pick = (l, p, i) => l[(p.level * 7 + i * 3 + (p.kills || 0)) % l.length];
   G.evolveOptions = p => {
     const f = F[p.form] || F.fry; if (f.stuck) return [];
     // the old tables think in tiers of the front half; silly bodies remember how far they had grown
     const q = p.gt === 0 ? Object.assign({}, p, { form: 'fry', baby: p.form }) : f.odd ? Object.assign({}, p, { form: p.gt >= 4 ? 'mecha' : { 1: 'bones', 2: 'bronze', 3: 'idol' }[p.gt || 1], mlock: 1 }) : p;
-    const l = basic(q).filter(o => o.id !== p.form || p.gt === 0), s = String(p.odd || '');
-    if (p.level >= G.EVOLVE_AT[1]) G.JUNK.forEach((k, i) => { if ((+s[i] || 0) >= G.ODD_NEED && (p.form !== k || p.gt === 0)) l.unshift({ id: k, match: 1, morph: false, odd: k }); });
-    return l.slice(0, 3).map((o, i) => { const t = o.legend ? 'legend' : o.odd ? 'junk' : o.id === 'chimera' ? 'mix' : F[o.id].dna || 'odd'; return Object.assign(o, { strain: HINT[t] && G.DNA[t] ? t : '', hint: pick(HINT[t], { level: p.level, kills: 0 }, i) }); });
+    const l = basic(q).filter(o => !o.grow && o.id !== p.form || p.gt === 0 || o.grow && !f.odd), s = String(p.odd || '');
+    if (f.odd && p.gt > 0 && G.evolveDue(p)) l.unshift({ id: p.form, match: 1, morph: false, grow: true });      // silly ones may stay silly, only bigger
+    if (p.level >= G.EVOLVE_EVERY) G.JUNK.forEach((k, i) => { if ((+s[i] || 0) >= G.ODD_NEED && (p.form !== k || p.gt === 0)) l.unshift({ id: k, match: 1, morph: false, odd: k }); });
+    return l.slice(0, 3).map((o, i) => { const t = o.grow ? 'grow' : o.legend ? 'legend' : o.odd ? 'junk' : o.id === 'chimera' ? 'mix' : F[o.id].dna || 'odd'; return Object.assign(o, { strain: HINT[t] && G.DNA[t] ? t : '', hint: pick(HINT[t], { level: p.level, kills: 0 }, i) }); });
   };
   // the roll. ate = Map species -> times eaten. rnd = 0..1 generator of the host
   G.rollForm = (p, o, ate, rnd) => {
     const draw = l => { let t = 0; for (const q of l) t += q[1]; let v = rnd() * t; for (const q of l) if ((v -= q[1]) <= 0) return q[0]; return l.length ? l[l.length - 1][0] : ''; };
-    const d = G.dnaOf(p.dna), sh = id => F[id].dna ? d[KEYS.indexOf(F[id].dna)] || 0 : 0; let id = o.id; const plain = !o.legend && !o.odd, t = plain ? F[id].tier : G.tierOf(p), peers = Object.keys(F).filter(k => F[k].tier === t && F[k].dna);
+    const d = G.dnaOf(p.dna), sh = id => F[id].dna ? d[KEYS.indexOf(F[id].dna)] || 0 : 0; let id = o.id; if (o.grow && p.mix && rnd() < 0.8) return { form: p.form, mix: p.mix }; const plain = !o.legend && !o.odd && !o.grow, t = plain ? F[id].tier : G.tierOf(p), peers = Object.keys(F).filter(k => F[k].tier === t && F[k].dna);
     if (plain) { const v = rnd(); if (v < 0.07) { id = G.JUNK[Math.floor(rnd() * G.JUNK.length)]; if (o.morph && id === p.form) id = o.id; } else if (v < 0.35) { const l = peers.filter(k => k !== o.id && !(o.morph && k === p.form)); id = draw(l.map(k => [k, sh(k) + 0.06])) || id; } }
     let mix = '';
     if (rnd() < (o.legend ? 0.35 : o.odd ? 0.5 : 0.5 + 0.08 * t)) {
@@ -1204,6 +1209,126 @@ G.mouthOf = (e, out) => {
     }
     return { form: id, mix: mix === id || mix === 's:' + id ? '' : mix };
   };
+})();
+
+</script>
+<script>
+// BATIK ŞEHİR 3D — moves.js : how every body strikes. Shared by host, clients and the models. Loaded right after dna.js. No DOM, no THREE.
+// A move = body animation (st, drawn by fish.js) + blow (reach, arc, damage ... read by strike() in sim.js) + look (fx, STRIKE in fx.js) + name.
+// Bigger bodies chain more of them: 1 -> 2 -> 3, the third one is a finisher with the gift of its strain.
+'use strict';
+(() => {
+  const F = G.FORMS, S = G.SPECIES;
+  const ST = {
+    bite:   { fx: 'crush',  reach: 2.8, arc: 0.7,  d: 0.45, max: 2, cd: 0.5 },                         // jaws wide open, snap, tear sideways
+    ram:    { fx: 'ram',    reach: 3,   arc: 0.6,  d: 0.42, max: 3, cd: 0.58, kb: 24, stun: 0.5 },     // head down, mouth shut, bounces off
+    tail:   { fx: 'tail',   reach: 3.8, arc: -1,   d: 0.5,  max: 6, cd: 0.58, kb: 22 },                // spins round and slaps with the tail
+    drill:  { fx: 'drill',  reach: 4.4, arc: 0.75, d: 0.6,  max: 4, cd: 0.54 },                        // corkscrews through
+    slash:  { fx: 'slice',  reach: 4,   arc: -0.2, d: 0.5,  max: 6, cd: 0.48 },                        // rolls on its side, the fins are blades
+    stab:   { fx: 'pierce', reach: 6,   arc: 0.94, d: 0.7,  max: 5, cd: 0.5 },                         // straight as an arrow
+    gulp:   { fx: 'gulp',   reach: 5,   arc: 0.7,  d: 0.4,  max: 4, cd: 0.56, pull: 18, steal: 0.05 }, // one enormous mouthful
+    flurry: { fx: 'flurry', reach: 2.6, arc: 0.6,  d: 0.5,  max: 3, cd: 0.42 },                        // left, right, left
+    slam:   { fx: 'quake',  reach: 4,   arc: -1,   d: 0.5,  max: 8, cd: 0.64, kb: 14, stun: 0.5 },     // up, and down with the whole weight
+    spit:   { fx: 'spray',  reach: 7,   arc: 0.84, d: 0.5,  max: 4, cd: 0.56 },                        // breathes in, spits, is thrown back
+    whip:   { fx: 'whip',   reach: 6,   arc: 0.3,  d: 0.5,  max: 5, cd: 0.52, pull: 9 },               // the front half cracks like a whip
+    roll:   { fx: 'crush',  reach: 3.2, arc: 0.5,  d: 0.75, max: 2, cd: 0.64, poison: 1.5 },           // bites and turns over and over
+  };
+  // what a finisher adds
+  const FIN = {
+    fang: { poison: 3, steal: 0.04 }, shell: { kb: 26, stun: 0.8, arc: -1 }, volt: { stun: 0.6, arc: -1, more: 3 }, venom: { poison: 4.5, more: 1 },
+    ink: { stun: 0.5, slow: 2, cloak: 0.9 }, wing: { kb: 18, more: 2, stam: 0.35 }, abyss: { pull: 22, slow: 1.5, steal: 0.03 }, odd: { stun: 0.4, poison: 2, kb: 10 },
+  };
+  const GIFT = { lancer: 'fang', hazer: 'abyss', don: 'fang', ronin: 'wing', inferno: 'venom', mecha: 'volt', octopus: 'ink', crab: 'shell', leviathan: 'volt', chimera: 'odd' };
+  const BASE = { reach: 0, arc: 0.7, d: 0, max: 0, kb: 0, stun: 0, poison: 0, steal: 0, pull: 0, slow: 0, cloak: 0, stam: 0, cd: 0.5 };
+  const mv = (id, st, a, b) => {
+    const f = F[id], l = f.mv = [Object.assign({}, BASE, f.hit, { st })];
+    [a, b].forEach((q, i) => {
+      if (!q) return; const h = Object.assign({}, BASE, ST[q[0]], { st: q[0], name: q[1] }, q[2]);
+      if (i) { const k = h.fin = GIFT[id] || (f.odd ? 'odd' : f.dna) || 'fang', g = FIN[k]; h.d *= 1.5; h.reach *= 1.2; h.max += g.more || 0; h.cd += 0.08; for (const x of ['kb', 'stun', 'poison', 'steal', 'pull', 'slow', 'cloak', 'stam']) h[x] = Math.max(h[x], g[x] || 0); if (g.arc !== undefined) h.arc = Math.min(h.arc, g.arc); if (h.kb && h.pull) h.pull = 0; }
+      l.push(h);
+    });
+  };
+  mv('fry', 'bite'); mv('weed', 'bite');
+  mv('piranha', 'flurry', ['roll', 'Et Koparma'], ['drill', 'Testere Dalışı']);
+  mv('boxer', 'ram', ['tail', 'Köşe Tokadı'], ['slam', 'Koli Bombası']);
+  mv('eel', 'bite', ['whip', 'Kablo Kırbacı', { fx: 'arc', stun: 0.3, pull: 0 }], ['drill', 'Elektrikli Matkap']);
+  mv('puffer', 'spit', ['ram', 'Balon Tosu'], ['slam', 'Şişko İnişi']);
+  mv('cuttle', 'whip', ['spit', 'Mürekkep Tükürüğü', { slow: 1.2 }], ['slash', 'Kol Makası']);
+  mv('flyer', 'slash', ['drill', 'Pervane'], ['slam', 'Acil İniş']);
+  mv('viper', 'gulp', ['stab', 'Diş Zımbası'], ['roll', 'İğne Girdabı']);
+  mv('bones', 'bite', ['tail', 'Omurga Kırbacı'], ['flurry', 'Takır Takır']);
+  mv('shark', 'bite', ['tail', 'Kuyruk Şamarı'], ['roll', 'Ölüm Dönüşü']);
+  mv('dunk', 'ram', ['bite', 'Giyotin Çene'], ['slam', 'Zırh Çöküşü']);
+  mv('torpedo', 'slam', ['tail', 'Akım Kırbacı', { stun: 0.3 }], ['drill', 'Şimşek Burgusu']);
+  mv('scorpion', 'spit', ['tail', 'Zehirli Kuyruk', { poison: 2.5 }], ['stab', 'Dev İğne']);
+  mv('squid', 'whip', ['stab', 'Zıpkın Kol'], ['drill', 'Jet Burgusu']);
+  mv('sail', 'stab', ['slash', 'Kılıç Savurma'], ['drill', 'Mızrak Matkabı']);
+  mv('angler', 'gulp', ['spit', 'Fener Patlaması', { fx: 'arc', stun: 0.4 }], ['roll', 'Karanlık Dönüş']);
+  mv('bronze', 'bite', ['drill', 'Vida Modu', { fx: 'gear', slow: 1.2 }], ['ram', 'Hurda Presi']);
+  mv('megalodon', 'bite', ['tail', 'Gemi Deviren'], ['roll', 'Kıyamet Dönüşü']);
+  mv('titan', 'ram', ['tail', 'Kaya Kuyruk'], ['slam', 'Dağ Düştü']);
+  mv('serpent', 'bite', ['whip', 'Fırtına Kırbacı', { fx: 'arc', stun: 0.3, pull: 0 }], ['drill', 'Hortum']);
+  mv('hydra', 'flurry', ['tail', 'Bataklık Tokadı', { poison: 2 }], ['gulp', 'Üç Ağız Bir Lokma']);
+  mv('kraken', 'whip', ['slam', 'Gemi Ezen'], ['drill', 'Kol Hortumu']);
+  mv('skylord', 'slash', ['tail', 'Kuyruk İğnesi'], ['slam', 'Gök Çöktü']);
+  mv('devourer', 'gulp', ['roll', 'Öğütücü'], ['spit', 'Geğirti Topu', { fx: 'puff' }]);
+  mv('idol', 'slam', ['ram', 'Taş Kafa'], ['tail', 'Sütun Savurma']);
+  mv('chimera', 'bite', ['slash', 'Kimin Pençesi Bu'], ['roll', 'Ne Çıkarsa Bahtına', { fx: 'chaos' }]);
+  mv('mecha', 'bite', ['tail', 'Çelik Kuyruk'], ['drill', 'Matkap Modu', { fx: 'gear' }]);
+  mv('octopus', 'whip', ['slam', 'Taç Darbesi'], ['drill', 'Saray Hortumu']);
+  mv('crab', 'bite', ['slam', 'Kabuk Düşürme'], ['ram', 'Buldozer']);
+  mv('leviathan', 'bite', ['tail', 'Tsunami Kuyruğu'], ['roll', 'Derin Dönüş']);
+  mv('lancer', 'stab', ['slash', 'Kılıç Dansı'], ['drill', 'Kılıç Matkabı']);
+  mv('hazer', 'spit', ['whip', 'Duman Kamçısı'], ['gulp', 'Derin Nefes']);
+  mv('don', 'spit', ['ram', 'Şapkalı Kafa'], ['slash', 'Son Teklif']);
+  mv('ronin', 'slash', ['stab', 'Kalbe Giden Yol'], ['drill', 'Bin Kesik', { fx: 'slash' }]);
+  mv('inferno', 'spit', ['tail', 'Alev Kuyruk', { fx: 'ember', poison: 1.5 }], ['slam', 'Kor Yağmuru']);
+  mv('toilet', 'gulp', ['slam', 'Klozet Düşüşü'], ['spit', 'Taştı Bu']);
+  mv('boot', 'ram', ['slam', 'Topukla Basma'], ['tail', 'Dönerek Tekme']);
+  mv('duck', 'spit', ['flurry', 'Vak Vak Vak'], ['drill', 'Banyo Fırtınası']);
+  mv('bust', 'ram', ['slam', 'Kaide Eziği'], ['drill', 'Başı Döndü']);
+  mv('tv', 'spit', ['slam', 'Tüplü Düşüş'], ['drill', 'Kanal Değiştir']);
+  mv('cart', 'ram', ['drill', 'Reyon Drifti'], ['slam', 'Dev İndirim']);
+  mv('chicken', 'flurry', ['slash', 'Kanat Tokadı'], ['slam', 'Kuluçka']);
+  mv('cow', 'ram', ['tail', 'Sinek Kovma'], ['slam', 'Süt Şoku']);
+  mv('doner', 'drill', ['stab', 'Şişi Saplama'], ['spit', 'Bol Acılı', { poison: 3 }]);
+  mv('teapot', 'spit', ['ram', 'Çaydanlık Tosu'], ['drill', 'Demli Burgu']);
+  G.MOVE_STYLES = Object.keys(ST);
+
+  // growth: one evolution every two levels, six in all. Odd ones bring a new tier, even ones make the body huge (rank 1, the last one rank 2)
+  G.EVOLVE_EVERY = 2; G.EVOLUTIONS = 6; G.STAGE_TIER = [0, 1, 1, 2, 2, 3, 3]; G.RANKS = ['', 'Azman', 'Kadim', 'Efsanevi', 'Akıl Almaz', 'Yeter Artık'];
+  G.CHAIN = 1.2;                                               // seconds after a strike in which the next one continues the chain
+  G.comboLen = p => { const t = G.tierOf(p), k = p.rk | 0; return !t ? 1 : t >= 3 ? 3 : Math.min(3, t + (k ? 1 : 0)); };
+  G.hitOf = (p, i) => { const l = (F[p.form] || F.fry).mv; return l[Math.min((i === undefined ? p.mv : i) | 0, l.length - 1)] || l[0]; };
+
+  // the next strike: chains while the last one is fresh. Used by the host and by the predicting client alike
+  G.nextMove = p => { p.mv = p.mt > 0 ? ((p.mv | 0) + 1) % G.comboLen(p) : 0; const h = G.hitOf(p); p.mt = h.cd + G.CHAIN; return h; };
+  G.LUNGE = { ram: 1.25, stab: 1.5, drill: 1.4, slash: 1.1, tail: 0.5, slam: 0.7, spit: -0.25, whip: 0.6 };
+  // an evolution taken: o = the option, z = the rolled body. Stages 1 3 5 bring a new tier, 2 4 6 make it huge
+  G.evolveTo = (p, o, z) => {
+    const t0 = G.tierOf(p); p.form = z.form; p.mix = z.mix;
+    if (o.morph) return;
+    if (o.odd) { p.gt = Math.max(1, t0); if (!t0) p.ev = Math.max(p.ev | 0, 1); return; }
+    p.ev = Math.min(G.EVOLUTIONS, (p.ev | 0) + 1); const goal = G.STAGE_TIER[p.ev];
+    if (t0 < goal) { p.gt = t0 < goal && !F[p.form].odd ? F[p.form].tier : goal; p.rk = 0; } else p.rk = Math.min(G.RANKS.length - 1, t0 < 4 && p.ev === G.EVOLUTIONS ? 2 : (p.rk | 0) + 1);
+  };
+  // the skill of a grown body: wider, harder, and it ends with a shock wave
+  const skMemo = new Map();
+  G.skillStat = p => {
+    const f = G.skillForm(p), rk = p.rk | 0; if (!rk || !f.sk) return f.sk; const id = G.skillId(p) + rk; let s = skMemo.get(id);
+    if (!s) { s = Object.assign({}, f.sk); s.pow = (s.pow || 1) * (1 + 0.12 * rk); s.rad = (s.rad || 1) * (1 + 0.08 * rk); s.cd *= Math.pow(0.95, rk); if (/^(spikes|zap|toxin)$/.test(f.skill)) s.pulses = Math.max(1, s.pulses | 0) + 1; else s.slam = Math.max(s.slam || 0, 0.7) + 0.1 * rk; skMemo.set(id, s); }
+    return s;
+  };
+
+  // wild ones: every kind attacks in its own way (animation, and what it does to the bitten: sim.js, NPC_BLOW)
+  const wild = { tail: 'tang eagleray', ram: 'hammerhead boxfish turtle seahorse horseshoe trilobite isopod hermit eyeball statue boot bust cart cow husnu', stab: 'barracuda sailfish goblin barreleye', slash: 'manta sawfish kedi flyfish hala', gulp: 'angler viperfish gulper anomalo toilet',
+    flurry: 'piranha twohead duck chicken bonefish', slam: 'mola blob torpedo stonefish lionfish tv dayi', whip: 'squid cuttle vampsquid oarfish seasnake bluering octopus', drill: 'clock ghost nautilus doner', spit: 'stoner teapot hallu lantern spark', bite: 'moray', roll: 'shark' };
+  for (const st in wild) for (const k of wild[st].split(' ')) if (S[k]) S[k].mv = st;
+  // unusually big ones know something else. what the blow does besides hurting: push, stun, slow, bleed, drained breath
+  const BIG = { bite: 'roll', flurry: 'roll', roll: 'tail', gulp: 'drill', stab: 'slash', slash: 'tail', ram: 'slam', whip: 'drill', slam: 'tail', tail: 'slam', spit: 'whip', drill: 'flurry' };
+  G.NPC_BLOW = { bite: {}, flurry: { kb: 5 }, tail: { kb: 23 }, ram: { kb: 24, stun: 0.25 }, slam: { kb: 9, stun: 0.35 }, whip: { slow: 1.2 }, gulp: { kb: -8 }, slash: { bleed: 1.7 }, roll: { bleed: 2.5 }, drill: { kb: 4, stam: 0.25 }, spit: { slow: 0.9 }, stab: { kb: 17 } };
+  // the style a creature strikes with right now
+  G.styleOf = e => { if (e.pid !== undefined || e.kind === 'player') return G.hitOf(e).st; const s = S[e.kind]; if (!s || !s.mv) return 'bite'; return s.count > 0 && !/boss|giant/.test(s.behavior) && e.r > s.r[1] * 1.12 ? BIG[s.mv] : s.mv; };
 })();
 
 </script>
@@ -5023,6 +5148,27 @@ const orb = (g, c, r, col, part, piv, col2) => g.grid(6, 9, (u, v) => { const f 
 // smooth blister on the skin: centre c, normal N, radii (across, up, along)
 const dome = (g, c, N, rx, ry, rz, col, part, piv, col2, m) => { const U = norm(cross(N, [0, 0, 1])), V = cross(N, U); g.grid(m ? 2 : 4, m || 12, (u, v) => { const f = u * 1.75, q = v * TAU, s = sin(f), a = cos(q) * s, b = sin(q) * s, h = cos(f); return { p: add(add(add(c, U, a * rx), V, b * rz), N, h * ry), n: norm(add(add([N[0] * h, N[1] * h, N[2] * h], U, a), V, b)), uv: [0, 1 - u], c: mixc(col2 || col, col, u), a: part, b: piv }; }, true, false); };
 const MUT = {
+  // a body that has outgrown itself: ram horns, a tall ridge, barnacles, and the harpoon of somebody who tried
+  azman(g, gg, X) {
+    const { k, b } = X, dk = C('#1c130c'), bn = C('#e9d6ae'), md = C('#8a6844'), hc = u => mixc(mixc(dk, md, sm(0, 0.35, u)), bn, sm(0.4, 0.95, u) * (0.75 + 0.25 * sin(u * 46))), th = b.h ? Math.max(0.09, b.h * 0.8) : 0.16;
+    for (const s of [1, -1]) {
+      const p = X.S(th, 0.2 * s, -0.08), q = X.S(th * 1.12, 0.36 * s, -0.08), pt = X.pt(th, M.PLAIN); g.at(p, 0);
+      tube(g, u => { const a = u * 4.3; return [p[0] + s * k * (0.16 + 0.68 * Math.pow(u, 0.7)), p[1] + k * (0.52 * sin(a) * (1 - 0.35 * u) + 0.14), p[2] - k * (0.54 - 0.54 * cos(a)) * (1 - 0.3 * u)]; }, u => k * 0.145 * Math.pow(1 - u, 0.65) * (1 + 0.12 * abs(sin(u * 40))) + 0.004, 24, 8, hc, pt, X.B);
+      g.at(q, 0.25); hornM(g, q, norm([s * 0.95, 0.25, 0.35]), [0, 0.35, 0.85], k * 0.62, k * 0.085, 1, hc, X.pt(th * 1.12, M.PLAIN), X.B, 7, 7);
+    }
+    const n = clamp(Math.round(X.L * 1.6), 5, 10); // ridge of tall plates, the biggest over the shoulders
+    for (let i = 0; i < n; i++) { const u = i / n, t = X.t(u * 0.96), z = Math.pow(sin((u * 0.8 + 0.16) * PI), 0.8), p = X.S(t, 0, -0.06); g.at(p, 0.15 + u * 0.5); hornM(g, p, norm([0, 1, -0.35]), [0, 0, -0.9], k * (0.35 + 0.85 * z), k * (0.12 + 0.07 * z), 0.32, u => mixc(mixc(dk, C('#5b2f1c'), u), bn, sm(0.7, 1, u)), X.pt(t, M.PLAIN), X.B, 6, 6); }
+    for (let i = 0; i < 20; i++) { // barnacles in little families
+      const f = i % 5, u = clamp(hash(f, 71) * 0.85 + 0.05 * (hash(i, 72) - 0.5), 0.02, 0.95), t = X.t(u), a = (f & 1 ? 1 : -1) * (0.16 + 0.4 * hash(f, 73)) + 0.07 * (hash(i, 74) - 0.5), N = X.N(t, a), z = k * (0.05 + 0.055 * hash(i, 75)), p = X.S(t, a, -0.015); g.at(X.S(t, a, -0.06), 0.4 + 0.4 * hash(i, 76));
+      hornM(g, p, N, [0, 0, 0], z * 1.5, z * 1.15, 1, u => mixc(C('#6f6a5c'), C('#f2ead4'), u), X.pt(t, M.PLAIN), X.B, 2, 7); orb(g, add(p, N, z * 0.95), z * 0.42, C('#1a1712'), X.pt(t, M.PLAIN), X.B);
+    }
+    { // the harpoon, with a rope that nobody holds any more
+      const t = X.t(0.44), a = 0.17, p = X.S(t, a, -0.12), d = norm([0.62, 1, -0.45]), P = X.pt(t, M.PLAIN), L = k * 1.75, at = u => add(p, d, L * u); g.at(p, 0.7);
+      tube(g, at, () => k * 0.036, 6, 6, u => u > 0.72 ? mixc(C('#7a5430'), C('#4c3018'), abs(sin(u * 60))) : mixc(C('#8d9aa4'), C('#c9d6de'), u), P, X.B); orb(g, at(1), k * 0.07, C('#c79a3c'), P, X.B); cone(g, at(0.1), [-d[0], -d[1], -d[2]], k * 0.2, k * 0.09, 5, C('#aebbc4'), 0, P, X.B);
+      tube(g, u => { const c = at(0.94); return [c[0] + k * (0.2 * sin(u * 9) * u), c[1] - k * 0.55 * u * u + k * 0.12 * sin(u * 7), c[2] - k * 1.35 * u]; }, () => k * 0.024, 20, 5, u => mixc(C('#c9ad74'), C('#7d6236'), abs(sin(u * 80))), P, X.B);
+      for (let i = 0; i < 3; i++) { const q = X.S(X.t(0.2 + i * 0.045), -0.3 + i * 0.012, 0.005), r = X.S(X.t(0.33 + i * 0.045), -0.46 + i * 0.012, 0.005), m = X.S(X.t(0.265 + i * 0.045), -0.38 + i * 0.012, 0.012); g.at(m, 0.5); tube(g, u => { const v = 1 - u; return [0, 1, 2].map(j => q[j] * v * v + 2 * m[j] * u * v + r[j] * u * u); }, u => k * 0.03 * sin(u * PI) + 0.002, 7, 5, C('#c98a80'), X.pt(X.t(0.27), M.PLAIN), X.B); }      // claw marks of an equal
+    }
+  },
   // bigger exposed teeth, boar hooks at the jaw, a jagged ridge
   fang(g, gg, X) {
     const { b, k } = X, bone = C('#f3dfb4'), dk = C('#0e0203'), red = [0.5, 0.008, 0.012], cr = u => mixc(mixc(dk, red, sm(0.05, 0.5, u)), bone, sm(0.5, 0.9, u)), cb = u => mixc(C('#7a4a2a'), bone, sm(0, 0.3, u));
@@ -5120,11 +5266,12 @@ const MUT = {
     for (let i = 0; i < 9; i++) { const q = i / 9 * TAU, d = [cos(q), sin(q), 0], l = (i % 3 ? 0.15 : 0.27) * k, c = add(ce, d, rr); for (const s of [1, -1]) cone(g, c, [d[0] * s, d[1] * s, 0], s > 0 ? l : l * 0.55, 0.06 * k, 4, gold, 0, pr(MM.SHELL), [...ce, 0], 0, gh); if (i % 3 === 0) { rock(g, add(c, d, l * 0.95), [d[0], d[1], 0.01], 0.055 * k, 0.07 * k, 0.055 * k, 1, [0.9, 0.9, 0.9], pr(M.TINT), [...ce, 0], WHITE, 0); gg.at(ce, 0.25); glowQ(gg, add(c, d, l), 0.3 * k, '#ffc24a', pr(0), [...ce, 0]); } }
   },
 };
+const PIECES = [...STR, 'azman'], NP = PIECES.length;
 const pieces = new Map(), comps = new Map(), jobs = [], jobSet = new Set();
 const later = (id, f) => { if (!jobSet.has(id)) { jobSet.add(id); jobs.push([id, f]); } };
 const work = () => { const j = jobs.shift(); if (j) { jobSet.delete(j[0]); try { j[1](); } catch (e) { console.error('mutation ' + j[0], e); bad.add(j[0]); } } }, bad = new Set();
 const F32 = g => ({ p: new Float32Array(g.p), n: new Float32Array(g.n), uv: new Float32Array(g.uv), c: new Float32Array(g.c), a: new Float32Array(g.a), b: new Float32Array(g.b), i: g.i, nv: g.nv });
-function piece(key, s) { const id = key + '|' + s; let p = pieces.get(id); if (!p) { const k = assets(key), g = new MGeo(key === 'p:mecha'), gg = new MGeo(); MUT[STR[s]](g, gg, k.mutX || (k.mutX = mutHost(k))); pieces.set(id, p = [F32(g), gg.nv ? F32(gg) : null]); } return p; }
+function piece(key, s) { const id = key + '|' + s; let p = pieces.get(id); if (!p) { const k = assets(key), g = new MGeo(key === 'p:mecha'), gg = new MGeo(); MUT[PIECES[s]](g, gg, k.mutX || (k.mutX = mutHost(k))); pieces.set(id, p = [F32(g), gg.nv ? F32(gg) : null]); } return p; }
 function merge(list, w) {
   const L = list.map(p => p[w]); let nv = 0, ni = 0; for (const p of L) if (p) { nv += p.nv; ni += p.i.length; } if (!nv) return null; const g = new THREE.InstancedBufferGeometry(), ix = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
   for (const [n, f, s] of [['position', 'p', 3], ['normal', 'n', 3], ['uv', 'uv', 2], ['color', 'c', 4], ['aPart', 'a', 4], ['aPiv', 'b', 4]]) { const A = new Float32Array(nv * s); let o = 0; L.forEach((p, j) => { if (!p) return; A.set(p[f], o); if (f === 'a' && j) for (let i = 0; i < p.nv; i++) A[o + i * 4] += j * 1024; o += p.nv * s; }); g.setAttribute(n, new THREE.BufferAttribute(A, s)); }
@@ -5200,13 +5347,13 @@ class Anim {
     const S = this.sp, boost = fl & 1 ? 1 : 0, r = this.r;
     // ---- attack clock: follows ent.atk but always plays to the end, even if snapshots drop out
     const ea = e.atk === undefined || e.atk === null ? -1 : e.atk, rec = k.boss ? 1.15 : 0.5, D = G.ATTACK_DUR;
-    if (ea >= 0) { if (this.clock < 0 || abs(this.clock - ea) > 0.12 && ea < D) { if (this.clock < 0 || ea < this.clock) { this.rs = this.clock >= 0 && this.clock < 0.5; this.side = -this.side; this.two = !!(fl & 128); if (fl & 2048) this.yank = 1; } this.clock = ea; } else this.clock += dt; if (fl & 128) this.two = true; } else if (this.clock >= 0) this.clock += dt;
+    if (ea >= 0) { if (this.clock < 0 || abs(this.clock - ea) > 0.12 && ea < D) { if (this.clock < 0 || ea < this.clock) { this.rs = this.clock >= 0 && this.clock < 0.5; this.side = -this.side; this.st = fl & 2048 && e.pid !== undefined ? 'bite' : G.styleOf ? G.styleOf(e) : 'bite'; this.two = !!(fl & 128); if (fl & 2048) this.yank = 1; } this.clock = ea; } else this.clock += dt; if (fl & 128) this.two = true; } else if (this.clock >= 0) this.clock += dt;
     { const edge = (fl & 128) && !this.l128; this.l128 = fl & 128; if (edge && ea < 0) { this.clock = 0; this.two = this.slam = true; this.side = -this.side; } else if (ea >= 0) this.slam = false; }
     if (this.clock > rec && !(k.boss && fl & 128)) this.clock = -1;
     let a = this.clock; const on = a >= 0, two = on && this.two, X = on ? a : 9, end = k.boss ? 0.95 : 0.46, sh = this.side;
     let wind = on ? sm(-0.02, 0.1, X) * (1 - sm(0.12, 0.165, X)) : 0; if (this.tg > 0.02) wind = Math.max(wind, this.tg * (on ? 1 - sm(0.1, 0.16, X) : 1) * (0.75 + 0.06 * sin(t * 40)));
     const lun = on ? sm(0.12, 0.2, X) * (1 - sm(0.27, end, X)) : 0, burst = on ? bump(0.115, 0.165, 0.25, X) : 0, snap = on ? bump(0.205, 0.235, 0.33, X) : 0, after = on && X > 0.225 ? Math.exp(-(X - 0.225) * (k.boss ? 5 : 9)) : 0;
-    let jaw = on ? sm(-0.01, 0.105, X) * (1 - sm(0.2, 0.234, X)) * 1.12 + 0.24 * bump(0.25, 0.29, 0.36, X) : 0; if (this.tg > 0.02 && !on) jaw = this.tg * 0.62; if (!on && this.ch > 0.02) jaw = Math.max(jaw, this.ch * 0.85);
+    let jaw = on ? sm(-0.01, 0.105, X) * (1 - sm(0.2, 0.232, X)) * 1.26 + 0.42 * bump(0.25, 0.285, 0.325, X) + 0.26 * bump(0.33, 0.365, 0.405, X) : 0; if (this.tg > 0.02 && !on) jaw = this.tg * 0.62; if (!on && this.ch > 0.02) jaw = Math.max(jaw, this.ch * 0.85);
     const kick = on ? sm(0.1, 0.15, X) * (1 - sm(0.25, end, X)) : 0;
     // ---- swim
     const size = Math.pow(Math.max(r, 0.12), -0.32), idle = Math.max(0, 1 - S * 2.2), turn = Math.min(1, abs(this.yr) / 2.4);
@@ -5231,6 +5378,7 @@ class Anim {
     let bm = clamp(G.angDiff(yaw, this.y1), -lim * 0.6, lim * 0.6), bt = clamp(G.angDiff(yaw, this.y2), -lim, lim), pm = clamp(G.angDiff(pit, this.p1), -0.5, 0.5), pt = clamp(G.angDiff(pit, this.p2), -0.9, 0.9);
     let lead = clamp(this.yr * 0.13, -0.42, 0.42) + idle * 0.05 * sin(t * 0.9 + sd * 9), leadP = clamp(this.pr * 0.13, -0.35, 0.35);
     if (k.long) { lead *= 1.25; pt += 0.1 * sin(this.ph * 0.37); pm += 0.07 * sin(this.ph * 0.37 + 1); }
+    let ary = 0, arp = 0, aro = 0, agx = 1, agz = 1; const sty = k.boss && e.pid === undefined ? '' : (on ? this.st : this.tg > 0.02 && G.styleOf ? G.styleOf(e) : '') || 'bite';
     let coil = 0, stretch = 1 + clamp(this.acc, -1, 2) * 0.02 + boost * 0.03, off = 0, sweep = 0.12 + 0.62 * Math.min(1, S) + 0.25 * boost, roll = 0, sp4 = 0, fy = 0, fp = 0;
     // ---- pectorals: scull when idle, tuck at speed, flare when braking, bank in turns
     const scull = sin(t * (2.6 + 2 * size) + sd * 20), brk = clamp(-this.acc * 0.55, 0, 1); sweep -= brk * 0.9; const st = clamp(this.yr * 0.22, -0.55, 0.55);
@@ -5239,12 +5387,32 @@ class Anim {
     if (on || wind > 0.01) {
       const am2 = k.reach, dn = 1 - this.stun;
       if (!two || !k.boss) {
-        coil = sh * wind * (k.long ? 0.55 : 0.62) * dn; off = (-0.62 * wind + 1.75 * lun * am2) ; stretch *= 1 - 0.17 * wind + 0.3 * burst - 0.17 * snap;
+        coil = sh * wind * (k.long ? 0.55 : 0.62) * dn; off = ((k.boss ? -0.62 : -0.78) * wind + 1.75 * lun * am2) ; stretch *= 1 - 0.2 * wind + 0.33 * burst - 0.2 * snap;
         leadP += 0.42 * wind - 0.16 * burst + 0.12 * snap; pm += -0.16 * wind; pt += 0.3 * wind - 0.2 * burst; lead += sh * 0.5 * wind;
         const shake = after * sin((X - 0.225) * TAU * (k.boss ? 3.2 : 9.5)) * sh; lead += shake * (k.boss ? 0.4 : 0.55); roll += shake * 0.42 + sh * 0.12 * burst; bt += -shake * 0.35;
+        if (sty === 'bite') { ary += shake * 0.3; bm -= shake * 0.4; pm += 0.12 * snap; agx = 1 + 0.07 * wind + 0.1 * snap; }      // the whole body tears at it
         const flare = wind; fL += 0.75 * flare - 0.35 * burst; fR += 0.75 * flare - 0.35 * burst; sweep = lerp(sweep, -0.5, flare); sweep += 0.85 * burst;
       }
       if (k.long && two) { const w1 = on ? sm(0, 0.12, X) * (1 - sm(0.12, 0.3, X)) : wind, w2 = on ? bump(0.12, 0.34, end + 0.1, X) : 0; bt += sh * (-1.5 * w1 + 2.9 * w2); bm += sh * (-0.5 * w1 + 1.5 * w2); lead += sh * -0.5 * w2; jaw = 0.5 * w2; off = 0; stretch *= 1 + 0.12 * w2; roll += sh * 0.45 * w2; }
+    }
+    // every attack has a body of its own. wind = drawing back (also shown as the warning of wild ones), then the blow, all inside 0.46 s
+    if (sty && sty !== 'bite' && (on || wind > 0.01)) {
+      const dn = 1 - this.stun, lng = k.long ? 1 : 0, back = bump(0.22, 0.31, 0.46, X), hit = bump(0.12, 0.2, 0.34, X), calm = () => { const s = after * sin((X - 0.225) * TAU * 9.5) * sh; lead -= s * 0.55; roll -= s * 0.42; bt += s * 0.35; };
+      const tuck = q => { fL = lerp(fL, -0.3, q); fR = lerp(fR, -0.3, q); sweep = lerp(sweep, 1.25, q); }, flap = q => { fL = lerp(fL, 1.0, q); fR = lerp(fR, 1.0, q); sweep = lerp(sweep, -0.35, q); }, turnA = on ? sm(0.09, 0.42, X) : 0;
+      switch (sty) {
+        case 'flurry': { calm(); const n = clamp((X - 0.05) / 0.125, 0, 3), i = Math.min(2, Math.floor(n)), f = n - i, s = i & 1 ? -sh : sh, live3 = on && X < 0.43 ? 1 : 0, j = live3 * bump(0, 0.4, 0.92, f); jaw = on ? live3 * 1.15 * sm(0, 0.3, f) * (1 - sm(0.5, 0.72, f)) : jaw; coil = -s * 0.22 * j; lead = s * 0.75 * j; ary = s * 0.3 * j; off = 0.35 * lun + 0.75 * j - 0.3 * wind; aro = -s * 0.5 * j; stretch = 1 + 0.14 * j - 0.1 * wind; break; }
+        case 'ram': calm(); coil *= 0.15; lead -= sh * 0.5 * wind; jaw = Math.min(jaw, 0.06); leadP += -0.55 * wind - 0.75 * hit; pm += 0.25 * hit; off = -1.05 * wind + 2.1 * lun * k.reach - 1.15 * back; stretch *= 1 + 0.12 * burst - 0.2 * snap; arp = -0.18 * hit + 0.3 * back; tuck(Math.max(burst, 0.6 * lun)); agx = 1 + 0.12 * wind + 0.2 * snap; A *= 1 + 0.8 * burst; break;
+        case 'tail': calm(); coil = -sh * 0.25 * wind; jaw = Math.min(jaw, 0.12); off = -0.25 * wind + 0.5 * lun; stretch = 1 - 0.08 * wind + 0.06 * hit; ary = sh * (-0.75 * wind + (lng ? 0 : TAU * turnA) + (lng ? 1.5 * hit - 0.5 * back : 0)); bm = sh * (0.35 * wind - (lng ? 1.5 : 0.55) * hit); bt = sh * (0.7 * wind - (lng ? 2.6 : 1.05) * hit + 0.7 * back); aro = sh * 0.5 * hit; lead = sh * 0.45 * hit; flap(0.7 * hit); break;
+        case 'drill': calm(); coil *= 0.4; aro = sh * (-0.8 * wind + TAU * (lng ? 1 : 2) * turnA); jaw = Math.min(jaw, 0.55); off *= 1.15; stretch *= 1 + 0.12 * lun; tuck(on ? lun : 0); lead *= 0.4; A *= 1 + 0.6 * lun; if (lng) { bm += 0.35 * lun * sin(X * 40); bt += 0.8 * lun * sin(X * 40 - 1.3); pt += 0.8 * lun * cos(X * 40 - 1.3); } break;
+        case 'slash': calm(); coil *= 0.5; jaw = Math.min(jaw, 0.2); aro = sh * (0.55 * wind - 1.45 * (on ? sm(0.08, 0.17, X) * (1 - sm(0.3, 0.46, X)) : 0)); ary = sh * (-1.05 * wind + 0.95 * bump(0.12, 0.25, 0.46, X)); off = -0.35 * wind + 1.25 * lun; bt += sh * (0.4 * wind - 0.7 * hit); flap(Math.max(wind * 0.8, hit)); break;
+        case 'stab': calm(); coil = 0; lead -= sh * 0.5 * wind; jaw = Math.min(jaw, 0.22); off = -1.15 * wind + 2.55 * lun * k.reach; stretch *= 1 - 0.06 * wind + 0.2 * burst; leadP *= 0.3; pm *= 0.4; pt *= 0.4; bm *= 0.4; bt *= 0.4; tuck(Math.max(lun, wind * 0.4)); aro = sh * 0.35 * hit; break;
+        case 'gulp': { calm(); const open = on ? sm(0.02, 0.13, X) * (1 - sm(0.215, 0.25, X)) : wind * 0.8; coil *= 0.4; jaw = 1.5 * open; leadP += 0.32 * open - 0.35 * snap; off = -0.5 * wind + 1.45 * lun * k.reach; stretch *= 1 - 0.1 * open + 0.1 * back; agx = 1 + 0.2 * open + 0.3 * bump(0.23, 0.3, 0.46, X); lead *= 0.5; break; }
+        case 'slam': calm(); coil *= 0.2; jaw = Math.min(jaw, 0.18); off = 0.7 * lun; fy += 1.35 * wind + (on ? 0.9 * bump(0.08, 0.15, 0.2, X) : 0) - 0.85 * bump(0.16, 0.22, 0.42, X); arp = 0.65 * wind - 0.75 * bump(0.13, 0.19, 0.3, X); pt += -0.4 * wind + 0.7 * hit; stretch *= 1 + 0.1 * wind; agx = 1 - 0.06 * wind + 0.32 * bump(0.18, 0.225, 0.36, X); flap(Math.max(0.8 * wind, hit)); break;
+        case 'spit': { calm(); const puff = on ? sm(0, 0.1, X) * (1 - sm(0.13, 0.2, X)) : wind * 0.9, out = bump(0.11, 0.16, 0.34, X); coil *= 0.2; lead -= sh * 0.4 * wind; jaw = 0.95 * out; off = 0.2 * puff - 1.0 * bump(0.13, 0.2, 0.46, X); leadP += -0.2 * puff + 0.35 * out; arp = 0.2 * out; stretch = 1 - 0.1 * puff + 0.12 * out; agx = 1 + 0.26 * puff - 0.08 * out; flap(out); break; }
+        case 'whip': calm(); coil = sh * 0.7 * wind; jaw *= 0.5; ary = sh * (-0.55 * wind + 0.85 * hit - 0.3 * back); lead = sh * (-0.9 * wind + 1.15 * hit - 0.55 * back); bm = sh * (0.6 * wind - 0.75 * hit + 0.4 * back); bt = sh * (1.0 * wind - (lng ? 1.9 : 1.1) * hit + 0.8 * back); off = -0.5 * wind + 1.15 * lun; aro = sh * (0.4 * wind - 0.6 * hit); stretch = 1 - 0.12 * wind + 0.18 * hit; break;
+        case 'roll': calm(); aro = sh * TAU * (on ? sm(0.17, 0.47, X) : 0) - sh * 0.45 * wind; jaw = on && X > 0.24 ? 0.12 : jaw; bm += 0.35 * back * sh; bt -= 0.6 * back * sh; off += 0.15 * back; flap(0.8 * back); A *= 1 + 0.5 * back; break;
+      }
+      ary *= dn; aro *= dn; arp *= dn;
     }
     if (k.tent === 3) { // octopus queen
       const up = two ? Math.max(wind, on ? sm(0, 0.06, X) * (1 - sm(0.08, 0.15, X)) : 0) : wind * 0.8, hold = two && fl & 128 ? sm(0.5, 0.75, X) : 0, sl = two && on ? sm(0.09, 0.16, X) * (1 - sm(0.45, end, X)) : 0, reach = !two && on ? sm(0.08, 0.2, X) * (1 - sm(0.32, end, X)) : hold;
@@ -5276,7 +5444,7 @@ class Anim {
     // ---- banking
     if (!k.crab && !k.jelly && k.tent !== 3) { this.roll = ease(this.roll, clamp(-this.yr * 0.3 * Math.min(1, 0.3 + S), -0.85, 0.85) * (k.long ? 0.7 : 1), dt || 0.001, 5); roll += this.roll; }
     this.fL = dt > 0 && !on ? ease(this.fL, fL, dt, 16) : fL; this.fR = dt > 0 && !on ? ease(this.fR, fR, dt, 16) : fR; this.swp = dt > 0 ? ease(this.swp, sweep, dt, on ? 45 : 10) : sweep;
-    let pF = this.fL, pR = this.fR, pS = this.swp, mvx = 0, mvy = 0, mvz = 0, ry = 0, rp = 0, live = 1; const pl0 = key[1] === ':' || ea >= 0;
+    let pF = this.fL, pR = this.fR, pS = this.swp, mvx = 0, mvy = 0, mvz = 0, ry = ary, rp = arp, live = 1; roll += aro; const pl0 = key[1] === ':' || ea >= 0;
     if (key === 'mimic' && !on) jaw = Math.max(jaw, 0.13 + 0.03 * sin(t * 3.1 + sd * 9)); // awake: teeth show
     if (this.dz > 0.01) { const q = this.dz; leadP -= 0.16 * q * (0.7 + 0.3 * sin(t * 0.8 + sd * 5)); lead += 0.14 * q * sin(t * 0.62 + sd * 9); roll += 0.2 * q * sin(t * 0.75 + sd * 7); pF = lerp(pF, -0.25 + 0.12 * sin(t * 0.9), q * 0.6); pR = lerp(pR, -0.25 + 0.12 * sin(t * 0.9 + 1), q * 0.6); jaw = Math.max(jaw, q * 0.1); }
     if (this.ds > 0.01) { const q = this.ds; stretch *= 1 + 0.32 * q; off += 0.2 * q; A *= 1 + 0.35 * q; pS = lerp(pS, 1.25, q); pF = lerp(pF, -0.28, q); pR = lerp(pR, -0.28, q); lead *= 1 - 0.7 * q; leadP *= 1 - 0.8 * q; coil *= 1 - q; bm *= 1 - 0.5 * q; bt *= 1 - 0.5 * q; jaw *= 1 - 0.75 * q; }
@@ -5301,25 +5469,25 @@ class Anim {
     d[0] = this.ph % (TAU * 8); d[1] = A; d[2] = coil; d[3] = lead; d[4] = bm; d[5] = bt; d[6] = pm; d[7] = pt; d[8] = jaw; d[9] = stretch; d[10] = off; d[11] = leadP; d[12] = pF; d[13] = pR; d[14] = pS; d[15] = sp4;
     if (k.pose) k.pose(d, e, this, t, dt); // creature files may refine the pose (24 floats, layout at the top of this file)
     // a bite that restarts before the last one has run out: carry the difference over and let it fade
-    if (this.rs || this.bl > 0.01) { const L = this.ld, f = this.df; if (this.rs && L) { for (let i = 2; i < 15; i++) f[i] = L[i] - d[i]; f[15] = this.lroll - roll; this.bl = 1; } this.rs = false; for (let i = 2; i < 15; i++) d[i] += f[i] * this.bl; roll += f[15] * this.bl; this.bl *= Math.exp(-dt * 20); }
-    if (pl0) { const L = this.ld || (this.ld = new Float32Array(16)); for (let i = 2; i < 15; i++) L[i] = d[i]; this.lroll = roll; }
+    if (this.rs || this.bl > 0.01) { const L = this.ld, f = this.df; if (this.rs && L) { for (let i = 2; i < 15; i++) f[i] = L[i] - d[i]; f[15] = G.angDiff(roll, this.lroll); this.fry = G.angDiff(ry, this.lry || 0); this.frp = (this.lrp || 0) - rp; this.bl = 1; } this.rs = false; for (let i = 2; i < 15; i++) d[i] += f[i] * this.bl; roll += f[15] * this.bl; ry += (this.fry || 0) * this.bl; rp += (this.frp || 0) * this.bl; this.bl *= Math.exp(-dt * 20); }
+    if (pl0) { const L = this.ld || (this.ld = new Float32Array(16)); for (let i = 2; i < 15; i++) L[i] = d[i]; this.lroll = roll; this.lry = ry; this.lrp = rp; }
     const hu = clamp((e.hurt || 0) * 4, 0, 1); this.hurt = hu; d[20] = hu; d[21] = this.fz; d[22] = Math.max(this.tg, this.ch * 0.45); d[23] = clamp(mode5, 0, 2.5); if (key !== 'moray') d[23] = Math.min(1, d[23]); d[20] = Math.min(1, d[20]) + 2 * Math.round(this.po * 63) + 128 * Math.round(this.dm * 15); d[21] = clamp(this.fz, 0, 1) + 2 * Math.round(this.gh * 63) + 128 * Math.round(31 * this.ri * sm(0.15, 2.1, this.rt)) + 4096 * Math.round(this.dz * 15);
     // ---- transform; fun.js adds rolls, dancing, swelling
-    let gx = 1, gz = 1; if (this.gu >= 0) gx = 1 + 0.13 * bump(0.08, 0.2, 0.55, this.gu); const fu = G.Fun && G.Fun.pose(e, sd); if (fu) { roll += fu.roll; ry += fu.yaw; rp += fu.pitch; fy += fu.y; gx *= fu.sx; gz = fu.sz; }
-    const up = k.upright, bob = idle * (1 - sway) * (k.crab ? 0 : 0.05 * sin(t * 1.5 + sd * 12)); _e.set(up ? 0.12 * live * sin(t * 0.6 + sd * 7) : -(pit + fp + rp), up ? sd * TAU + t * 0.1 * live : yaw + ry, roll); _q.setFromEuler(_e); const sc = r * (1 + 0.12 * sin(this.evo * PI)); _m.compose(_p.set(e.x + mvx, e.y + (fy + bob * live) * r + mvy, e.z + mvz), _q, _s.set(sc * gx, sc * (fu && fu.sy || gx), sc * gz)); _m.toArray(this.m); this.m[15] = 1 + this.ba;
+    let gx = agx, gz = agz; if (this.gu >= 0) gx = 1 + 0.13 * bump(0.08, 0.2, 0.55, this.gu); const fu = G.Fun && G.Fun.pose(e, sd); if (fu) { roll += fu.roll; ry += fu.yaw; rp += fu.pitch; fy += fu.y; gx *= fu.sx; gz = fu.sz; }
+    const up = k.upright, bob = idle * (1 - sway) * (k.crab ? 0 : 0.05 * sin(t * 1.5 + sd * 12)); _e.set(up ? 0.12 * live * sin(t * 0.6 + sd * 7) : -(pit + fp + rp), up ? sd * TAU + t * 0.1 * live : yaw + ry, roll); _q.setFromEuler(_e); this.big = ease(this.big || 1, e.pid !== undefined ? 1 + 0.05 * Math.min(3, e.rk | 0) : 1, dt, 2); const sc = r * this.big * (1 + 0.12 * sin(this.evo * PI)); _m.compose(_p.set(e.x + mvx, e.y + (fy + bob * live) * r + mvy, e.z + mvz), _q, _s.set(sc * gx, sc * (fu && fu.sy || gx), sc * gz)); _m.toArray(this.m); this.m[15] = 1 + this.ba;
   }
   // which strains show on the body and how far they have grown. Returns the overlay to draw or null. now = build immediately (menu, icons)
   mutate(e, key, dt, now) {
-    if (!this.tr) { this.tr = new Float32Array(8); this.gr = new Float32Array(8); this.on = []; this.dS = ''; this.cp = null; this.di = 0; this.da = 0; this.mk = key; this.gw = 0; }
-    const tr = this.tr, gr = this.gr, on = this.on; if (this.dS !== e.dna) { this.dS = e.dna; for (let i = 0; i < STR.length; i++) tr[i] = G.dnaTrait(e, STR[i]); }
+    if (!this.tr) { this.tr = new Float32Array(NP); this.gr = new Float32Array(NP); this.on = []; this.dS = ''; this.cp = null; this.di = 0; this.da = 0; this.mk = key; this.gw = 0; }
+    const tr = this.tr, gr = this.gr, on = this.on; const rk = e.rk | 0, dk = e.dna + rk + e.form; if (this.dS !== dk) { this.dS = dk; for (let i = 0; i < STR.length; i++) tr[i] = G.dnaTrait(e, STR[i]); tr[NP - 1] = rk ? Math.min(1, 0.42 + 0.22 * rk) : 0; const m = rk && G.FORMS[e.form] ? STR.indexOf(G.FORMS[e.form].dna) : -1; if (m >= 0) tr[m] = Math.max(tr[m], Math.min(1, 0.5 + 0.2 * rk)); }      // grown huge: the own strain shows, whatever was eaten
     if (this.mk !== key) { this.mk = key; gr.fill(0); on.length = 0; this.cp = null; }
     // skin: the strongest strain
     let b = this.di; for (let i = 0; i < STR.length; i++) if (tr[i] > tr[b] + 0.04) b = i; if (b !== this.di) { this.da = now ? 0 : ease(this.da, -0.1, dt, 3); if (this.da <= 0) { this.da = 0; this.di = b; } } if (b === this.di) this.da = now ? tr[b] : ease(this.da, tr[b], dt, 2.5);
     this.d[23] += 4 * (Math.round(Math.pow(clamp(this.da, 0, 1), 0.7) * 31) + 32 * this.di);
     // body parts: the three strongest
-    let best = 0, chosen = 0; for (let n = 0; n < 3; n++) { let m = -1, mv = 0.004; for (let i = 0; i < STR.length; i++) if (!(chosen >> i & 1) && !bad.has(key + '|' + i)) { const v = tr[i] + (tr[i] > 0 && on.includes(i) ? 0.05 : 0); if (v > mv) { mv = v; m = i; } } if (m < 0) break; chosen |= 1 << m; best++; }
+    let best = 0, chosen = 0; if (tr[NP - 1] > 0 && !bad.has(key + '|' + (NP - 1))) { chosen = 1 << NP - 1; best = 1; } for (let n = best; n < 3; n++) { let m = -1, mv = 0.004; for (let i = 0; i < STR.length; i++) if (!(chosen >> i & 1) && !bad.has(key + '|' + i)) { const v = tr[i] + (tr[i] > 0 && on.includes(i) ? 0.05 : 0); if (v > mv) { mv = v; m = i; } } if (m < 0) break; chosen |= 1 << m; best++; }
     let ch = false; for (let j = on.length - 1; j >= 0; j--) { const i = on[j], tg = chosen >> i & 1 ? tr[i] : 0; gr[i] = now ? tg : ease(gr[i], tg, dt, 2.6); if (!(chosen >> i & 1) && gr[i] < 0.012) { gr[i] = 0; on.splice(j, 1); ch = true; } }
-    if (best) for (let i = 0; i < STR.length; i++) { if (!(chosen >> i & 1) || on.includes(i) || on.length >= 3) continue; if (now || pieces.has(key + '|' + i)) { on.push(i); gr[i] = now ? tr[i] : 0; ch = true; } else later(key + '|' + i, () => piece(key, i)); }
+    if (best) for (let i = NP - 1; i >= 0; i--) { if (!(chosen >> i & 1) || on.includes(i) || on.length >= 3) continue; if (now || pieces.has(key + '|' + i)) { on.push(i); gr[i] = now ? tr[i] : 0; ch = true; } else later(key + '|' + i, () => piece(key, i)); }
     if (ch || this.wait) { on.sort((x, y) => x - y); if (!on.length) { this.cp = null; this.wait = false; } else { const id = key + '|' + on.join('+'), c = comps.get(id); if (c || now) { this.cp = c || comp(key, on.slice()); this.wait = false; } else { const l = on.slice(); later('+' + id, () => comp(key, l)); this.wait = true; } } }
     if (!now && this.wait === false || this.cp === null) for (let i = 0; i < STR.length; i++) if (!(chosen >> i & 1) && best < 3 && !pieces.has(key + '|' + i) && !bad.has(key + '|' + i) && G.dnaShare(e, STR[i]) > 0.08) { later(key + '|' + i, () => piece(key, i)); break; }
     const c = this.cp; if (!c) return null; let w = 0, m = 1; for (const i of c.list) { w += Math.round(clamp(gr[i], 0, 1) * 255) * m; m *= 256; } this.gw = w; c.used = frame; return w ? c : null;
@@ -9316,11 +9484,12 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   const axis = (x, y, z) => { sAx = x; sAy = y; sAz = z; };
   function spiral(x, y, z, r0, r1, h, ang, w, life, s0, s1, streaky) { sMode = streaky ? 4 : 5; const o = part(x, y, z, r0, r1, h, life, s0, s1); P.data[o + 19] = ang; P.data[o + 23] = w; }
   function disc(x, y, z, nx, ny, nz, rot, spin, life, s0, s1) { sMode = 2; axis(nx, ny, nz); const o = part(x, y, z, 0, 0, 0, life, s0, s1); P.data[o + 19] = rot; P.data[o + 23] = spin; }
+  let glow = 1, lastBlow = -9, load = 0; // blows of big bodies light the whole view: their glow is held back so that the move itself stays visible
   function part(x, y, z, vx, vy, vz, life, s0, s1) {
     const b = T + delay, o = P.next(b + life), d = P.data, v = sVar ? 1 - rnd() * sVar : 1;
     if (anc) { x -= A[anc].x; y -= A[anc].y; z -= A[anc].z; }
     d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = b; d[o + 4] = vx; d[o + 5] = vy; d[o + 6] = vz; d[o + 7] = life;
-    d[o + 8] = sC[0] * v; d[o + 9] = sC[1] * v; d[o + 10] = sC[2] * v; d[o + 11] = sA; d[o + 12] = s0; d[o + 13] = s1; d[o + 14] = sTile; d[o + 15] = sAdd;
+    d[o + 8] = sC[0] * v; d[o + 9] = sC[1] * v; d[o + 10] = sC[2] * v; d[o + 11] = sAdd > 0.5 ? sA * glow : sA; d[o + 12] = s0; d[o + 13] = s1; d[o + 14] = sTile; d[o + 15] = sAdd;
     d[o + 16] = sAx; d[o + 17] = sAy; d[o + 18] = sAz; d[o + 19] = rnd() * TAU; d[o + 20] = sDrag; d[o + 21] = sBuoy; d[o + 22] = sMode + anc * 8; d[o + 23] = sSpin * (rnd() < 0.5 ? -1 : 1);
     return o;
   }
@@ -9346,7 +9515,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     const b = T + delay, o = B.next(b + life), d = B.data;
     if (anc) { const n = A[anc]; ax -= n.x; ay -= n.y; az -= n.z; bx -= n.x; by -= n.y; bz -= n.z; }
     d[o] = ax; d[o + 1] = ay; d[o + 2] = az; d[o + 3] = b; d[o + 4] = bx; d[o + 5] = by; d[o + 6] = bz; d[o + 7] = life;
-    d[o + 8] = col[0]; d[o + 9] = col[1]; d[o + 10] = col[2]; d[o + 11] = a; d[o + 12] = w0; d[o + 13] = w1; d[o + 14] = kind + anc * 8; d[o + 15] = rnd();
+    d[o + 8] = col[0]; d[o + 9] = col[1]; d[o + 10] = col[2]; d[o + 11] = a * glow; d[o + 12] = w0; d[o + 13] = w1; d[o + 14] = kind + anc * 8; d[o + 15] = rnd();
   }
 
   // ---------- LIVE BEAMS ---------- lasers and sight lines, posed anew every frame by trail(). a0 A,kind | a1 B,seed | a2 rgb,alpha | a3 w0,w1    kinds: 0 laser, 1 thin line
@@ -9383,7 +9552,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   function shell(x, y, z, r0, r1, life, kind, col, a) {
     const b = T + delay, o = S.next(b + life), d = S.data;
     if (anc) { x -= A[anc].x; y -= A[anc].y; z -= A[anc].z; }
-    d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = b; d[o + 4] = r0; d[o + 5] = r1; d[o + 6] = life; d[o + 7] = kind + anc * 8; d[o + 8] = col[0]; d[o + 9] = col[1]; d[o + 10] = col[2]; d[o + 11] = a;
+    d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = b; d[o + 4] = r0; d[o + 5] = r1; d[o + 6] = life; d[o + 7] = kind + anc * 8; d[o + 8] = col[0]; d[o + 9] = col[1]; d[o + 10] = col[2]; d[o + 11] = a * glow;
   }
 
   // ---------- NUMBERS ---------- glyph atlas quads, screen-facing, always readable. a0 pos,birth | a1 uv rect | a2 xoff,halfW,size,life | a3 rgb,sway
@@ -9569,7 +9738,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (e) { yaw = e.yaw; pitch = e.pitch; x = e.x; y = e.y; z = e.z; vx = e.vx; vy = e.vy; vz = e.vz; }
       else if (yaw == null) { yaw = Math.atan2(x - cam.position.x, z - cam.position.z); }
       const cp = Math.cos(pitch), fx = Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = Math.cos(yaw) * cp, col = e && e.player ? PCOL[e.color % PCOL.length] : C.foam, m = 2.3 * R, mx = x + fx * m, my = y + fy * m, mz = z + fz * m;
-      if (!big) { let j = null; for (let i = 0; i < jaws.length; i++) if (!jaws[i].on || (e && jaws[i].ent === e)) { j = jaws[i]; break; } if (j) { j.on = true; j.t = T; j.ent = e; j.x = x; j.y = y; j.z = z; j.yaw = yaw; j.pitch = pitch; j.r = R; j.c = col; j.a = e && e.player ? 0.95 : 0.55; } }
+      if (!big) { let j = null; for (let i = 0; i < jaws.length; i++) if (!jaws[i].on || (e && jaws[i].ent === e)) { j = jaws[i]; break; } if (j) { j.on = true; j.t = T; j.ent = e; j.x = x; j.y = y; j.z = z; j.yaw = yaw; j.pitch = pitch; j.r = R; j.c = col; j.a = (e && e.player ? 0.95 : 0.55) * glow; } }
       anc = anchor(e, 0.6); 
       sty(7, 0.8, C.foam, 0.6, 5, 0, 1); axis(0.07, 0, 0);          // water sucked in while the jaw opens
       for (let i = cnt(10); i--;) { rd(); const q = R * rr(1.3, 2.1), px = dx * q, py = dy * q, pz = dz * q; part(mx + px + fx * R, my + py + fy * R, mz + pz + fz * R, -px * 6, -py * 6, -pz * 6, 0.17, R * 0.045, R * 0.02); }
@@ -9583,8 +9752,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     },
     hit(ev, R, e) {
       const x = ev.x, y = ev.y, z = ev.z, qx = e ? e.vx * 0.6 : 0, qy = e ? e.vy * 0.6 : 0, qz = e ? e.vz * 0.6 : 0, s = clamp(R, 0.35, 5), kc = flakeOf(ev.kind && ev.tpid == null ? ev.kind : 'player'), me = ev.tpid != null; anc = anchor(e, 0.4);
-      sty(8, 1, me ? C.ember : C.spark, 1, 1, 0, 0, 2); part(x, y, z, 0, 0, 0, 0.17, s * 0.7, s * 1.7);
-      flash(x, y, z, s * 2.6, me ? C.red : C.amber, 0.22, 0.6);
+      sty(8, 1, me ? C.ember : C.spark, 1, 1, 0, 0, 2); { const k = clamp(1.15 - s * 0.13, 0.5, 1); part(x, y, z, 0, 0, 0, 0.17, s * 0.7 * k, s * 1.7 * k); flash(x, y, z, s * 2.6 * k, me ? C.red : C.amber, 0.2, 0.45); }
       const c = cam.position, dl = Math.hypot(c.x - x, c.y - y, c.z - z) || 1; ring(x, y, z, (c.x - x) / dl, (c.y - y) / dl, (c.z - z) / dl, s * 0.4, s * 1.8, 0.24, 16, C.white, 0.45);
       sparks(x, y, z, 16, s * 0.07, s * 13, me ? C.ember : C.spark, 0.34, 0, 0, 0); anc = 0;
       flakes(x, y, z, 11, s * 0.16, s * 5, kc, qx, qy, qz);
@@ -9627,7 +9795,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (ev.amount > 0 && ev.amount <= G.MAX_LEVEL) { gl[gn++] = GL['SEVİYE']; gl[gn++] = GL[' ']; digits(ev.amount); delay = 0.1; text(x, y + R * 2, z, 0.027, 1.7, 1, 0.86, 0.38, 0); delay = 0; }
     },
     evolve(ev, R, e) {
-      if (ev.amount === 1) return morphFx(ev, R, e); if (ev.amount === 2) return mechFx(ev, R, e); if (ev.amount === 3) return legendFx(ev, R, e); if (ev.amount === 4) return sillyFx(ev, R, e); if (ev.amount === 5) return weedFx(ev, R, e);
+      if (ev.amount === 1) return morphFx(ev, R, e); if (ev.amount === 2) return mechFx(ev, R, e); if (ev.amount === 3) return legendFx(ev, R, e); if (ev.amount === 4) return sillyFx(ev, R, e); if (ev.amount === 5) return weedFx(ev, R, e); if (ev.amount === 6) { const x = e ? e.x : ev.x, y = e ? e.y : ev.y, z = e ? e.z : ev.z; for (let i = 0; i < 3; i++) { delay = 1.05 + i * 0.16; ring(x, y - R, z, 0, 1, 0, R * 1.5, R * (9 + i * 3), 0.9, 17, C.sand, 0.9, 0.2); shell(x, y, z, R, R * (5 + i * 2), 0.5, 0, C.gold, 0.35); } delay = 0; shakeAt(0.7, x, y, z, 40 + R * 12); }
       const x = e ? e.x : ev.x, y = e ? e.y : ev.y, z = e ? e.z : ev.z, col = e ? PCOL[e.color % 6] : C.cyan; anc = anchor(e, 2.8);
       shell(x, y, z, R * 0.5, R * 2.7, 1.1, 1, col, 0.4); flash(x, y, z, R * 4.5, col, 0.9, 0.22); bubbles(x, y, z, 40, R * 2, R * 0.24, R * 4, 0, 0.5, 0);      // light enough to watch the new body turn
       ring(x, y - R * 2, z, 0, 1, 0, R * 1.5, R * 4.6, 1.5, 19, col, 0.85);
@@ -9827,6 +9995,21 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     strike(ev, R, e) {
       const r = e ? e.r : clamp(R / 4, 0.3, 4), l = clamp(R, r * 1.8, r * 11), f = STRIKE[ev.kind]; if (!f) return; mouth(e, ev, r); anc = anchor(e, 0.5); f(r, l, e, colOf(e)); anc = 0; delay = 0;
     },
+    // the last blow of a chain: every strain leaves something of its own
+    finish(ev, R, e) {
+      const r = e ? e.r : clamp(R / 4, 0.3, 4), l = clamp(R, r * 1.8, r * 11), c = SCOL[ev.kind] || C.gold; mouth(e, ev, r); const x = mx + gx * l * 0.35, y = my + gy * l * 0.35, z = mz + gz * l * 0.35;
+      shell(x, y, z, r * 0.4, l * 0.62, 0.32, 0, c, 0.5); ring(x, y, z, gx, gy, gz, r * 0.8, l * 0.85, 0.42, 16, c, 0.9); sparks(x, y, z, 22, r * 0.07, r * 13, c, 0.5, 0, 0, 0); shakeAt(0.28, x, y, z, 26 + r * 6);
+      switch (ev.kind) {
+        case 'fang': jaw(e, x, y, z, l * 0.42, C.red, 0, 1); cloud(x, y, z, 7, r, r * 0.3, r * 1.1, r * 2.2, C.red, 0.5, 0.9, 0, 0, 0); break;
+        case 'shell': ring(x, y - r * 0.5, z, 0, 1, 0, r, l * 1.3, 0.55, 17, C.sand, 1, 0.2); ring(x, y - r * 0.5, z, 0, 1, 0, r * 0.6, l, 0.4, 16, C.gold, 0.9); break;
+        case 'volt': for (let i = 0; i < 9; i++) { rd(); bolt(x, y, z, x + dx * l * 0.9, y + dy * l * 0.9, z + dz * l * 0.9, r * 0.14, i & 1 ? C.zapv : C.zap, 0.24, 1, 1); } flash(x, y, z, r * 4, C.zap, 0.22, 0.8); break;
+        case 'venom': cloud(x, y, z, 12, l * 0.3, r * 0.4, r * 1.6, r * 3, c, 0.55, 1.5, 0, 0.4, 0); bubbles(x, y, z, 14, l * 0.3, r * 0.16, r * 2, 0, 0.6, 0); break;
+        case 'ink': cloud(x, y, z, 14, l * 0.28, r * 0.5, r * 1.8, r * 3.4, C.ink2, 0.7, 1.3, 0, 0, 0); break;
+        case 'wing': arcs(5, l * 0.25, l * 0.6, C.white, 0.2, 12, 0.03, 0.34); bubbles(x, y, z, 26, l * 0.3, r * 0.13, r * 9, gx * r * 9, gy * r * 9, gz * r * 9); break;
+        case 'abyss': for (let i = 0; i < 4; i++) { delay = i * 0.05; ring(x, y, z, gx, gy, gz, l * (0.75 - i * 0.12), r * 0.2, 0.34, 16, i & 1 ? C.cyan : C.violet, 0.9); } delay = 0; break;
+        default: for (let i = 0; i < 10; i++) { rd(); const q = Object.values(SCOL)[i % 8]; beam(x, y, z, x + dx * l * 0.8, y + dy * l * 0.8, z + dz * l * 0.8, 0.4, r * 0.12, 0.01, 2, q, 1); }
+      }
+    },
     miniDown(ev, R) { if (ev.kind === 'mecha') { plates(ev.x, ev.y, ev.z, 34, 1.1, 24); delay = 0.15; blast(ev.x, ev.y, ev.z, 6); delay = 0.7; blast(ev.x, ev.y + 4, ev.z, 4); delay = 0; lod = 1; } down(ev, clamp(R, 2, 6), C.gold, 1); }, bossDown(ev, R) { down(ev, clamp(R, 4, 10), C.cyan, 2); },
   };
   function down(ev, s, col, lv) {
@@ -9870,7 +10053,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     for (let i = 0; i < 3; i++) { delay = i * 0.2; leaves(x, y - r, z, r * 1.3, 34, 1.6); delay = i * 0.2; ring(x, y - r * 1.2 + i * r, z, 0, 1, 0, r * 4, r * 1.2, 0.9, 19, LEAF, 0.7); }
     delay = 0.5; cloud(x, y - r, z, 10, r, r * 0.4, r * 1.4, r * 2.6, LEAF2, 0.5, 1.6, 0, 0.5, 0, 0.4); anc = 0; delay = 0; bubbles(x, y, z, 40, r * 2, r * 0.18, r * 4, 0, 0.6, 0); shakeAt(0.25, x, y, z, 26);
   }
-  function jaw(e, x, y, z, r, col, yawOff, a) { for (let i = 0; i < jaws.length; i++) { const j = jaws[i]; if (j.on) continue; j.on = true; j.t = T - 0.07 + delay; j.ent = yawOff ? null : e; j.x = x; j.y = y; j.z = z; j.yaw = (e ? e.yaw : Math.atan2(gx, gz)) + (yawOff || 0); j.pitch = e ? e.pitch : 0; j.r = r; j.c = col; j.a = a; return; } }
+  function jaw(e, x, y, z, r, col, yawOff, a) { for (let i = 0; i < jaws.length; i++) { const j = jaws[i]; if (j.on) continue; j.on = true; j.t = T - 0.07 + delay; j.ent = yawOff ? null : e; j.x = x; j.y = y; j.z = z; j.yaw = (e ? e.yaw : Math.atan2(gx, gz)) + (yawOff || 0); j.pitch = e ? e.pitch : 0; j.r = r; j.c = col; j.a = a * Math.sqrt(glow) * 0.8; return; } }
   const flame = (x, y, z, vx, vy, vz, s, inky) => { sty(2 + (rnd() * 4 | 0), inky ? 0.04 : 0.55, inky ? C.ink : rnd() < 0.35 ? C.amber : C.fire, inky ? 0.85 : 0.75, 1.5, 0.5, 0, 0.8); part(x, y, z, vx, vy, vz, rr(0.45, 0.85) * (inky ? 1.5 : 1), s * 0.3, s * rr(0.9, 1.5)); };
   function plates(x, y, z, n, size, speed) { sty(12, 0.1, C.steel, 1, 0.9, -1.6, 3, 5); sVar = 0.45; for (let i = 0; i < n; i++) { rd(); const k = size * rr(0.4, 1.2), v = speed * rr(0.3, 1); part(x + dx * size, y + dy * size, z + dz * size, dx * v, dy * v + speed * 0.15, dz * v, rr(1.2, 2.6), k, k * 0.9); } }
   function blast(x, y, z, s) {
@@ -9915,6 +10098,10 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   const sweep = (a, b, c) => { const l = Math.hypot(a, b, c); a /= l; b /= l; c /= l; const h = Math.abs(b) > 0.9; let ux = h ? 0 : c, uy = h ? -c : 0, uz = h ? b : -a; const m = Math.hypot(ux, uy, uz); ux /= m; uy /= m; uz /= m; return Math.atan2(gx * (b * uz - c * uy) + gy * (c * ux - a * uz) + gz * (a * uy - b * ux), gx * ux + gy * uy + gz * uz); };
   const STRIKE = {
     flurry(r) { sty(15, 1, C.coral, 1, 1, 0); for (let q = 0; q < 3; q++) for (let i = 0; i < 3; i++) { delay = q * 0.07; disc(mx + gx * r * 0.5, my + gy * r * 0.5, mz + gz * r * 0.5, gx, gy, gz, q * 2.2 + i * 0.24, 6, 0.16, r * (0.8 + i * 0.28), r * (1.4 + i * 0.3)); } },
+    // a full turn: two trails run round the body, the water is thrown outwards
+    tail(r, l, e, c) { const x = mx - gx * r * 1.6, y = my - gy * r * 1.6, z = mz - gz * r * 1.6, s = sweep(0, 1, 0); sty(15, 1, C.white, 1, 1, 0); for (let i = 0; i < 4; i++) { sC = i & 1 ? c : C.white; delay = i * 0.05; disc(x, y + r * 0.14 * (i - 1.5), z, 0, 1, 0, s + i * 1.6, 13, 0.3, l * 0.5, l * (0.9 + i * 0.05)); } delay = 0.06; ring(x, y, z, 0, 1, 0, r, l * 1.05, 0.38, 16, C.foam, 0.8); bubbles(x, y, z, 18, l * 0.7, r * 0.13, r * 4, 0, 0.3, 0); delay = 0; },
+    // a corkscrew through the water
+    drill(r, l, e, c) { sty(7, 1, c, 1, 1, 0); for (let i = 0; i < cnt(54); i++) { delay = i / 54 * 0.2; sC = i % 3 ? c : C.white; axis(gx, gy, gz); const k = l * (i / 54) - r; spiral(mx + gx * k, my + gy * k, mz + gz * k, r * 0.7, r * 1.35, r * 1.2, i * 2.1, 15, 0.32, r * 0.09, r * 0.03, 1); } delay = 0; for (let i = 0; i < 3; i++) { delay = i * 0.06; const k = l * 0.3 * i; ring(mx + gx * k, my + gy * k, mz + gz * k, gx, gy, gz, r * 1.3, r * (0.7 + 0.3 * i), 0.3, 16, i ? c : C.foam, 0.8); } bubbles(mx, my, mz, 14, r, r * 0.12, r * 4, gx * r * 7, gy * r * 7, gz * r * 7); delay = 0; },
     ram(r, l) { for (let i = 0; i < 3; i++) { delay = i * 0.04; const k = l * 0.28 * i; ring(mx + gx * k, my + gy * k, mz + gz * k, gx, gy, gz, r * 0.5, r * (2.5 - i * 0.4), 0.3, i ? 16 : 17, i ? C.foam : C.sand, 0.9); } delay = 0; sty(8, 1, C.white, 1, 1, 0, 0, 0); part(mx + gx * r, my + gy * r, mz + gz * r, 0, 0, 0, 0.16, r, r * 2.2); bubbles(mx, my, mz, 16, r * 0.8, r * 0.15, r * 5, gx * r * 5, gy * r * 5, gz * r * 5); },
     arc(r, l) { for (let i = 0; i < 6; i++) { cone(0.75); const q = l * rr(0.6, 1); bolt(mx, my, mz, mx + dx * q, my + dy * q, mz + dz * q, r * 0.13, i & 1 ? C.zapv : C.zap, 0.16, 1, 1); } flash(mx, my, mz, r * 2.2, C.zap, 0.16, 0.8); },
     spray(r, l, e, c) { for (let i = 0; i < 14; i++) { cone(0.32); const q = l * rr(0.7, 1); beam(mx, my, mz, mx + dx * q, my + dy * q, mz + dz * q, 0.34, r * 0.085, 0.004, 2, i % 3 ? C.bone : c, 1); } cloud(mx, my, mz, 4, r * 0.3, r * 0.2, r * 0.8, r * 2, SCOL.venom, 0.45, 0.6, gx * r * 3, gy * r * 3, gz * r * 3); },
@@ -9922,7 +10109,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     slice(r, l, e, c) { const cx = mx - gx * r * 1.7, cy = my - gy * r * 1.7, cz = mz - gz * r * 1.7, na = -gx * 0.25, nc = -gz * 0.25, s = sweep(na, 1, nc); sty(15, 1, C.white, 1, 1, 0); for (let i = 0; i < 3; i++) { sC = i ? c : C.white; delay = i * 0.04; disc(cx, cy + r * 0.12 * i, cz, na, 1, nc, s - (i & 1 ? -0.7 : 0.7), (i & 1 ? -5 : 5), 0.3, l * 0.8, l * (1.05 + i * 0.12)); } delay = 0; bubbles(mx, my, mz, 12, l * 0.6, r * 0.1, r * 2, gx * r * 4, 0, gz * r * 4); },
     gulp(r, l) { sty(7, 0.9, C.violet, 1, 1, 0); for (let i = 0; i < cnt(46); i++) { delay = rnd() * 0.16; sC = i % 3 ? SCOL.abyss : C.cyan; axis(gx, gy, gz); spiral(mx, my, mz, l * rr(0.25, 0.5), r * 0.15, l * rr(0.6, 1), rnd() * TAU, 9, 0.28, r * 0.06, r * 0.02, 1); } for (let i = 0; i < 3; i++) { delay = i * 0.06; const k = l * (0.7 - i * 0.25); ring(mx + gx * k, my + gy * k, mz + gz * k, gx, gy, gz, l * (0.5 - i * 0.12), r * 0.3, 0.25, 16, C.violet, 0.8); } },
     drain(r, l) { sty(7, 1, C.mint, 1, 0.6, 0, 1); for (let i = 0; i < cnt(26); i++) { cone(0.6); axis(0.08, 0, 0); delay = rnd() * 0.12; const q = l * rr(0.8, 1.2); part(mx + dx * q, my + dy * q, mz + dz * q, -dx * q * 3.2, -dy * q * 3.2, -dz * q * 3.2, 0.3, r * 0.07, r * 0.03); } delay = 0.2; twinkles(mx, my, mz, 12, r * 0.9, r * 0.24, r, C.mint, 0.7, 0.5); ring(mx, my, mz, gx, gy, gz, r * 2, r * 0.4, 0.3, 16, C.mint, 0.7); },
-    crush(r, l, e) { jaw(e, mx - gx * r * 1.5, my - gy * r * 1.5, mz - gz * r * 1.5, r * 1.55, C.red, 0, 1); delay = 0.1; sty(8, 1, C.ember, 1, 1, 0, 0, 1); part(mx + gx * r * 0.8, my + gy * r * 0.8, mz + gz * r * 0.8, 0, 0, 0, 0.18, r, r * 2.6); ring(mx, my, mz, gx, gy, gz, r * 0.6, r * 3.4, 0.35, 16, C.red, 0.8); sparks(mx, my, mz, 12, r * 0.06, r * 10, C.ember, 0.3, 0, 0, 0); shakeAt(0.3, mx, my, mz, 24); },
+    crush(r, l, e) { jaw(e, mx - gx * r * 1.5, my - gy * r * 1.5, mz - gz * r * 1.5, r * 1.55, C.red, 0, 1); delay = 0.1; sty(8, 1, C.ember, 1, 1, 0, 0, 1); part(mx + gx * r * 0.8, my + gy * r * 0.8, mz + gz * r * 0.8, 0, 0, 0, 0.16, r * 0.8, r * 1.8); ring(mx, my, mz, gx, gy, gz, r * 0.6, r * 3.4, 0.35, 16, C.red, 0.8); sparks(mx, my, mz, 12, r * 0.06, r * 10, C.ember, 0.3, 0, 0, 0); shakeAt(0.3, mx, my, mz, 24); },
     pierce(r, l, e) { const n = e && e.form === 'lancer' ? 3 : 1, s = e ? e.yaw : 0; for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * r * 0.9, ox = -Math.cos(s) * o, oz = Math.sin(s) * o; delay = i * 0.03; beam(mx + ox, my, mz + oz, mx + ox + gx * l, my + gy * l, mz + oz + gz * l, 0.32, r * 0.26, 0.01, 2, C.blade, 1); beam(mx + ox, my, mz + oz, mx + ox + gx * l * 1.1, my + gy * l * 1.1, mz + oz + gz * l * 1.1, 0.24, r * 0.12, r * 0.03, 1, C.white, 0.9); } delay = 0.05; ring(mx + gx * l * 0.75, my + gy * l * 0.75, mz + gz * l * 0.75, gx, gy, gz, r * 0.2, r * 1.8, 0.28, 16, C.blade, 0.9); },
     gear(r) { sty(14, 0.3, C.amber, 1, 1, 0); for (let i = 0; i < 3; i++) { delay = i * 0.04; const q = r * (0.5 + i * 0.5); disc(mx + gx * q, my + gy * q, mz + gz * q, gx, gy, gz, i, (i & 1 ? -14 : 14), 0.4, r * (1.1 + i * 0.2), r * (1.7 - i * 0.2)); } delay = 0; sparks(mx + gx * r, my + gy * r, mz + gz * r, 26, r * 0.06, r * 11, C.spark, 0.4, 0, 0, 0); },
     triple(r, l, e) { const c = SCOL.venom, a = e ? e.yaw : 0; for (let i = -1; i < 2; i++) { delay = (i + 1) * 0.05; jaw(e, mx - gx * r * 1.4 - Math.cos(a) * i * r * 0.9, my - gy * r * 1.4, mz - gz * r * 1.4 + Math.sin(a) * i * r * 0.9, r * 1.05, c, i ? i * -0.35 : 0.001, 1); } delay = 0.1; cloud(mx + gx * r, my + gy * r, mz + gz * r, 6, r * 0.8, r * 0.25, r, r * 2.5, c, 0.45, 0.8, 0, 0, 0); },
@@ -10054,8 +10241,10 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       let R = ev.r > 0 ? ev.r : ev.kind ? kr(ev.kind) : 1; const c = cam.position, d = ev.x == null ? 0 : Math.hypot(ev.x - c.x, ev.y - c.y, ev.z - c.z), big = ev.t === 'sealOpen' || ev.t === 'bossDown' || ev.t === 'miniDown' || ev.t === 'roar' || ev.t === 'relic' || ev.t === 'phase2';
       if (!big && d > 110 + R * 12) return;
       lod = big ? 1 : clamp(1.25 - d / 90, 0.25, 1); delay = 0; anc = 0; gn = 0; sVar = 0;
+      glow = ev.t === "hit" || ev.t === "strike" || ev.t === "finish" || ev.t === "bite" ? clamp(0.62 - (R - 1.2) * 0.07, 0.17, 0.62) : 1;
+      if (glow < 1) { load = Math.max(0, load - (T - lastBlow) * 3.5); lastBlow = T; glow /= 1 + load * 0.9; load = Math.min(4, load + 1); }      // several blows at once share the light of one
       const self = ev.t === 'hit' ? find(ev, ev.tpid) : ev.t === 'eat' || ev.t === 'slam' || ev.t === 'ink' || ev.t === 'death' || ev.t === 'puff' && ev.pid == null || big && ev.t !== 'roar' && ev.t !== 'relic' && ev.t !== 'phase2' ? null : find(ev, ev.t === 'sting' && ev.tpid != null ? ev.tpid : ev.pid != null ? ev.pid : ev.tpid);
-      f(ev, R, self); delay = 0; anc = 0;
+      f(ev, R, self); delay = 0; anc = 0; glow = 1;
     },
     trail(ent, dt) { if (ready && ent) trail(ent, dt); },
     update(dt, t) {
@@ -10324,7 +10513,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     if (thrust > 0) { const t = sp * thrust, k0 = Math.max(0.25, Math.min(1, p.hs / thrust)); vf += (t - vf) * ease(dashing ? 16 : jet ? 9 : p.rush > 0 ? 6 : vf > t ? (vf > t * 1.8 ? 4 : 1.1) : (2.9 + 1.5 * p.bs + 1.9 * (1 - G.smooth(0.15, 0.7, vf / Math.max(t, 0.1)))) * k0, dt); }      // the first beats from a standstill push hardest
     else if (thrust < 0) { vf += (sp * 0.36 * thrust - vf) * ease((vf > 0.5 ? 2.8 : 1.8) * Math.max(0.2, Math.min(1, -p.hs)), dt); }
     else vf *= exp(-0.75 * dt);                                // long gentle glide
-    if (lunging && !p.la) vf += (base * 5.5 + p.r * 12) * dt;
+    if (lunging && !p.la) vf += (base * 5.5 + p.r * 12) * (G.LUNGE[G.hitOf(p).st] || 1) * dt;
     else if (lunging) {                                        // as fast as the gap asks for; teeth on something heavy stop the body there instead of flying through
       const gap = Math.max(0, p.ld || 0), want = gap > 0.05 || !p.lh ? Math.min(base * 1.4 + gap * 9, base * 1.9 + 6 + p.r * 2) : base * 0.25;
       if (p.lh || want > vf) vf += (want - vf) * ease(gap > 0.05 ? 24 : 18, dt); p.ld = gap - Math.max(0, vf) * dt;
@@ -10426,7 +10615,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
 
   const DM = { limit: 15, secs: 720 };
   function create(seed, opts) {
-    const dm = !!opts && opts.mode === 'dm', mins = opts && opts.mins >= 0 ? +opts.mins : dm ? DM.secs / 60 : 0,        // minutes chosen in the lobby, 0 = no clock
+    const dm = !!opts && opts.mode === 'dm', xpMul = dm ? opts.mins > 0 ? clamp(45 / opts.mins, 1.6, 8) : 3.5 : 1, mins = opts && opts.mins >= 0 ? +opts.mins : dm ? DM.secs / 60 : 0,        // minutes chosen in the lobby, 0 = no clock
       match = dm || mins ? { limit: dm ? mins ? Math.max(5, Math.round(DM.limit * mins * 60 / DM.secs)) : 25 : 0, left: mins ? mins * 60 : -1, over: false, winner: null } : null;
     const rand = G.rng((seed | 0) || 1), range = (a, b) => a + rand() * (b - a), pick = a => a[(rand() * a.length) | 0];
     let sure = false;                                          // tests: no surprises
@@ -10613,7 +10802,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
         id: nextId++, kind: 'player', pid, name: String(name || 'Balık').slice(0, 20), color: color | 0,
         x: SP.x + range(-7, 7), y: SP.y + range(-3, 3), z: SP.z + range(-7, 7), vx: 0, vy: 0, vz: 0, yaw: SP.yaw, pitch: 0, yr: 0, pr: 0,
         r: 0.45, hp: 60, maxHp: 60, atk: -1, hurt: 0, fl: 32, form: 'fry', level: 1, xp: 0, dead: false, respawn: 0, skillCd: 0, stam: 1, score: 0, kills: 0,
-        la: 0, ly: 0, lp: 0, buffs, sealed: world.sealOpen ? 0 : 1, dna: '0000000000000000', mlock: 0, dash: 0, latch: 0, latchCd: 0, frags: 0, pvp: dm ? 1 : 0, pts: '00000', mix: '', gt: 0, odd: '0'.repeat(G.JUNK.length), moss: 0, wig: 0, rush: 0, rc: 0, rl: 0, roll: 0, rs: 1, rcd: 0, gas: 0, jet: 0, jk: 0, gcd: 0, dance: 0, dcd: 0, combo: 0, cbt: 0, fx: '', fxT: 0, hat: 0, crown: 0,
+        la: 0, ly: 0, lp: 0, buffs, sealed: world.sealOpen ? 0 : 1, dna: '0000000000000000', mlock: 0, dash: 0, latch: 0, latchCd: 0, frags: 0, pvp: dm ? 1 : 0, pts: '00000', mix: '', gt: 0, ev: 0, rk: 0, mv: 0, mt: 0, odd: '0'.repeat(G.JUNK.length), moss: 0, wig: 0, rush: 0, rc: 0, rl: 0, roll: 0, rs: 1, rcd: 0, gas: 0, jet: 0, jk: 0, gcd: 0, dance: 0, dcd: 0, combo: 0, cbt: 0, fx: '', fxT: 0, hat: 0, crown: 0,
         _dodge: 0, _rollIn: 0, _danceIn: 0, _dt: 0, _duet: false, _size: 1, _hicT: 0,
         _ate: new Map(), _odd: G.JUNK.map(() => 0), _was: null, _mossT: 0, _wigD: 0, _rootT: 0,
         _pts: [0, 0, 0, 0, 0], _ritIn: 0, _ritual: 0, _slow: 0, _armor: 0, _slam: null, _pulse: null, _iai: false, _struck: true,
@@ -10626,7 +10815,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (!sure) { const l = Object.keys(G.FORMS).filter(k => k !== 'weed'); p.form = l[Math.floor(rand() * l.length)]; }   // everybody starts tiny, as the baby of anything
       setStats(p); p.hp = p.maxHp;
       if (dm) { p.level = 3; p.xp = G.LEVELS[3].xp; setStats(p); p.hp = p.maxHp; const s = dmSpot(p); p.x = s.x; p.y = s.y; p.z = s.z; p.yaw = s.yaw; }
-      if (best > 0) { gainXp(p, dm ? Math.max(0, Math.floor((best * 0.6 - p.xp) / 2)) : Math.floor(best * 0.5)); p.hp = p.maxHp; }   // latecomers catch up
+      if (best > 0) { gainXp(p, dm ? Math.max(0, Math.floor((best * 0.6 - p.xp) / xpMul)) : Math.floor(best * 0.5)); p.hp = p.maxHp; }   // latecomers catch up
       scaleBosses();
       return p;
     }
@@ -10649,7 +10838,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     }
 
     function gainXp(p, amount) {
-      if (dm) amount *= 2;
+      amount = Math.round(amount * xpMul);
       p.xp += amount; p.score += amount;
       while (p.level < G.MAX_LEVEL && p.xp >= G.LEVELS[p.level + 1].xp) {
         p.level++;
@@ -10678,7 +10867,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     }
     function becomeLegend(p, l) {
       const z = sure ? { mix: '' } : G.rollForm(p, { id: l.form, legend: l.key }, p._ate, rand);
-      p.form = l.form; p.mix = z.mix; p.gt = 4; p._pts[G.LEGENDS.indexOf(l)] = 0; p.pts = p._pts.join(''); p.skillCd = 0; p.hp = p.maxHp; p._inv = Math.max(p._inv, 2);
+      p.form = l.form; p.mix = z.mix; p.gt = 4; p.rk = Math.max(p.rk, p.ev / 3 | 0); p.mv = p.mt = 0; p._pts[G.LEGENDS.indexOf(l)] = 0; p.pts = p._pts.join(''); p.skillCd = 0; p.hp = p.maxHp; p._inv = Math.max(p._inv, 2);
       p._frenzy = p._spike = p._phase = p._vortex = p._laser = p._ritual = p.dash = 0; p._slam = p._pulse = null;
       ev('evolve', p, p.r, { pid: p.pid, form: p.form, amount: 3 });
     }
@@ -10829,7 +11018,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     // the last hit on a boss: its power goes into the killer's body
     function prize(by, form) {
       endLatch(by, false); if (by._was) uproot(by, true); const old = by.form; by.mix = form === 'mecha' && !sure && rand() < 0.35 && by.gt > 0 && !G.FORMS[old].prize ? old : '';
-      by.form = form; by.gt = 4; by.skillCd = 0; by._frenzy = by._spike = by._phase = by._vortex = by._laser = by._ritual = by.dash = 0; by._slam = by._pulse = null; setStats(by);
+      by.form = form; by.gt = 4; by.rk = Math.max(by.rk, by.ev / 3 | 0); by.mv = by.mt = 0; by.skillCd = 0; by._frenzy = by._spike = by._phase = by._vortex = by._laser = by._ritual = by.dash = 0; by._slam = by._pulse = null; setStats(by);
       if (!by.dead) { by.hp = by.maxHp; by._inv = Math.max(by._inv, 3); }
       ev('evolve', by, by.r, { pid: by.pid, form, amount: form === 'mecha' ? 2 : 3 });
     }
@@ -11110,7 +11299,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       ev(kind, p, rad, { pid: p.pid });
     }
     function useSkill(p) {
-      const f = G.skillForm(p), skill = f.skill, sk = f.sk;
+      const f = G.skillForm(p), skill = f.skill, sk = G.skillStat(p);
       if (G.tierOf(p) === 0 || p.fl & 32768 || !skill || !sk || p.skillCd > 0 || p._stun > 0 || p._ritual > 0) return;
       p.skillCd = sk.cd * ((p.buffs & 8) ? 0.8 : 1) * (1 - 0.15 * trait(p, 'volt'));
       if (sk.heal) p.hp = Math.min(p.maxHp, p.hp + p.maxHp * sk.heal);
@@ -11137,8 +11326,9 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     }
     // the form's own attack: an extra blow in front of the mouth
     function strike(p) {
-      const h = G.FORMS[p.form].hit; if (!h) return;
-      const R1 = 0.6 + p.r * h.reach; ev('strike', p, R1, { pid: p.pid, kind: h.fx });
+      const h = G.hitOf(p); if (!h.fx) return;
+      const R1 = 0.6 + p.r * h.reach; ev('strike', p, R1, { pid: p.pid, kind: h.fx, amount: p.mv });
+      if (h.fin) { ev('finish', p, R1, { pid: p.pid, kind: h.fin }); if (h.cloak) p._cloak = Math.max(p._cloak, h.cloak); if (h.stam) p.stam = Math.min(1, p.stam + h.stam); }
       if (!h.max) return;
       G.fwd(p.yaw, p.pitch, F); const fx = F.x, fy = F.y, fz = F.z, hits = [];
       around(p, R1, (e, pl) => { const dx = B.cx - p.x, dy = B.cy - p.y, dz = B.cz - p.z, l = hyp(dx, dy, dz) || 1; if ((dx * fx + dy * fy + dz * fz) / l >= h.arc) hits.push([B.d, e, pl]); });
@@ -11156,7 +11346,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     function runSkills(p, dt) {
       const pow = atkPower(p), wide = p._iai ? 3 : 0;
       if (p._slam && (p._slam.t -= dt) <= 0) { const k = p._slam.k, rad = 6 + p.r * 2.8; p._slam = null; ev('slamSkill', p, rad, { pid: p.pid }); around(p, rad, (e, pl) => { if (pl) pvpHit(p, e, k * 0.8, 16); else { if (!e._big) { away(p, e, 16); e._stun = Math.max(e._stun, 0.8); } hurtNpc(e, pow * k, p); } }); }
-      if (p._pulse && (p._pulse.t -= dt) <= 0) { burst(p, G.skillForm(p).skill, G.skillForm(p).sk); if (p._pulse && --p._pulse.n > 0) p._pulse.t = 0.55; else p._pulse = null; }
+      if (p._pulse && (p._pulse.t -= dt) <= 0) { burst(p, G.skillForm(p).skill, G.skillStat(p)); if (p._pulse && --p._pulse.n > 0) p._pulse.t = 0.55; else p._pulse = null; }
       if (p.dash > 0 && p._ram) {
         const ram = e => {
           if (p._ram.has(e.id) || (e.fl & HIDDEN) || e.kind === 'whale' || e._sp.ai === 'shot' || bodyDist(e, p.x, p.y, p.z) > p.r * 1.7 + 0.6 + wide) return;
@@ -11177,7 +11367,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
         }
       }
       if (p._vortex > 0) {
-        p._vortex -= dt; p._vt -= dt; const rad = (10 + p.r * 4.5) * G.skillForm(p).sk.rad, bite = p._vt <= 0, vst = 0.25 + G.skillForm(p).sk.stun; if (bite) p._vt = 0.35;
+        p._vortex -= dt; p._vt -= dt; const rad = (10 + p.r * 4.5) * G.skillStat(p).rad, bite = p._vt <= 0, vst = 0.25 + G.skillForm(p).sk.stun; if (bite) p._vt = 0.35;
         G.fwd(p.yaw, p.pitch, F); const mx = p.x + F.x * p.r * 1.8, my = p.y + F.y * p.r * 1.8, mz = p.z + F.z * p.r * 1.8, fx = F.x, fy = F.y, fz = F.z;
         query(p.x, p.z, rad + 4, e => {
           if ((e.fl & (HIDDEN | 1024)) || e.r > p.r * 1.7) return;
@@ -11203,12 +11393,12 @@ G.Fun = { pose, event, fx, sync, hud, clear };
         const o = p.dead ? null : G.evolveOptions(p).find(q => q.id === i.evolve);
         if (p._ritual > 0) { /* nothing else while the ritual runs */ } else if (o && o.legend) becomeLegend(p, G.LEGENDS.find(l => l.key === o.legend));
         else if (o) {
-          const z = sure ? { form: o.id, mix: '' } : G.rollForm(p, o, p._ate, rand), tier = o.odd ? G.tierOf(p) : G.FORMS[o.id].tier;
+          const z = sure ? { form: o.id, mix: '' } : G.rollForm(p, o, p._ate, rand);
           if (o.odd) { p._odd[G.JUNK.indexOf(o.odd)] = 0; p.odd = p._odd.join(''); }
-          p.form = z.form; p.mix = z.mix; p.gt = Math.max(1, tier); p.skillCd = 0; p._inv = Math.max(p._inv, 1.5); p.mlock = 1; p._mlockT = o.morph ? 45 : 25;
+          G.evolveTo(p, o, z); p.mv = p.mt = 0; p.skillCd = 0; p._inv = Math.max(p._inv, 1.5); p.mlock = 1; p._mlockT = o.morph ? 45 : 25;
           p._frenzy = p._spike = p._phase = p._vortex = p._laser = p.dash = 0; p._slam = p._pulse = null;
           if (!o.morph) p.hp = p.maxHp;
-          ev('evolve', p, p.r, { pid: p.pid, form: p.form, amount: o.odd ? 4 : o.morph ? 1 : 0 });
+          ev('evolve', p, p.r, { pid: p.pid, form: p.form, amount: o.odd ? 4 : o.morph ? 1 : p.rk ? 6 : 0 });
         }
         i.evolve = null;
       }
@@ -11222,7 +11412,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       p._mercy = Math.max(0, (p._mercy || 0) - dt); p._tough = Math.max(0, (p._tough || 0) - dt);
       if (p._stun > 0) { if (p._tough > 0) p._stun = 0; else p._out = true; } else if (p._out) { p._out = false; p._tough = 1.5; }      // never knocked out twice in a row
       p._stun = Math.max(0, p._stun - dt); p.skillCd = Math.max(0, p.skillCd - dt); p.hurt = Math.max(0, p.hurt - dt);
-      p._biteCd = Math.max(0, p._biteCd - dt); p._sting = Math.max(0, p._sting - dt); p._safe += dt;
+      p._biteCd = Math.max(0, p._biteCd - dt); p.mt = Math.max(0, p.mt - dt); p._sting = Math.max(0, p._sting - dt); p._safe += dt;
       p._cloak = Math.max(0, p._cloak - dt); p._phase = Math.max(0, p._phase - dt); p._autoInk -= dt; p._shockCd -= dt; if (p.mlock && (p._mlockT -= dt) <= 0) p.mlock = 0;
       if (p.dead) { p.respawn = Math.max(0, p.respawn - dt); if (p.respawn <= 0) respawnPlayer(p); return; }
       updateFun(p, i, dt); if (p.dead) return;
@@ -11238,7 +11428,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (p._biteQ > 0) {
         p._biteQ -= dt;
         if (p._biteCd <= 0 && p._stun <= 0 && p._ritual <= 0) {
-          p.atk = 0; p._struck = false; p._biteCd = (G.tierOf(p) ? G.FORMS[p.form].hit.cd : 0.42) * (p._frenzy > 0 ? 0.68 : 1); p._biteQ = 0; p._hit.clear();
+          p.atk = 0; p._struck = false; { const h = G.nextMove(p); p._biteCd = G.tierOf(p) ? h.cd : 0.42; } p._biteCd *= (p._frenzy > 0 ? 0.68 : 1); p._biteQ = 0; p._hit.clear();
           cand.length = 0; query(p.x, p.z, 12 + p.r * 12, e => cand.push(e)); for (const e of big) cand.push(e); foes(p, q => cand.push(q));
           if (dm && p._phase <= 0 && p.dash <= 0) p._inv = 0;      // no biting from inside the spawn shield
           p._aim = aimBite(p, cand); if (p.la && p.ld < 0.2) p.atk = QUICK;      // already touching: no run-up needed
@@ -11435,11 +11625,17 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (p.dead || !mouthTouch(e, p, 1.5)) return;
       e._pend = null;
       if ((e._sp.ai === 'stalk' && p.r < e.r * 0.3 || e.kind === 'gulper' && p.r < e.r * 0.45) && !(p.fl & 4) && p._inv <= 0) { ev('eat', p, p.r, { tpid: p.pid, kind: 'player' }); hurtPlayer(p, 9999, e, e.kind); }
-      else if (hurtPlayer(p, biteDmg(e, p), e, e.kind)) afflict(e, p);
+      else if (blow(e, p)) afflict(e, p);
       if (p.fl & 4) hurtNpc(e, atkPower(p) * 0.6, p);           // spikes hurt attackers
     }
     // chargers open the jaws just before contact
     function biteAll(e, slack) { if (e._cd <= 0 && e.atk < 0) for (const p of plist) if (!p.dead && p._inv <= 0 && (mouthTouch(e, p, slack) || mouthTouch(e, { x: p.x + (p.vx - e.vx) * 0.13, y: p.y + (p.vy - e.vy) * 0.13, z: p.z + (p.vz - e.vz) * 0.13, r: p.r }, slack))) { npcBite(e, p); return true; } return false; }
+    // every kind hits in its own way
+    function blow(e, p) {
+      const b = G.NPC_BLOW[G.styleOf(e)] || G.NPC_BLOW.bite; if (!hurtPlayer(p, biteDmg(e, p), e, e.kind, b.kb)) return false; if (p.dead) return true;
+      if (b.stun) p._stun = Math.max(p._stun, b.stun); if (b.slow) p._slow = Math.max(p._slow, b.slow); if (b.bleed) p._poison = Math.max(p._poison, b.bleed); if (b.stam) p.stam = Math.max(0, p.stam - b.stam);
+      return true;
+    }
     function afflict(e, p) {                                    // venom and electricity of some species
       if (p.dead) return;
       if (e._sp.poison) p._poison = Math.max(p._poison, e._sp.poison);
@@ -12293,7 +12489,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       o.pid = p.pid; o.name = p.name; o.color = p.color; o.form = p.form; o.level = p.level; o.xp = Math.round(p.xp); o.dead = p.dead; o.respawn = rd(p.respawn, 10);
       o.skillCd = rd(p.skillCd, 10); o.stam = rd(p.stam, 1000); o.score = Math.round(p.score); o.kills = p.kills;
       o.yr = rd(p.yr, 1000); o.pr = rd(p.pr, 1000); o.ts = rd(p.ts, 1000); o.ls = rd(p.ls, 1000); o.hs = rd(p.hs, 1000); o.bs = rd(p.bs, 1000); o.th = rd(p.th, 1000); o.la = p.la; o.ly = rd(p.ly, 1000); o.lp = rd(p.lp, 1000); o.buffs = p.buffs; o.sealed = p.sealed;
-      o.dna = p.dna; o.mlock = p.mlock; o.dash = rd(p.dash, 100); o.latch = p.latch; o.latchCd = rd(p.latchCd, 10); o.frags = p.frags; o.pvp = p.pvp; o.pts = p.pts; o.mix = p.mix; o.gt = p.gt; o.odd = p.odd; o.moss = p.moss; o.wig = rd(p.wig, 100); o.roll = rd(p.roll, 1000); o.rs = p.rs; o.rcd = rd(p.rcd, 100); o.gas = rd(p.gas, 100); o.jet = rd(p.jet, 1000); o.jk = rd(p.jk, 100); o.gcd = rd(p.gcd, 100); o.dance = rd(p.dance, 10); o.dcd = rd(p.dcd, 10); o.combo = p.combo; o.cbt = rd(p.cbt, 100); o.fx = p.fx; o.fxT = rd(p.fxT, 10); o.hat = p.hat; o.crown = p.crown;
+      o.dna = p.dna; o.mlock = p.mlock; o.dash = rd(p.dash, 100); o.latch = p.latch; o.latchCd = rd(p.latchCd, 10); o.frags = p.frags; o.pvp = p.pvp; o.pts = p.pts; o.mix = p.mix; o.gt = p.gt; o.ev = p.ev; o.rk = p.rk; o.mv = p.mv; o.odd = p.odd; o.moss = p.moss; o.wig = rd(p.wig, 100); o.roll = rd(p.roll, 1000); o.rs = p.rs; o.rcd = rd(p.rcd, 100); o.gas = rd(p.gas, 100); o.jet = rd(p.jet, 1000); o.jk = rd(p.jk, 100); o.gcd = rd(p.gcd, 100); o.dance = rd(p.dance, 10); o.dcd = rd(p.dcd, 10); o.combo = p.combo; o.cbt = rd(p.cbt, 100); o.fx = p.fx; o.fxT = rd(p.fxT, 10); o.hat = p.hat; o.crown = p.crown;
       o.rush = rd(p.rush, 100); o.rc = p.rc; o.rl = p.rl;
       return o;
     }
@@ -12313,7 +12509,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       _debug: {
         openGift, setFx, endFx, partyNow, jackpot, addPoint, taste, takeRoot, provoke, sendHunter, biteDmg, sure(v) { sure = !!v; }, setDna(pid, o) { const p = players.get(pid); G.DNA_KEYS.forEach((k, i) => { p._dna[i] = o[k] || 0; }); p.dna = G.dnaStr(p._dna); p.mlock = 0; },
         players, ents: () => ents, world, groups: () => schools.concat(packs), bosses: () => ({ leviathan, octopus, crab, mecha }), match, hurtNpc, hurtPlayer, takeRelic: i => { if (!world.relics[i]) takeRelic(G.RELICS[i], plist[0]); }, makeNpc,
-        setLevel(pid, level, form) { const p = players.get(pid); p.level = level; p.xp = G.LEVELS[level].xp; if (form) { p._was = null; p.form = form; p.mix = ''; p.gt = G.FORMS[form].odd ? 1 : G.FORMS[form].tier; } setStats(p); p.hp = p.maxHp; },
+        setLevel(pid, level, form) { const p = players.get(pid); p.level = level; p.xp = G.LEVELS[level].xp; if (form) { p._was = null; p.form = form; p.mix = ''; p.gt = G.FORMS[form].odd ? 1 : G.FORMS[form].tier; p.ev = Math.min(level >> 1, [0, 2, 4, 6, 6][p.gt]); p.rk = p.mv = p.mt = 0; } setStats(p); p.hp = p.maxHp; },
         time: () => time,
       },
     };
@@ -12431,7 +12627,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   //          i16 yaw, i8 pitch, u8 r (within the species' range), and if set: 1 u8 hp share | 2 u8 atk (5 ms) | 4 u8 hurt (10 ms) | 8 u16 fl. maxHp follows from species and size.
   const MAGIC = 0xB4;
   const TAIL = ['pid', 'name', 'color', 'form', 'level', 'xp', 'dead', 'respawn', 'skillCd', 'stam', 'score', 'kills'];
-  const NUMS = 'yr pr ts ls hs bs th la ly lp buffs sealed mlock dash latchCd frags pvp rush rc rl roll rs rcd gas jet jk gcd dance dcd combo cbt fxT hat crown'.split(' ');
+  const NUMS = 'yr pr ts ls hs bs th la ly lp buffs sealed mlock dash latchCd frags pvp rush rc rl roll rs rcd gas jet jk gcd dance dcd combo cbt fxT hat crown ev rk mv'.split(' ');
   const KNOWN = new Set(['id', 'kind', 'x', 'y', 'z', 'vx', 'vy', 'vz', 'yaw', 'pitch', 'r', 'hp', 'maxHp', 'atk', 'hurt', 'fl'].concat(TAIL));
   const REC_MAX = 45;
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -12444,7 +12640,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   const version = () => {
     let h = 7;
     for (const ch of kinds().join() + '|' + Object.keys(G.FORMS).join()) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
-    return '5.' + (h >>> 0).toString(36);
+    return '6.' + (h >>> 0).toString(36);
   };
 
   let buf = new ArrayBuffer(32768), dv = new DataView(buf), pos = 0;
@@ -12603,7 +12799,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
       if (typeof e.dna !== 'string') e.dna = '';
       // the body: which halves, how far grown, what was eaten
       const mix = e.mix, half = typeof mix === 'string' && (has(G.FORMS, mix) || (mix.slice(0, 2) === 's:' && has(G.SPECIES, mix.slice(2)))), digits = (v, n) => typeof v === 'string' && /^\d*$/.test(v) && v.length <= n ? v : '';
-      e.mix = half ? mix : ''; e.gt = Math.floor(num(e.gt, 0, 4, G.FORMS[e.form].tier)); e.odd = digits(e.odd, 32); e.pts = digits(e.pts, 16);
+      e.mix = half ? mix : ''; e.gt = Math.floor(num(e.gt, 0, 4, G.FORMS[e.form].tier)); e.ev = Math.floor(num(e.ev, 0, 6, 0)); e.rk = Math.floor(num(e.rk, 0, 5, 0)); e.mv = Math.floor(num(e.mv, 0, 2, 0)); e.odd = digits(e.odd, 32); e.pts = digits(e.pts, 16);
       e.fx = typeof e.fx === 'string' && has(G.GIFTS, e.fx) ? e.fx : ''; e.moss = num(e.moss, 0, 99, 0); e.wig = num(e.wig, 0, 1, 0);
       players.push(e);
     }
@@ -13462,6 +13658,8 @@ G.Fun = { pose, event, fx, sync, hud, clear };
   // each form's own blow: a short accent on top of the bite, by look
   const BLOW = {
     flurry(o, t) { for (let i = 0; i < 3; i++) { whoosh(o, t + i * 0.07, 900, 2800, 0.08, 0.6); noise(o, t + i * 0.07 + 0.05, 'highpass', 2600, 1500, 1, 0.03, 0.5, 0.001); } },
+    tail(o, t) { whoosh(o, t, 260, 1900, 0.2, 0.9); whoosh(o, t + 0.12, 1700, 380, 0.16, 0.6); tone(o, t + 0.15, 'sine', 210, 62, 0.16, 0.8, 0.002); noise(o, t + 0.15, 'bandpass', 1300, 500, 1.2, 0.07, 0.9, 0.001); },
+    drill(o, t) { for (let i = 0; i < 7; i++) whoosh(o, t + i * 0.034, 500 + i * 180, 1500 + i * 330, 0.05, 0.42); tone(o, t, 'triangle', 90, 260, 0.26, 0.35, 0.02); bubbles(o, t + 0.1, 5, 0.2, 700, 0.12); },
     ram(o, t) { tone(o, t, 'sine', 150, 38, 0.4, 1.1, 0.003); noise(o, t, 'lowpass', 1600, 150, 1, 0.22, 0.8, 0.002); },
     arc(o, t) { crackle(o, t, 7, 0.16, 0.8); },
     spray(o, t) { for (let i = 0; i < 6; i++) { noise(o, t + i * 0.014, 'highpass', 4600, 2600, 1, 0.025, 0.4, 0.001); tone(o, t + i * 0.014, 'triangle', rand(1500, 2900), 900, 0.08, 0.13, 0.001); } },
@@ -13553,6 +13751,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     const k = ev.amount | 0; if (k === 1) { tone(o, t, 'sine', 120, 32, 1.1, 1.2, 0.003); GOOF.laugh(o, t + 0.35); return; } if (k === 2) { GOOF.airhorn(o, t); GOOF.yelp(o, t + 0.75); return; } if (k === 3) { GOOF.laugh(o, t); return; }
     const b = 0.19; [[0, 587], [1, 587], [2, 698], [3, 587], [5, 523], [6, 587], [7, 440], [8, 587], [9, 587], [10, 784], [11, 698], [13, 587], [14, 523]].forEach(([i, f]) => bell(o, t + i * b, f, 0.9)); for (const [i, f] of [[0, 73], [3, 73], [6, 65], [8, 73], [11, 87], [14, 55]]) { tone(o, t + i * b, 'sine', f * 2.2, f, 0.42, 0.95, 0.003); tone(o, t + i * b, 'triangle', f, f * 0.98, 0.36, 0.45, 0.004); } } };
   S.bump = { dur: 0.4, gap: 0.5, pri: 4, vol: 0.6, wet: 0.15, f(o, t, s, ev) { const k = clamp((ev.amount || 10) / 25, 0.3, 1); tone(o, t, 'sine', 120, 45, 0.2, 1.1 * k, 0.002); noise(o, t, 'lowpass', 900, 160, 0.8, 0.16, 1.2 * k, 0.002); for (let i = 0; i < 4; i++) noise(o, t + rand(0.03, 0.22), 'bandpass', rand(500, 1500), 300, 4, 0.04, 0.3 * k, 0.002); bubbles(o, t + 0.04, 5, 0.25, 420, 0.13); } };
+  S.finish = { dur: 0.9, gap: 0.1, pri: 4, vol: 0.55, wet: 0.2, f(o, t, s, ev) { tone(o, t, 'sine', 95, 27, 0.5, 1.1, 0.003); noise(o, t, 'lowpass', 1300, 110, 1, 0.3, 0.7, 0.003); const k = ev && ev.kind; if (k === 'volt') crackle(o, t, 12, 0.3, 0.9); else if (k === 'fang') BLOW.crush(o, t + 0.03); else if (k === 'shell') BLOW.quake(o, t); else if (k === 'venom' || k === 'ink') bubbles(o, t, 10, 0.4, 260, 0.2); else if (k === 'wing') whoosh(o, t, 500, 4200, 0.35, 0.9); else if (k === 'abyss') BLOW.gulp(o, t + 0.04); else BLOW.chaos(o, t); } };
   S.strike = { dur: 0.7, gap: 0.08, pri: 3, vol: 0.6, f(o, t, s, ev) { (BLOW[ev.kind] || BLOW.ram)(o, t); } };
 
   // one event name, several voices
@@ -13567,7 +13766,7 @@ G.Fun = { pose, event, fx, sync, hud, clear };
     }
     return ev.t;
   }
-  const RANGE = { zap: 4, spikes: 4, ink: 4, cloud: 6, toxin: 6, vortex: 6, haze: 6, slamSkill: 5, phase: 3, dash: 3, iaido: 3, shock: 4, strike: 3, wake: 3, puff: 5, fart: 5, disco: 12, laser: 14, tommy: 14, inkfire: 8, gun: 14 };   // these carry an area radius or a beam length
+  const RANGE = { zap: 4, spikes: 4, ink: 4, cloud: 6, toxin: 6, vortex: 6, haze: 6, slamSkill: 5, phase: 3, dash: 3, iaido: 3, shock: 4, strike: 3, finish: 3, wake: 3, puff: 5, fart: 5, disco: 12, laser: 14, tommy: 14, inkfire: 8, gun: 14 };   // these carry an area radius or a beam length
 
   // heard across the map | quieter when it happens to someone else
   const GLOBAL = { bossDown: 0.7, sealOpen: 0.8, roar: 0.32, miniDown: 0.45, relic: 0.3, mechaDown: 0.5, phase2: 0.3, party: 0.9, jackpot: 0.6 };
@@ -13904,7 +14103,7 @@ const colorOf = i => G.PLAYER_COLORS[(i | 0) % G.PLAYER_COLORS.length] || G.PLAY
 const formOf = p => G.FORMS[p && p.form] || G.FORMS.fry;
 // front half = p.form (mouth, own attack), back half = p.mix (tail, skill); the shared rules live in dna.js
 const ROOTED = 32768, rooted = p => !!(p && p.fl & ROOTED), skOf = p => G.skillForm(p), fullName = p => G.formName(p), hasSkill = p => G.tierOf(p) > 0 && !rooted(p) && !!skOf(p).skill;
-const bodyKey = p => p.form + '|' + (p.mix || '') + '|' + p.gt, statusOf = p => p.dead ? 'yem oldu' : rooted(p) ? V.mode === 'dm' ? 'yosun oldu' : 'yosun oldu, ısır!' : fullName(p);
+const bodyKey = p => p.form + '|' + (p.mix || '') + '|' + p.gt + '|' + (p.rk | 0), statusOf = p => p.dead ? 'yem oldu' : rooted(p) ? V.mode === 'dm' ? 'yosun oldu' : 'yosun oldu, ısır!' : fullName(p);
 const strainKey = k => Object.prototype.hasOwnProperty.call(G.DNA, k);
 const HID = 64 | 1024;          // in a lair, or pretending to be a thing: the interface must not give it away
 // what a species does to you, from the tables only: hunts = comes after you, stings = leave it alone
@@ -14473,7 +14672,7 @@ let hi = 0, predAcc = 0;
 const cum = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, corr = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 };
 const prevP = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 };
 let biteSkip = 0, bumpAt = -9;
-const KEEP = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'yaw', 'pitch', 'yr', 'pr', 'la', 'ly', 'lp', 'atk', 'stam', 'rush', 'rc', 'rl', 'ts', 'ls', 'hs', 'bs', 'th', 'roll', 'rs', 'rcd', 'gas', 'jet', 'jk', 'gcd', 'wx', 'wy', 'wz', 'ld', 'lh'];   // locally simulated fields
+const KEEP = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'yaw', 'pitch', 'yr', 'pr', 'la', 'ly', 'lp', 'atk', 'stam', 'rush', 'rc', 'rl', 'ts', 'ls', 'hs', 'bs', 'th', 'roll', 'rs', 'rcd', 'gas', 'jet', 'jk', 'gcd', 'wx', 'wy', 'wz', 'ld', 'lh', 'mv'];   // locally simulated fields
 const keepBuf = {};
 function snapPred(me) {
   pred = Object.assign({}, me);
@@ -14591,7 +14790,7 @@ function poseSelf(remote, held) {
   self.vx = pred.vx; self.vy = pred.vy; self.vz = pred.vz;
   self.stam = pred.stam; self.dead = false; self.rush = pred.rush; self.rc = pred.rc; self.rl = pred.rl; self.roll = pred.roll; self.rs = pred.rs; self.gas = pred.gas; self.jet = pred.jet; self.gcd = pred.gcd;
   const since = nowS() - localBiteAt;
-  if (since < G.ATTACK_DUR) self.atk = since;
+  self.mv = chain.mv; if (since < G.ATTACK_DUR) self.atk = since;
   else if (since < 1) self.atk = -1;          // don't replay the server's delayed copy
   return self;
 }
@@ -14776,7 +14975,7 @@ function onEvent(ev) {
 }
 // ---- births: nobody knows the new body before it is there. The event waits for the snapshot that carries it.
 const births = [], MOSS_TXT = { 4: 'Dişlerin yeşillendi', 6: 'Ayak parmakların kök salıyor' };
-const reveal = { due: true, at: -9, spin: -9 }, BORN = ['Artık sen busun', 'Beslenmen seni değiştirdi', 'Mekanikleştin', 'Efsane oldun', 'Bunu yemeyecektin', 'Fazla yosun yedin'];
+const reveal = { due: true, at: -9, spin: -9 }, BORN = ['Artık sen busun', 'Beslenmen seni değiştirdi', 'Mekanikleştin', 'Efsane oldun', 'Bunu yemeyecektin', 'Fazla yosun yedin', 'Artık sığmıyorsun'];
 function showReveal(small, p, line, cls) {
   setText('rvS', small); setText('rvN', fullName(p)); setText('rvL', line || '');
   const el = $('reveal'); el.className = cls || ''; cache.sreveal = true; void el.offsetWidth; el.classList.add('go');
@@ -14790,7 +14989,7 @@ function flushBirths() {
     if (ev.t === 'uproot') { toast(b.mine ? p.mix === 'weed' ? 'Koptun, ama biraz yosun üstünde kaldı' : 'Köklerinden koptun' : p.name + ' köklerinden koptu', b.mine); continue; }
     if (!b.mine) { toast(ev.amount === 5 ? p.name + (V.mode === 'dm' ? ' yosun oldu, kaçamaz' : ' yosun oldu, ısırıp kurtar') : p.name + ' artık ' + fullName(p), ev.amount === 3); continue; }
     reveal.spin = ev.amount === 5 ? -9 : nowS();
-    showReveal(BORN[ev.amount | 0] || BORN[0], p, ev.amount === 5 ? 'Isıramazsın, yüzemezsin, güzelce sallanırsın' : hitOf(formOf(p)) + ' ve ' + skillOf(skOf(p)), ev.amount === 5 ? 'weed' : ev.amount === 4 ? 'silly' : ev.amount === 3 ? 'lgd' : '');
+    showReveal(BORN[ev.amount | 0] || BORN[0], p, ev.amount === 5 ? 'Isıramazsın, yüzemezsin, güzelce sallanırsın' : moveList(p) + (hasSkill(p) ? ', yetenek ' + skillOf(skOf(p)) : ''), ev.amount === 5 ? 'weed' : ev.amount === 4 ? 'silly' : ev.amount === 3 ? 'lgd' : '');
   }
 }
 // the new body turns once around itself; only the picture, not the course
@@ -14893,7 +15092,12 @@ function sendInput(force) {
   lastSent = now;
   if (mode === 'client' && net && started) { try { net.sendInput(buildInput(true)); } catch (e) { logErr('sendInput', e); } }
 }
-const biteGap = () => { const h = srvMe && formOf(srvMe).hit; return (srvMe && !G.tierOf(srvMe) ? 0.42 : h ? h.cd : 0.5) * (srvMe && srvMe.fl & 2 ? 0.68 : 1); };   // every form has its own rhythm, frenzy bites faster
+// the chain of strikes, counted the same way as the host does
+const chain = { form: 'fry', gt: 0, rk: 0, mv: 0, mt: 0, at: -9, cd: 0.42 };
+const chainLeft = () => chain.mt - (nowS() - chain.at);
+function chainNext() { const b = bodyKey(srvMe); if (chain.key !== b) { chain.key = b; chain.mt = chain.mv = 0; chain.form = srvMe.form; chain.gt = srvMe.gt; chain.rk = srvMe.rk; } chain.mt = Math.max(0, chainLeft()); const h = G.nextMove(chain); chain.at = nowS(); chain.cd = G.tierOf(srvMe) ? h.cd : 0.42; if (pred) pred.mv = chain.mv; }
+const upcoming = me => bodyKey(me) === chain.key && chainLeft() > 0 ? (chain.mv + 1) % G.comboLen(me) : 0;
+const biteGap = () => chain.cd * (srvMe && srvMe.fl & 2 ? 0.68 : 1);   // every move has its own rhythm, frenzy bites faster
 // A press made a little too early is kept and fires as soon as it is allowed.
 const want = { bite: -9, skill: -9, latch: -9 }, coolAt = { skill: -9, latch: -9 };
 const DO = { bite: () => doBite(), skill: () => doSkill(), latch: () => doLatch() };
@@ -14909,7 +15113,7 @@ function doBite() {
   if (screen !== 'game' || !srvMe || srvMe.dead || srvMe.fl & (NOPRED | 16 | ROOTED)) return false;
   const now = nowS();
   if (now - localBiteAt < biteGap()) return false;
-  localBiteAt = now; input.bite++;
+  chainNext(); localBiteAt = now; input.bite++;
   if (pred && G.Sim.aimBite) try { G.Sim.aimBite(pred, V.prey); biteSkip = pred.la && pred.ld < 0.2 ? G.Sim.QUICK : 0; } catch (e) { logErr('aimBite', e); }   // same aim assist as the host
   hints.used('bite');
   playEvent({ t: 'bite', x: self.x, y: self.y, z: self.z, r: self.r || srvMe.r, pid: myPid, kind: 'player', form: srvMe.form });
@@ -14936,7 +15140,7 @@ const evo = { key: '', list: [] };
 function evolveOptions() {
   const me = srvMe;
   if (!me || me.dead || !G.evolveOptions) return NONE;
-  const key = me.pid + '|' + bodyKey(me) + '|' + me.level + '|' + me.dna + '|' + (me.mlock ? 1 : 0) + '|' + (me.pts || '') + '|' + (me.odd || '');
+  const key = me.pid + '|' + bodyKey(me) + '|' + (me.ev | 0) + '|' + me.level + '|' + me.dna + '|' + (me.mlock ? 1 : 0) + '|' + (me.pts || '') + '|' + (me.odd || '');
   if (key !== evo.key) { evo.key = key; try { evo.list = G.evolveOptions(me) || NONE; } catch (e) { evo.list = NONE; logErr('evolveOptions', e); } }
   return evo.list;
 }
@@ -15711,7 +15915,7 @@ const hints = (() => {
   };
 })();
 const SKILLS = { frenzy: 'Çılgınlık', spikes: 'Diken', zap: 'Şok', cloud: 'Mürekkep', dash: 'Atılma', toxin: 'Zehir', vortex: 'Girdap', phase: 'Hayalet', laser: 'Lazer' };
-const skillOf = f => f.sk ? f.sk.name : SKILLS[f.skill] || 'Yetenek', hitOf = f => f.hit ? f.hit.name : 'Isırık';
+const skillOf = f => f.sk ? f.sk.name : SKILLS[f.skill] || 'Yetenek', hitOf = f => f.hit ? f.hit.name : 'Isırık', moveList = p => { const l = []; for (let i = 0; i < G.comboLen(p); i++) l.push(G.hitOf(p, i).name); return l.join(' + '); };
 const SI = (d, w, more) => '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' + (more || ''), SF = d => '<path d="' + d + '" fill="currentColor"/>';
 const SKILL_ICON = {
   frenzy: SF('M12 2c1 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.200-4 2.300-5 .2 1.600.9 2.500 1.700 2.800C10 7.500 10.500 4.500 12 2z') + SI('M5 21h14'),
@@ -15736,7 +15940,8 @@ const HIT_ICON = {              // the bite, by its look
 };
 function STRAIN_ICON_(k) { return () => STRAIN_ICON[k]; }
 HIT_ICON.puff = SKILL_ICON.haze; HIT_ICON.shotgun = SKILL_ICON.tommy; HIT_ICON.slash = SKILL_ICON.iaido; HIT_ICON.ember = SKILL_ICON.inkfire;
-const hitIcon = f => { const h = f.hit && HIT_ICON[f.hit.fx]; return typeof h === 'function' ? h() : h || STRAIN_ICON.fang; };
+HIT_ICON.tail = SI('M4 5c1 8 6 12 13 11M17 16l4-4M17 16l3 5M3 12c1.500 4 4 6.500 7 8', 2.2); HIT_ICON.drill = SI('M4 4h11l-3 4H7zM8 8l3 4-1 0 3 4-1 0 2.500 5', 2) + SI('M16 9c3 1 3 3 0 4M17.500 14c2 1 2 2.500 0 3.500', 1.7);
+const hitIcon = q => { const h = q && HIT_ICON[q.fx]; return typeof h === 'function' ? h() : h || STRAIN_ICON.fang; };
 const mossEls = [...$('moss').querySelectorAll('i')];
 const REGION_SUB = {
   forge: 'Çelik Kral hâlâ nöbette',
@@ -15787,7 +15992,7 @@ function updateObjective(me) {
   if (V.won) { setText('objT', 'Denizler özgür'); setText('objS', 'Dilediğin gibi yüz.'); return; }
   if (w.sealOpen) { setText('objT', 'Leviathan’ı devir'); setText('objS', 'Kara Uçurum’da, mührün altında. ' + Math.round(Math.hypot(G.ARENA.x - me.x, G.ARENA.z - me.z)) + ' m uzakta.'); return; }
   setText('objT', 'Kutsal emanetler ' + n + '/' + G.RELICS.length);
-  if (me.level < 3) setText('objS', 'Mührü açmak için ' + G.RELICS_NEEDED + ' gerekli. Önce karnını doyur: 3. seviyede evrimleşirsin.');
+  if (me.level < 3) setText('objS', 'Mührü açmak için ' + G.RELICS_NEEDED + ' gerekli. Önce karnını doyur: her ' + G.EVOLVE_EVERY + ' seviyede bir evrimleşirsin.');
   else if (me.level >= 7 && mechaUp() && !G.FORMS[me.form].prize && nowS() % 24 > 16) setText('objS', 'İstersen Paslı Tersane’ye uğra: Çelik Kral’a son vuruşu yapan mekanikleşir. ' + Math.round(Math.hypot(G.FORGE.x - me.x, G.FORGE.z - me.z)) + ' m.');
   else setText('objS', 'Mührü açmak için ' + G.RELICS_NEEDED + ' gerekli.' + (near ? ' En yakını ' + near.name + ', ' + Math.round(nd) + ' m' + (near.y - me.y > 15 ? ' (yukarıda).' : me.y - near.y > 15 ? ' (aşağıda).' : '.') : ''));
 }
@@ -15863,17 +16068,18 @@ const PRIZE = { mecha: 'Paslı Tersane’de Çelik Kral’a', octopus: 'Yutulan 
 let slowAt = -1, evolveKey = '';
 function updateHud(me) {
   const f = formOf(me), sf = skOf(me), has = hasSkill(me), root = rooted(me), lv = G.clamp(me.level || 1, 1, G.MAX_LEVEL);
-  setText('formTxt', fullName(me)); setText('lvTxt', 'Seviye ' + lv);
+  setText('formTxt', fullName(me)); setText('lvTxt', 'Seviye ' + lv + (root || (me.ev | 0) >= G.EVOLUTIONS ? '' : G.evolveDue(me) ? ', evrim hazır' : ', evrim ' + ((me.ev | 0) + 1) * G.EVOLVE_EVERY + '. seviyede'));
   setFill('hpFill', me.hp / me.maxHp); setText('hpTxt', Math.max(0, Math.ceil(me.hp)) + ' / ' + Math.ceil(me.maxHp));
   if (lv < G.MAX_LEVEL) { const a = G.LEVELS[lv].xp, b = G.LEVELS[lv + 1].xp; setFill('xpFill', (me.xp - a) / (b - a)); setText('xpTxt', Math.max(0, Math.floor(me.xp - a)) + ' / ' + (b - a)); }
   else { setFill('xpFill', 1); setText('xpTxt', 'en yüksek seviye'); }
   setFill('stFill', typeof me.stam === 'number' ? me.stam : 1);
   const cd = has ? Math.max(0, me.skillCd || 0) : 0;
-  setText('skillName', has ? skillOf(sf) : root ? 'Köklüsün' : lv < G.EVOLVE_AT[1] ? G.EVOLVE_AT[1] + '. seviyede' : 'Önce evrimleş'); setText('skillCd', cd > 0.05 ? String(Math.ceil(cd)) : '');
-  setText('hitName', hitOf(f));
-  const bk = bodyKey(me) + (has ? 1 : 0);
-  if (cache.abf !== bk) { cache.abf = bk; $('hit').className = root ? 'none' : ''; $('hitIc').innerHTML = hitIcon(f); $('skillIc').innerHTML = has && SKILL_ICON[sf.skill] || SI('M7 11V8a5 5 0 0 1 10 0v3', 2.2, SF('M5 11h14v10H5z')); }
-  const pct = has ? Math.round(Math.min(1, cd / (sf.sk && sf.sk.cd || G.SKILL_CD[sf.skill] || 8)) * 100) : 0;
+  setText('skillName', has ? skillOf(sf) : root ? 'Köklüsün' : lv < G.EVOLVE_EVERY ? G.EVOLVE_EVERY + '. seviyede' : 'Önce evrimleş'); setText('skillCd', cd > 0.05 ? String(Math.ceil(cd)) : '');
+  const mv = root ? 0 : upcoming(me), mvh = G.hitOf(me, mv); setText('hitName', mvh.name);
+  const cl = root ? 1 : G.comboLen(me), ck = cl + '|' + mv; if (cache.chainDots !== ck) { cache.chainDots = ck; $('chainDots').innerHTML = cl > 1 ? Array.from({ length: cl }, (q, i) => '<i class="' + (i < mv ? 'on' : i === mv ? 'now' : '') + '"></i>').join('') : ''; }
+  const bk = bodyKey(me) + (has ? 1 : 0) + mv;
+  if (cache.abf !== bk) { cache.abf = bk; $('hit').className = root ? 'none' : ''; $('hitIc').innerHTML = hitIcon(mvh); $('skillIc').innerHTML = has && SKILL_ICON[sf.skill] || SI('M7 11V8a5 5 0 0 1 10 0v3', 2.2, SF('M5 11h14v10H5z')); }
+  const pct = has ? Math.round(Math.min(1, cd / (has && G.skillStat(me).cd || 8)) * 100) : 0;
   if (cache.cd !== pct) { cache.cd = pct; $('skillShade').style.background = pct ? 'conic-gradient(rgba(0,8,16,.7) ' + pct + '%,transparent 0)' : 'none'; }
   const sk = !has ? 'none' : me.fl & (4096 | 2 | 512) ? 'on' : cd <= 0.05 ? 'ready' : '';
   if (cache.sk !== sk) { cache.sk = sk; $('skill').className = sk; }
@@ -16094,12 +16300,12 @@ const book = (() => {
     } else if (tab === 'H') {
       if (!id) { D.innerHTML = '<div class="q" style="margin-top:36px">Henüz iki yarım bir araya gelmedi. Evrimleş, bakalım kuyruğundan ne çıkacak.</div>'; return; }
       const b = bodyOf(id), f = G.FORMS[b.form]; on = true;
-      h = '<h3>' + esc(fullName(b)) + '</h3><div class="chips" style="margin-top:9px">' + chip(hitOf(f), '#ffc4b2') + chip(skillOf(skOf(b)), '#bff5ff') + '</div><dl><dt>Önü</dt><dd>' + esc(f.name) + '</dd><dt>Arkası</dt><dd>' + esc(halfName(b.mix)) + '</dd></dl>';
+      h = '<h3>' + esc(fullName(b)) + '</h3><div class="chips" style="margin-top:9px">' + f.mv.map(q => chip(q.name, '#ffc4b2')).join('') + chip(skillOf(skOf(b)), '#bff5ff') + '</div><dl><dt>Önü</dt><dd>' + esc(f.name) + '</dd><dt>Arkası</dt><dd>' + esc(halfName(b.mix)) + '</dd></dl>';
     } else {
-      const f = G.FORMS[id], lg = f.legend && G.LEGENDS.find(l => l.form === id), pt = lg ? Math.min(lg.need, +String(V.me && V.me.pts || '')[G.LEGENDS.indexOf(lg)] || 0) : 0, c = lg ? lg.color : strainCol(f.dna), lv = G.EVOLVE_AT[f.tier]; on = !!data.forms[id]; c0 = c;
+      const f = G.FORMS[id], lg = f.legend && G.LEGENDS.find(l => l.form === id), pt = lg ? Math.min(lg.need, +String(V.me && V.me.pts || '')[G.LEGENDS.indexOf(lg)] || 0) : 0, c = lg ? lg.color : strainCol(f.dna), lv = [0, 2, 6, 10, 10][f.tier]; on = !!data.forms[id]; c0 = c;
       const how = lg ? esc(lg.how) + '<br>' + lg.name + ' ' + pt + ' / ' + lg.need : f.prize ? PRIZE[id] + ' son vuruşu yapan bu bedeni alır.' : !on ? 'Henüz kimse bu bedene girmedi.' : id === 'weed' ? 'Yosunun fazlası.' : f.odd ? 'Yenmeyecek şeyleri yiyenlerin sonu.' : f.tier === 0 ? 'Her şey küçücük başlar.' : !f.dna ? 'En erken ' + lv + '. seviyede, her soydan yiyene.' : 'En erken ' + lv + '. seviyede, çoğunlukla ' + lower(G.DNA[f.dna].name) + ' soyundan.';
       const bar = (v, a, b) => '<div class="bar" style="height:6px;margin-top:6px"><i style="background:' + c + ';transform:scaleX(' + G.clamp((v - a) / (b - a), 0.06, 1).toFixed(2) + ')"></i></div>';
-      h = '<h3' + (on ? '' : ' class="no"') + '>' + (on ? esc(f.name) : '???') + '</h3><div class="q">' + (on && f.desc ? esc(formDesc(f)) + '<br>' : '') + how + '</div><div class="chips">' + (f.dna ? chip(G.DNA[f.dna].name, c, f.dna) : '') + (on ? chip(hitOf(f), '#ffc4b2') : '') + (on && f.skill ? chip(skillOf(f), '#bff5ff') : '') + '</div>' +
+      h = '<h3' + (on ? '' : ' class="no"') + '>' + (on ? esc(f.name) : '???') + '</h3><div class="q">' + (on && f.desc ? esc(formDesc(f)) + '<br>' : '') + how + '</div><div class="chips">' + (f.dna ? chip(G.DNA[f.dna].name, c, f.dna) : '') + (on ? f.mv.map(q => chip(q.name, '#ffc4b2')).join('') : '') + (on && f.skill ? chip(skillOf(f), '#bff5ff') : '') + '</div>' +
         (on ? '<dl><dt>Hız</dt><dd>' + bar(f.speed, 9, 19) + '</dd><dt>Isırık</dt><dd>' + bar(f.bite, 0.8, 2.1) + '</dd><dt>Zırh</dt><dd>' + bar(1 - f.armor, 0, 0.6) + '</dd></dl>' : '');
     }
     D.innerHTML = '<canvas width="464" height="330"></canvas>' + h; D.scrollTop = 0;
